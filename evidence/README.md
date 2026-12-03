@@ -17,7 +17,7 @@
 
 | 方向 | 已归档内容 |
 | --- | --- |
-| OpenArm 三项操作 | [PlaceTube 两阶段策略与示范](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/placetube-rgb-stock-c-v1) · [BlindPeg 左右臂 ACT 与训练数据](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/blindpeg-act-evidence-v1) · [StackCube 示范、BC 与 PPO 检查点](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/stackcube-reproduction-v1) |
+| OpenArm 三项操作 | [PlaceTube 两阶段策略与示范](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/placetube-rgb-stock-c-v1) · [BlindPeg 左右臂 ACT 与训练数据](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/blindpeg-act-evidence-v1) · [StackCube 示范、三摄 ACT、BC 与 PPO 检查点](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/stackcube-reproduction-v1) |
 | 人形运动 | [源码、参考动作、选定检查点及回放验收](https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12) · [T800 行走项目](https://github.com/wuhongwei-szu/smp-t800-locomotion) |
 | 建筑碳查询 | [LCA 源码与实验](https://github.com/wuhongwei-szu/LCA-agentRL) · [v7、v10 LoRA 与恢复说明](https://github.com/wuhongwei-szu/LCA-agentRL/releases/tag/lca-gwp-lora-v7-v10-archive-v1) |
 | 动态插销与实物硬件 | [PiPER 自由孔座源码、资产版本与测量](https://github.com/wuhongwei-szu/dynamic-peg-in-hole) · [RDK X5、STM32、Arduino 与 STEP 文件](https://github.com/wuhongwei-szu/robot-hardware-reproduction) |
