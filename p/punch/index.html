@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="将 Rapid Punch 参考动作从 G1 映射到 T800，校正肘部旋向与中立姿态，调整跟踪和动作变化率奖励。"><title>G1 到 T800 的快速出拳重定向 · 吴鸿威</title>
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="detail"><a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap"><a class="brand" href="../../index.html" aria-label="吴鸿威作品集首页"><span class="mark" aria-hidden="true"></span>项目作品集</a>
+<nav aria-label="主导航"><a href="../../index.html#selected">代表项目</a><a href="../../index.html#projects">项目索引</a><a class="external" href="https://github.com/wuhongwei-szu">GitHub<span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" tabindex="-1" class="wrap"><div class="trail"><a href="../../index.html#projects">项目索引</a><span aria-hidden="true">/</span>
+<a href="../../index.html#group-motion">人形运动</a></div>
+<header class="project-head"><p class="subtitle">EngineAI T800 · 全身动作</p><h1>G1 到 T800 的快速出拳重定向</h1>
+<p class="project-intro">将 Rapid Punch 参考动作从 G1 映射到 T800，校正肘部旋向与中立姿态，调整跟踪和动作变化率奖励。</p></header><figure class="cover"><a href="../../assets/t800-punch.png" aria-label="打开原图：T800 执行出拳动作序列"><img src="../../assets/t800-punch.png" alt="T800 执行出拳动作序列" loading="eager" decoding="async"></a></figure><div class="article"><p class="detail-result">1,024 个并行环境完成 8,000 次更新，回放全部 1,190 帧。</p><section><h2>动作和指标</h2><p class="">策略完整执行出拳、转身和踢腿，共 23.8 秒。沿同一回合记录全局锚点与身体相对位置误差，用来定位转向段的漂移。</p></section><section class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/taunt.mp4">23.8 秒实录 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/training.md">训练链与参考出处 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12">恢复归档 <span aria-hidden="true">↗</span></a><span class="scope">需仓库权限</span></li></ul></section></div></main>
+<footer class="wrap"><span>吴鸿威<span class="foot-separator"> / </span>Hongwei Wu</span><a href="#main">回到顶部 ↑</a></footer>
+</body></html>

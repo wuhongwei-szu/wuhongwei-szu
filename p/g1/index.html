@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="串起视频动作恢复、人体到机器人的关节重定向与跟踪策略训练，校正坐标系、关节对应和参考动作落地高度。"><title>从单目视频到 G1 全身跟踪 · 吴鸿威</title>
+<link rel="stylesheet" href="../../assets/site.css"></head>
+<body class="detail"><a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap"><a class="brand" href="../../index.html" aria-label="吴鸿威作品集首页"><span class="mark" aria-hidden="true"></span>项目作品集</a>
+<nav aria-label="主导航"><a href="../../index.html#selected">代表项目</a><a href="../../index.html#projects">项目索引</a><a class="external" href="https://github.com/wuhongwei-szu">GitHub<span aria-hidden="true">↗</span></a></nav></header>
+<main id="main" tabindex="-1" class="wrap"><div class="trail"><a href="../../index.html#projects">项目索引</a><span aria-hidden="true">/</span>
+<a href="../../index.html#group-motion">人形运动</a></div>
+<header class="project-head"><p class="subtitle">Unitree G1 · GVHMR / GMR / BeyondMimic</p><h1>从单目视频到 G1 全身跟踪</h1>
+<p class="project-intro">串起视频动作恢复、人体到机器人的关节重定向与跟踪策略训练，校正坐标系、关节对应和参考动作落地高度。</p></header><figure class="cover"><a href="../../assets/g1-tracking.png" aria-label="打开原图：G1 在仿真中复现羽毛球风格的全身动作"><img src="../../assets/g1-tracking.png" alt="G1 在仿真中复现羽毛球风格的全身动作" loading="eager" decoding="async"></a></figure><dl class="metrics"><div><dt>固定起点完整回放</dt><dd><strong>236 帧</strong><p class="">对应 4.72 秒的无球动作跟踪。</p></dd></div></dl><div class="article"><p class="detail-result">完整跟踪羽毛球风格参考动作 236 帧，持续 4.72 秒。</p><section><h2>我的适配</h2><p class="">我把 GVHMR 输出的运动转换到 GMR 所需的机器人关节，再把参考动作交给 BeyondMimic。固定回放起点，逐帧核对身体姿态、脚底高度和终止状态。</p></section><section class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/badminton.mp4">完整动作视频 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/results.md">训练与验证 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12">模型与动作恢复 <span aria-hidden="true">↗</span></a><span class="scope">需仓库权限</span></li></ul></section></div></main>
+<footer class="wrap"><span>吴鸿威<span class="foot-separator"> / </span>Hongwei Wu</span><a href="#main">回到顶部 ↑</a></footer>
+</body></html>
