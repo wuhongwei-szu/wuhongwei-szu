@@ -1,4 +1,8 @@
-"""Build the static portfolio from catalog.json. Run with Python 3.10 or newer."""
+"""Run `python build.py` after editing catalog.json to update the site and profile README.
+
+The one-page CV has its own editable source in resume.html. To refresh resume.pdf,
+open that file in Chrome and print to PDF on A4 with backgrounds on and headers off.
+"""
 
 import json
 import re
