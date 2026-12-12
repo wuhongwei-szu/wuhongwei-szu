@@ -182,10 +182,10 @@ function clouds(root) {
   });
 }
 
-function example(root) {
-  const rows = root.querySelectorAll(".answer");
+function variants(root, field) {
+  const rows = root.querySelectorAll("[data-" + field + "]");
   choices(root, key => {
-    for (const row of rows) row.hidden = row.dataset.thickness !== key;
+    for (const row of rows) row.hidden = row.dataset[field] !== key;
   });
 }
 
@@ -367,7 +367,8 @@ if (preview && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navig
 }
 document.querySelectorAll("#trials").forEach(trials);
 document.querySelectorAll("#cloud").forEach(clouds);
-document.querySelectorAll("#example").forEach(example);
+document.querySelectorAll("#example").forEach(panel => variants(panel, "thickness"));
+document.querySelectorAll("#depth").forEach(panel => variants(panel, "inset"));
 document.querySelectorAll(".chapters").forEach(chapters);
 document.querySelectorAll("#telemetry").forEach(gait);
 

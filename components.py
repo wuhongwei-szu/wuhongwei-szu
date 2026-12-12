@@ -7,6 +7,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
 
 from evidence.boards import joint_detections, read_tracks
+from evidence.depth_tiles import INSETS, read_tiles, totals
 
 
 ROOT = Path(__file__).resolve().parent
@@ -192,6 +193,39 @@ def cloud_panel(project):
 <label class="scrub" hidden>水平旋转<input type="range" min="0" max="35" value="0" aria-label="水平角度"><output>0°</output></label>
 <figcaption>基座单机深度 · 每帧取 20,000 点。蓝色较低，黄色较高。拖动切换 36 个预渲染视角，空白处保留原有深度缺口。</figcaption>
 </figure>"""
+
+
+def depth_panel():
+    views = read_tiles()
+    buttons, bands = [], []
+    for px in INSETS:
+        label = f"内收 {px} 像素" if px else "原轮廓"
+        buttons.append(toggle(label, str(px), px == 0))
+        figures = []
+        for view, name in (("base", "基座相机"), ("side", "侧面相机")):
+            cells = views[view][px]
+            total, lost = totals(cells)
+            # The same scale and framing for both crops and all three insets.
+            dx, dy = (24 - 1 - max(x for x, _ in cells)), (16 - 1 - max(y for _, y in cells))
+            paths = [[] for _ in range(5)]
+            for (x, y), (n, missing) in cells.items():
+                if n:
+                    level = 0 if not missing else (4 * missing + n - 1) // n
+                    paths[level].append(f"M{10*x+5*dx} {10*y+5*dy}h9v9h-9Z")
+            shapes = "".join(f'<path class="level-{i}" d="{"".join(path)}"/>'
+                             for i, path in enumerate(paths) if path)
+            figures.append(f"""<figure>
+<figcaption><b>{name}</b><strong>{lost/total:.1%}</strong> 缺深度 <span>({lost:,}/{total:,})</span></figcaption>
+<svg viewBox="-4 -4 248 168" aria-hidden="true">{shapes}</svg></figure>""")
+        bands.append(f'<div class="tile-pair" data-inset="{px}"><h3>{label}</h3>{"".join(figures)}</div>')
+    return f"""<section id="depth" class="demo">
+<h2>管架上的深度缺口，集中在边缘吗？</h2>
+<p>同一次静止采集，分别圈出两幅画面里的管架。把轮廓往里收，看看靠近中心的区域还有多少位置读不到深度。</p>
+<div class="switch" role="group" aria-label="选择管架轮廓的内收距离" hidden>{"".join(buttons)}</div>
+<div aria-live="polite">{"".join(bands)}</div>
+<div class="tile-key"><span>都有深度</span>{"".join(f'<i class="level-{i}"></i>' for i in range(5))}<span>缺得更多</span></div>
+<p class="legend">每格最多 4 × 4 个采样位置，颜色表示格内缺失的比例。两幅图各自取景，未做空间配准，左右同一格不一定拍到同一处。</p>
+</section>"""
 
 
 def boards_panel():

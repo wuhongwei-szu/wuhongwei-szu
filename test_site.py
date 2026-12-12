@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from build import REPO, ROOT, SITE, build, render_pages, sources
 from components import chapter_bar, check_routes, safe_url, video_panel
 from evidence.boards import read_tracks
+from evidence.depth_tiles import DEFAULT as TILES, read_tiles, totals
 from evidence.placetube import paired_results, read_trials
 from evidence.placetube_clearance import analyze
 
@@ -206,6 +207,21 @@ class PortfolioTests(unittest.TestCase):
         self.assertEqual(len(rows), 50)
         self.assertEqual([sum(t[k] for t in rows) for k in ("steps", "placed", "strict_entry", "strict_end")],
                          [83743, 38, 37, 16])
+
+    def test_rack_depth_counts_are_nested_for_each_view_and_tile(self):
+        views = read_tiles()
+        self.assertEqual([totals(tiles) for tiles in views["base"].values()],
+                         [(3763, 609), (3253, 450), (2777, 319)])
+        self.assertEqual([totals(tiles) for tiles in views["side"].values()],
+                         [(3661, 904), (3197, 766), (2761, 661)])
+        lines = TILES.read_text(encoding="utf-8").splitlines()
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "invalid.csv"
+            for fake, message in (([*lines, lines[1]], "repeated"), (lines[:-1], "totals"),
+                                  ([lines[0], "base,0,0,16,0,12,1,8,0"], "Non-nested")):
+                with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
+                    file.write_text("\n".join(fake), encoding="utf-8")
+                    read_tiles(file)
 
     def test_board_detection_is_stricter_than_localization(self):
         tracks = read_tracks()

@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from components import boards_panel, e, picture, project_media, route_panel, safe_url, trial_panel
+from components import boards_panel, depth_panel, e, picture, project_media, route_panel, safe_url, trial_panel
 from evidence.placetube import read_trials
 from evidence.placetube_clearance import analyze as check_clearance
 
@@ -160,7 +160,7 @@ def detail(data, project, group, next_project, holdout):
     if pid == "placetube":
         extra = trial_panel(holdout)
     elif pid == "pointcloud":
-        extra = boards_panel()
+        extra = depth_panel() + boards_panel()
     elif pid == "t800":
         extra = route_panel()
     onward = f'<a class="onward" href="../{ident(next_project["id"])}/index.html">下一项　{e(next_project["title"])} →</a>'

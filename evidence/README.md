@@ -10,11 +10,15 @@
 python evidence/placetube.py
 python evidence/placetube_clearance.py
 python evidence/boards.py
+python evidence/depth_tiles.py
 ```
 
 - **双臂插管**　[150 条事件记录](placetube.csv)包含同一批摆位的 B/C 各 50 条以及独立 C 的 50 条。[脚本](placetube.py)按事件顺序复算完整放管，分别得到 37/50、45/50、38/50。[末帧重算](placetube_clearance.py)解释为什么最后一批放稳 38 次，其中只有 16 次横向净空也达标。
+- **管架深度**　[两路分区计数](depth_tiles.csv)保留三种标注范围。[程序](depth_tiles.py)逐格核对覆盖数量并汇总。也可以[缩小轮廓比较缺口](https://wuhongwei-szu.github.io/wuhongwei-szu/p/pointcloud/#depth)。
 - **侧机检出**　[421 帧检测记录](boards.csv)按画面区域保留定位和角点状态。[脚本](boards.py)统计桌面、右侧和左侧完整检出，依次为 60/421、20/421、0/421。
 - **人形步态**　[独立运动仓库](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio#从原始轨迹复算三个回放)保留了 2,500 个控制步的原始记录。在该仓库运行 `python scripts/check_replays.py`，可重算指令方向速度和足底接触指标。
+- **路径跟踪**　[切换初态和方向](https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/#routes)查看 T800 的两种走法。[40 条原始试验的计分](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/evidence/route-eval)包含未走完的情况。
+- **全身动作**　[G1 和 T800 的三条回放](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/evidence/tracking)还原挥拍换脚、抬腿和转身时的误差，区分指令缓存与动作完成后的参考帧。
 
 ## 项目资料
 
@@ -45,4 +49,4 @@ python evidence/boards.py
 
 ## 怎么更新这个站点
 
-项目名称、描述和媒体路径集中在 [catalog.json](../catalog.json)。修改后执行 `python -B build.py` 更新个人主页 README、首页和项目页，执行 `python -B build.py --check` 检查生成结果。`python -B -m unittest` 会继续核对本地链接、实验分组、角点统计和步态记录。步态播放器的数据来自运动仓库的 `python scripts/check_replays.py --foot-speeds --export playback.json`，将输出保存为本站的 `assets/t800.json`。
+项目名称、描述和媒体路径集中在 [catalog.json](../catalog.json)。修改后执行 `python -B build.py` 更新个人主页 README、首页和项目页，执行 `python -B build.py --check` 检查生成结果。`python -B -m unittest` 会继续核对本地链接、实验分组、角点统计和步态记录。步态播放器的数据来自运动仓库的 `python scripts/check_replays.py --foot-speeds --export playback.json`，将输出保存为本站的 `assets/t800.json`。方形路线播放器使用运动仓库的 `evidence/route-eval/routes.json`，与本站 `assets/routes.json` 一致。
