@@ -3,7 +3,7 @@
 import json
 from html import escape
 from pathlib import Path, PurePosixPath
-from urllib.parse import quote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 from evidence.boards import joint_detections, read_tracks
 
@@ -15,12 +15,27 @@ def e(text):
     return escape(str(text), quote=True)
 
 
+def project_file(value):
+    """Check local inputs while rendering, before any generated page is replaced."""
+    url = urlsplit(value)
+    name = unquote(url.path)
+    if (url.scheme or url.netloc or name.startswith("/") or "\\" in name
+            or ".." in PurePosixPath(name).parts):
+        raise ValueError(f"Expected a project-relative path: {value}")
+    path = (ROOT / name).resolve()
+    if not path.is_relative_to(ROOT) or not path.is_file():
+        raise ValueError(f"Missing project file: {value}")
+    return path
+
+
 def safe_url(value, prefix=""):
     url = urlsplit(value)
-    if url.scheme in ("https", "http") and url.netloc:
+    if url.scheme in ("https", "http") and url.hostname and url.username is None:
         return value
-    if url.scheme or url.netloc or value.startswith(("/", "\\")) or "\\" in value or ".." in PurePosixPath(url.path).parts:
-        raise ValueError(f"Expected a project-relative path or web URL: {value}")
+    if url.path or url.scheme or url.netloc:
+        project_file(value)
+    elif not url.fragment:
+        raise ValueError("Missing URL or local anchor")
     return prefix + quote(value, safe="/#?=&%")
 
 
@@ -43,13 +58,22 @@ def embed(data):
 def video_panel(video):
     chapters = controls = readings = ""
     if "chapters" in video:
+        steps = [step for _, step in video["chapters"]]
+        if (not steps or steps[0] < 0 or sorted(set(steps)) != steps
+                or video["fps"] <= 0 or video["speed"] <= 0):
+            raise ValueError("Check chapter order, frame rate and playback speed")
         buttons = "".join(f'<button type="button" data-time="{step / (video["speed"] * video["fps"]):.5f}">'
                           f'{e(label)}<small>第 {step:,} 步</small></button>' for label, step in video["chapters"])
         chapters = f'<div class="chapters" hidden>{buttons}</div>'
     if "runs" in video:
-        series = json.loads((ROOT / video["series"]).read_bytes())
+        series = json.loads(project_file(video["series"]).read_bytes())
+        names = [name for name, _, _ in video["runs"]]
+        if not names or len(set(names)) != len(names) or set(names) != set(series):
+            raise ValueError("Video runs and telemetry must correspond one-to-one")
+        if video["src"] != video["runs"][0][2]:
+            raise ValueError("Initial video differs from the selected run")
         buttons = []
-        first_run = video["runs"][0][0]
+        first_run = names[0]
         for i, (name, label, src) in enumerate(video["runs"]):
             row = series[name]
             sizes = {len(row[k]) for k in ("command", "measured", "left", "right")}
@@ -131,10 +155,10 @@ def example_panel(sample):
     for i, opt in enumerate(sample["options"]):
         buttons.append(toggle(f"{opt['thickness']} mm", opt["thickness"], i == 0))
         url = e(safe_url(sample["url"] + "#page=" + str(opt["page"])))
-        rows.append(f"""<div class="answer" data-thickness="{opt['thickness']}">
-<span>{opt['thickness']} mm · 第 {opt['group']} 组</span>
+        rows.append(f"""<div class="answer" data-thickness="{e(opt['thickness'])}">
+<span>{e(opt['thickness'])} mm · 第 {e(opt['group'])} 组</span>
 <div><strong>{e(opt['value'])}</strong> kg CO₂ eq</div>
-<a class="link" href="{url}">核对原件第 {opt['page']} 页 ↗</a></div>""")
+<a class="link" href="{url}">核对原件第 {e(opt['page'])} 页 ↗</a></div>""")
     return f"""<section class="demo example" id="example"><div><h2>一平方米石膏板，生产阶段排放多少？</h2>
 <p>{e(sample['name'])} · {e(sample['document'])}<br>总全球变暖潜势 · A1–A3</p>
 <div class="switch" role="group" aria-label="石膏板厚度" hidden>{''.join(buttons)}</div></div>

@@ -131,11 +131,13 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
 def sources(project):
     public, private = [], []
     for item in project.get("links", []):
+        if item.get("scope") not in ("public", "private"):
+            raise ValueError(f"Unknown source visibility for {project['id']}")
         group = private if item["scope"] == "private" else public
         group.append(f'<li><a href="{e(safe_url(item["url"],"../../"))}">{e(item["label"])} ↗</a></li>')
     result = f'<ul>{"".join(public)}</ul>' if public else ""
     if private:
-        result += f'<details><summary>团队资料与归档（需权限）</summary><ul>{"".join(private)}</ul></details>'
+        result += f'<details><summary>源码与归档（需项目权限）</summary><ul>{"".join(private)}</ul></details>'
     return f'<section id="sources" class="sources"><h2>资料与证据</h2>{result}</section>' if result else ""
 
 
@@ -209,7 +211,7 @@ def profile_readme(data, holdout, trial_count):
 
 后续在 {link('lca','LCA Agent')} 中，我把检索延伸到 1,528 份环境产品声明的 28,615 页原文。保持 161 个答案不变，只换错引用单元格，单看数字仍有 161/161 通过，加入证据核验后为 0/161。
 
-{link('lca','切换石膏板厚度，核对原文页码','#example')} · [评分器对照与模型实测](evidence/lca.md)
+{link('lca','切换石膏板厚度，核对原文页码','#example')} · [评分器对照与模型实测](evidence/lca.md) · [表格定位提速至 2.10 倍的六轮计时](evidence/lca.md#表格定位的速度与一致性)
 
 ## 机器人实验
 
@@ -220,13 +222,13 @@ def profile_readme(data, holdout, trial_count):
 | {link('blindpeg','BlindPeg')} | 训练融合三路视觉和四路模拟触觉的右臂 ACT 策略，两批仿真连续落座 3 秒分别为 47/50 和 48/50。[遥操作与采集实现](https://github.com/wuhongwei-szu/AIRSEAI-2.0/commit/4eeb205e369ea8c9fb63c829233709eb488d0d16) |
 | {link('stackcube','StackCube')} | 把双臂关节示范重定向到末端控制，调整时序后跟踪误差的 95 分位从 7.7 mm 降到 4.4 mm。 |
 | {link('t800','T800 行走与转向','#replay')} | 适配 25 关节运动先验，0.75 m/s 指令下仿真直行均速 0.738 m/s，448/500 步单脚支撑。顺、逆时针转向各 1,000 步。[代码与训练曲线]({HUMANOID}) |
-| {link('g1','G1 全身跟踪','#replay')} | 从单目视频恢复动作，完成 236 帧羽毛球风格跟踪。另在 T800 上复现{link('celebration','庆祝动作')}和{link('punch','快速出拳')}。 |
+| {link('g1','G1 全身跟踪','#replay')} | 从单目视频恢复动作，完成 [236 帧羽毛球动作跟踪]({HUMANOID}/blob/main/evidence/badminton_acceptance.json)。另在 T800 上复现{link('celebration','庆祝动作')}和{link('punch','快速出拳')}。 |
 
 ## 设计、制造与开源工具
 
 - **实物与竞赛**　{link('rescue','救援机器人')} · {link('winter','视觉运载车')} · {link('arduino','循迹搬运车')} · {link('caiwen','菜问 · 嵌入式芯片与系统设计竞赛南部赛区三等奖')}
 - **机械设计**　{link('additive','高教杯增材制造二等奖')} · {link('gyroid','Gyroid 晶格样件')} · {link('optics','光学玻璃精密模压成果整理')}
-- **开源软件**　[Orby · 微信 AI 助手]({data['github']}/orby) · [Big Fish Terminal]({data['github']}/big-fish-terminal) · [DeepSeek Balance Widget]({data['github']}/DeepSeekBalanceWidget)
+- **开源软件**　[Orby · 微信 AI 助手]({data['github']}/orby) · [Big Fish Terminal]({data['github']}/big-fish-terminal) · [DeepSeek Balance Widget]({data['github']}/DeepSeekBalanceWidget) · [并发写入、失败回滚与缓存恢复测试](evidence/README.md#查看开源工具的失败恢复测试)
 """
 
 

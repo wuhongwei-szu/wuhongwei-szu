@@ -192,6 +192,10 @@
         {
           "heading": "速度跟上了，双脚真的在迈步吗？",
           "text": "速度误差小，也可能是双脚一起滑。我把每一帧的水平速度投影到指令方向，再查每只脚着地时的滑移速度和接触状态。直行的 500 步里有 448 步是单脚支撑。\n同一策略在顺时针和逆时针各完成三次连续转向。两段记录各 1,000 步，单脚支撑分别占 883 步和 871 步，均未触发提前终止。"
+        },
+        {
+          "heading": "训练后，如何从原始轨迹复算？",
+          "text": "我把在线评估和离线回放改为共用同一套计算方法。每次指令切换都单独统计，重复的方向也分段保留。用三段轨迹的 2,500 个控制步重新计算，11 段指令的统计结果与原记录一致。"
         }
       ],
       "metrics": [
@@ -216,6 +220,11 @@
         {
           "label": "复算速度、足底滑移与接触",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/scripts/check_replays.py",
+          "scope": "public"
+        },
+        {
+          "label": "逐段对照在线评估与离线回放",
+          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/scripts/test_check_replays.py",
           "scope": "public"
         },
         {
@@ -298,6 +307,10 @@
           "text": "同一款石膏板，厚度会改变每平方米的碳排数值，工程总面积却不影响每平方米的原值。我让系统在缺少决定性规格时追问，收到更正后重新核对产品、声明版本、单位和生产阶段。\n我实现了关键词与向量混合检索、查页读表、结果格匹配和逐引用评分。返回值指向原文表格，同时给出适用产品和 A1–A3 阶段的单位。"
         },
         {
+          "heading": "同一行里的数字，为什么不能共用表头？",
+          "text": "一行里可能同时有生产、运输和报废几个阶段的排放值。我把查找相邻行的工作合并，每个数字仍按自己的横坐标匹配表头。\n对 28,615 页原文逐页检查，新旧程序给出的布局完全一致，覆盖 959,217 个候选数值。用 180 组不同输入交替测量 6 轮，单轮定位耗时的中位数从 253.65 ms 降至 120.75 ms。计时只覆盖表格定位。"
+        },
+        {
           "heading": "把数字固定，故意换错证据",
           "text": "我基于 93 份 PDF 的 162 道题构造 1,033 个受控输出，用来验证评分器。拿其中 161 题保持答案不动，把引用换成原文中真实存在的错误单元格。只看数字，两组全对。加入证据核对后，原组 161/161 通过，错引组 0/161 通过。\n这组对照能抓到一种容易漏掉的错误。模型答对了数字，给出的出处却无法支撑答案。"
         },
@@ -343,6 +356,11 @@
         {
           "label": "公开评测摘要",
           "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/lca.md",
+          "scope": "public"
+        },
+        {
+          "label": "表格定位实验与六轮计时",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/lca.md#表格定位的速度与一致性",
           "scope": "public"
         },
         {
@@ -486,6 +504,10 @@
           "text": "我从自然复位开始逐步比对机械臂与工件，确认 600 帧逐值吻合，再把示范接到 Mimic 做轨迹扩增。平台共留存 40 条人工示范，右臂实验用其中一个示教家族构建训练集。"
         },
         {
+          "heading": "回合总数对了，顺序也一定对吗？",
+          "text": "我用实际的 LeRobot 写入器生成两条各 3 帧的测试轨迹，故意把合并顺序颠倒。恢复工具按每个回合的来源识别错误，保留原文件，再单独重建。新数据的 6 帧动作逐值对应原来的顺序。"
+        },
+        {
           "heading": "把摆位变化拆开测",
           "text": "右臂策略在每个布局上都要持续落座 3 秒。第二批第一个回合共执行 560 步，结束时插深约 40 mm。\n左臂策略用 9 条轨迹、4,951 帧训练，输入包含销和孔板的仿真位姿。固定机器人和销，只移动孔板，每轴 ±8 mm，两批各通过 50/50。同时改变插销位置后通过 26/50，24 次失败全部发生在前 8 步。这个对照把问题定位到了起手阶段。"
         }
@@ -536,8 +558,18 @@
           "scope": "public"
         },
         {
+          "label": "采集恢复测试与逆序反例",
+          "url": "https://github.com/wuhongwei-szu/AIRSEAI-2.0/blob/personal/blindpeg-vr/tests/test_collection_recovery.py",
+          "scope": "public"
+        },
+        {
           "label": "ACT 权重和轨迹恢复包",
           "url": "https://github.com/wuhongwei-szu/airseai-lab/releases/tag/blindpeg-act-evidence-v1",
+          "scope": "private"
+        },
+        {
+          "label": "个人复跑包的逐文件检查",
+          "url": "https://github.com/wuhongwei-szu/airseai-lab/blob/87d2f33d9bfe58d6b68edca285954730f6bc20b8/reproduction/blindpeg/README.md",
           "scope": "private"
         }
       ]
@@ -605,6 +637,11 @@
           "label": "PPO 配置提交",
           "url": "https://github.com/zhouhongjun-cuhk/airseai-lab/pull/7",
           "scope": "private"
+        },
+        {
+          "label": "个人恢复包的验证步骤",
+          "url": "https://github.com/wuhongwei-szu/airseai-lab/blob/3a959e72967897a2dd493d8b979afbe3b671bd6e/reproduction/stackcube/README.md",
+          "scope": "private"
         }
       ]
     },
@@ -630,6 +667,10 @@
         {
           "heading": "到底后继续硬顶，是另一个问题",
           "text": "我把指腹边缘的局部压力作为单独的回退信号。加入停压前后各完成 36/48。两组到首次触底或结束时的峰值中位数都是 7.97 N，而全程峰值中位数从 32.02 N 降到 9.66 N。改善主要发生在触底之后。腕部传感器独立记录受力，控制依据来自指腹。"
+        },
+        {
+          "heading": "同一摆位重复运行，结论能否复现？",
+          "text": "我在 MuJoCo 中重跑 48 个摆位的 4 种方法。192 次运行的逐例结果均与存档一致，其中既有触底，也有未触底和未下插的记录。"
         },
         {
           "heading": "早期基线",
@@ -711,7 +752,11 @@
       "body": [
         {
           "heading": "我的适配",
-          "text": "我把 GVHMR 输出的运动转换到 GMR 所需的机器人关节，再把参考动作交给 BeyondMimic。固定回放起点，逐帧核对身体姿态、脚底高度和终止状态。"
+          "text": "我把 GVHMR 输出的运动转换到 GMR 所需的机器人关节，再把参考动作交给 BeyondMimic。固定回放起点，逐帧核对身体姿态、脚底高度和终止状态。\n在 CPU 物理仿真的验证记录中，策略从参考动作第 40 帧开始，连续跟踪 236 帧。躯干锚点的最大高度误差为 5.03 cm，最大姿态误差为 15.61°。"
+        },
+        {
+          "heading": "把中途重置和完整回放分开",
+          "text": "模拟器重置后还能继续写入数据，只看文件长度会多算跟踪时间。我让程序从第一个结束信号截断计数，并核对动作帧序和回合计数器。沿用原始阈值，17 份回放与 3 份参考动作的检查报告逐项保持一致。"
         }
       ],
       "metrics": [
@@ -719,6 +764,11 @@
           "label": "固定起点完整回放",
           "value": "236 帧",
           "detail": "对应 4.72 秒的无球动作跟踪。"
+        },
+        {
+          "label": "单次回放的足底接触",
+          "value": "225 和 213 帧",
+          "detail": "左右脚分别计算，接触力超过 1 N 即记一帧，两脚可以同时接触。"
         }
       ],
       "gallery": [],
@@ -731,6 +781,16 @@
         {
           "label": "训练与验证",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/results.md",
+          "scope": "public"
+        },
+        {
+          "label": "236 帧验收记录",
+          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/evidence/badminton_acceptance.json",
+          "scope": "public"
+        },
+        {
+          "label": "检查代码与输入格式",
+          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/code/pipeline",
           "scope": "public"
         },
         {
@@ -1043,7 +1103,7 @@
       "title": "Orby · 微信 AI 助手",
       "subtitle": "自托管 · 会话与记忆",
       "summary": "两个微信账号共用一套助手，怎样分清谁说过什么、哪些回复真的发出去了？我用稳定账号绑定、带来源的记忆和逐条回执处理这三个问题。",
-      "result": "公开版 148 项离线测试通过，覆盖会话归属、消息投递、提醒和原音处理。",
+      "result": "155 项离线测试通过，覆盖会话隔离、投递、提醒和并发写入。",
       "image": "",
       "alt": "",
       "body": [
@@ -1056,8 +1116,12 @@
           "text": "同一收件人、同一分钟的多件事合并成一条消息。每项提醒单独保存状态，能确认没有发出的才补发。历史中只有生成内容、没有发送回执的回复，会带上送达未核实的标记。"
         },
         {
+          "heading": "写入中断时，下一次启动能读到什么？",
+          "text": "我让保存状态的各个模块先写独立的临时文件，写完并刷新到磁盘，再替换上次记录。测试中分别模拟序列化、刷盘和替换失败，旧记录都能完整读回。轮换备份前还会检查文件是否缺失、重复或多出。"
+        },
+        {
           "heading": "公开代码能验证什么",
-          "text": "在 Windows、Python 3.11 下使用临时目录、模拟接口和合成输入运行离线回归。真实部署的原音附件接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。"
+          "text": "自动测试在 Windows 和 Python 3.11 下使用临时目录、模拟接口与合成消息，本地也在 Python 3.12 下复核。实际部署的原音接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。"
         }
       ],
       "metrics": [],
@@ -1066,6 +1130,16 @@
         {
           "label": "查看代码",
           "url": "https://github.com/wuhongwei-szu/orby",
+          "scope": "public"
+        },
+        {
+          "label": "Windows 自动测试记录",
+          "url": "https://github.com/wuhongwei-szu/orby/actions/runs/48998442430",
+          "scope": "public"
+        },
+        {
+          "label": "并发写入与失败恢复测试",
+          "url": "https://github.com/wuhongwei-szu/orby/blob/main/tests/test_state_files.py",
           "scope": "public"
         },
         {
@@ -1097,7 +1171,7 @@
       "title": "Big Fish Terminal",
       "subtitle": "Windows Terminal · PowerShell",
       "summary": "我把一套自用的 Windows Terminal 配色、提示符和背景拆成可单独安装的组件，支持同时更新两个 PowerShell 版本。",
-      "result": "6 项安装测试通过，覆盖重复安装、保留原设置、标记冲突和失败清理。",
+      "result": "10 项安装测试通过。重复安装不改文件，写入中断后可恢复，也保留安装期间用户新做的修改。",
       "image": "",
       "alt": "",
       "body": [
@@ -1108,6 +1182,10 @@
         {
           "heading": "有些“标记”也是用户的代码",
           "text": "命令中可以包含与主题起止标记相同的字符串。我改为逐行检查独立标记，避免误删用户命令。两个终端配置中只要有一个标记嵌套或顺序错误，安装器就会在写入前停止。"
+        },
+        {
+          "heading": "写到第三个文件时失败怎么办？",
+          "text": "更新终端设置和两份 PowerShell 配置前，我先检查三个目标并完成备份。操作中途失败时，安装器只撤回仍与本次写入一致的内容。如果用户已在另一窗口改过文件，就保留那份新内容。"
         }
       ],
       "metrics": [],
@@ -1119,8 +1197,8 @@
           "scope": "public"
         },
         {
-          "label": "本人提交",
-          "url": "https://github.com/wuhongwei-szu/big-fish-terminal/commit/f315c5f6f455c19941bd91d3355117a3ec236a28",
+          "label": "回滚与并发修改处理",
+          "url": "https://github.com/wuhongwei-szu/big-fish-terminal/commit/b6f2fad23887634f33e811c399035649c789c35a",
           "scope": "public"
         },
         {
@@ -1142,7 +1220,7 @@
       "title": "DeepSeek Balance Widget",
       "subtitle": "C# · WinForms",
       "summary": "我用 C# 和 Windows Forms 实现了一个可拖动的托盘挂件，把余额、当日用量和已同步历史总量放进同一个窗口。",
-      "result": "本地编译通过，6 项离线测试覆盖日期解析、空月回填、重启与刷新。",
+      "result": "Windows 构建通过，13 项离线测试覆盖增量同步、月度重算、重启和写入失败后的恢复。",
       "image": "",
       "alt": "",
       "body": [
@@ -1155,6 +1233,10 @@
           "text": "我用合成数据重现了一种旧格式的统计错误。两个并列的日期被归到了同一天。修复后按每个日期分别累计，过滤请求次数和汇总字段。首轮同步中断时保留重试机会，手动刷新和定时刷新也不会并发写缓存。"
         },
         {
+          "heading": "上月缓存与当月增量怎样对账？",
+          "text": "启动时按已保存的月份重算总量，修正旧缓存里失效的合计。遇到文件占用或保存中断时，先前写好的记录仍可读，下一次刷新可以重试。"
+        },
+        {
           "heading": "数据范围",
           "text": "界面累计值只覆盖已取回的月份。余额来自公开接口，用量统计依赖可选的平台会话接口。验证使用本地合成数据，不需要登录个人账户。"
         }
@@ -1165,6 +1247,11 @@
         {
           "label": "代码与界面截图",
           "url": "https://github.com/wuhongwei-szu/DeepSeekBalanceWidget",
+          "scope": "public"
+        },
+        {
+          "label": "Windows 构建与离线测试",
+          "url": "https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/actions/runs/48997502890",
           "scope": "public"
         },
         {

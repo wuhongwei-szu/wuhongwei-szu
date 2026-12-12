@@ -8,7 +8,8 @@ from unittest.mock import patch
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-from build import ROOT, build
+from build import ROOT, build, sources
+from components import safe_url
 from evidence.boards import read_tracks
 from evidence.placetube import paired_results, read_trials
 
@@ -76,6 +77,52 @@ class PortfolioTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "typo"):
                 build(catalog, Path(directory))
             self.assertFalse(list(Path(directory).iterdir()))
+
+    def test_unknown_visibility_or_missing_asset_leaves_site_untouched(self):
+        for field, value, reason in [
+            ("scope", "privte", "Unknown source visibility"),
+            ("url", "assets/no-such-plot.pdf", "Missing project file"),
+        ]:
+            catalog = json.loads((ROOT / "catalog.json").read_bytes())
+            target_project = catalog["projects"][-1]
+            target_project["links"][0][field] = value
+            with self.subTest(field=field), tempfile.TemporaryDirectory() as directory:
+                with self.assertRaisesRegex(ValueError, reason):
+                    build(catalog, Path(directory))
+                self.assertEqual(list(Path(directory).iterdir()), [])
+
+    def test_project_links_keep_access_labels(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        for project in catalog["projects"]:
+            public, _, restricted = sources(project).partition("<details>")
+            for item in project["links"]:
+                target = restricted if item["scope"] == "private" else public
+                self.assertIn(item["label"], target, project["id"])
+
+    def test_media_links_resolve_inside_site(self):
+        self.assertEqual(safe_url("assets/mark.svg", "../../"), "../../assets/mark.svg")
+        self.assertEqual(safe_url("#projects"), "#projects")
+        for ref in ("../README.md", "assets/%2E%2E/README.md", "/index.html", "//example.org/file"):
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                safe_url(ref)
+
+    def test_invalid_clips_are_detected_before_writing(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        projects = {p["id"]: p for p in catalog["projects"]}
+        gait = projects["t800"]["video"]
+        tube = projects["placetube"]["video"]
+        for source, patch_values, message in [
+            (gait, {"runs": gait["runs"][:-1]}, "one-to-one"),
+            (gait, {"runs": gait["runs"] + [gait["runs"][0]]}, "one-to-one"),
+            (gait, {"src": gait["runs"][1][2]}, "Initial video"),
+            (tube, {"chapters": list(reversed(tube["chapters"]))}, "chapter order"),
+            (tube, {"speed": 0}, "playback speed"),
+        ]:
+            with self.subTest(message=message), patch.dict(source, patch_values):
+                with tempfile.TemporaryDirectory() as directory:
+                    with self.assertRaisesRegex(ValueError, message):
+                        build(catalog, Path(directory))
+                    self.assertEqual(list(Path(directory).iterdir()), [])
 
     def test_profile_and_explorer_use_one_snapshot(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())

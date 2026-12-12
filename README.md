@@ -27,7 +27,7 @@ Kaiqi Huang, Yizhang Zhou, **Hongwei Wu**, Bin Chen, Wei W. Xing
 
 后续在 [LCA Agent](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/) 中，我把检索延伸到 1,528 份环境产品声明的 28,615 页原文。保持 161 个答案不变，只换错引用单元格，单看数字仍有 161/161 通过，加入证据核验后为 0/161。
 
-[切换石膏板厚度，核对原文页码](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example) · [评分器对照与模型实测](evidence/lca.md)
+[切换石膏板厚度，核对原文页码](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example) · [评分器对照与模型实测](evidence/lca.md) · [表格定位提速至 2.10 倍的六轮计时](evidence/lca.md#表格定位的速度与一致性)
 
 ## 机器人实验
 
@@ -38,10 +38,10 @@ Kaiqi Huang, Yizhang Zhou, **Hongwei Wu**, Bin Chen, Wei W. Xing
 | [BlindPeg](https://wuhongwei-szu.github.io/wuhongwei-szu/p/blindpeg/) | 训练融合三路视觉和四路模拟触觉的右臂 ACT 策略，两批仿真连续落座 3 秒分别为 47/50 和 48/50。[遥操作与采集实现](https://github.com/wuhongwei-szu/AIRSEAI-2.0/commit/4eeb205e369ea8c9fb63c829233709eb488d0d16) |
 | [StackCube](https://wuhongwei-szu.github.io/wuhongwei-szu/p/stackcube/) | 把双臂关节示范重定向到末端控制，调整时序后跟踪误差的 95 分位从 7.7 mm 降到 4.4 mm。 |
 | [T800 行走与转向](https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/#replay) | 适配 25 关节运动先验，0.75 m/s 指令下仿真直行均速 0.738 m/s，448/500 步单脚支撑。顺、逆时针转向各 1,000 步。[代码与训练曲线](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio) |
-| [G1 全身跟踪](https://wuhongwei-szu.github.io/wuhongwei-szu/p/g1/#replay) | 从单目视频恢复动作，完成 236 帧羽毛球风格跟踪。另在 T800 上复现[庆祝动作](https://wuhongwei-szu.github.io/wuhongwei-szu/p/celebration/)和[快速出拳](https://wuhongwei-szu.github.io/wuhongwei-szu/p/punch/)。 |
+| [G1 全身跟踪](https://wuhongwei-szu.github.io/wuhongwei-szu/p/g1/#replay) | 从单目视频恢复动作，完成 [236 帧羽毛球动作跟踪](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/evidence/badminton_acceptance.json)。另在 T800 上复现[庆祝动作](https://wuhongwei-szu.github.io/wuhongwei-szu/p/celebration/)和[快速出拳](https://wuhongwei-szu.github.io/wuhongwei-szu/p/punch/)。 |
 
 ## 设计、制造与开源工具
 
 - **实物与竞赛**　[救援机器人](https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/) · [视觉运载车](https://wuhongwei-szu.github.io/wuhongwei-szu/p/winter/) · [循迹搬运车](https://wuhongwei-szu.github.io/wuhongwei-szu/p/arduino/) · [菜问 · 嵌入式芯片与系统设计竞赛南部赛区三等奖](https://wuhongwei-szu.github.io/wuhongwei-szu/p/caiwen/)
 - **机械设计**　[高教杯增材制造二等奖](https://wuhongwei-szu.github.io/wuhongwei-szu/p/additive/) · [Gyroid 晶格样件](https://wuhongwei-szu.github.io/wuhongwei-szu/p/gyroid/) · [光学玻璃精密模压成果整理](https://wuhongwei-szu.github.io/wuhongwei-szu/p/optics/)
-- **开源软件**　[Orby · 微信 AI 助手](https://github.com/wuhongwei-szu/orby) · [Big Fish Terminal](https://github.com/wuhongwei-szu/big-fish-terminal) · [DeepSeek Balance Widget](https://github.com/wuhongwei-szu/DeepSeekBalanceWidget)
+- **开源软件**　[Orby · 微信 AI 助手](https://github.com/wuhongwei-szu/orby) · [Big Fish Terminal](https://github.com/wuhongwei-szu/big-fish-terminal) · [DeepSeek Balance Widget](https://github.com/wuhongwei-szu/DeepSeekBalanceWidget) · [并发写入、失败回滚与缓存恢复测试](evidence/README.md#查看开源工具的失败恢复测试)
