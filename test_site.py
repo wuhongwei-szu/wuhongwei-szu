@@ -1,7 +1,10 @@
 """Run with 'python -B -m unittest' at the repository root. No network required."""
 
 import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
@@ -48,6 +51,44 @@ class PortfolioTests(unittest.TestCase):
                 self.assertTrue((ROOT / view["src"]).is_file())
             for _, _, video in p.get("video", {}).get("runs", []):
                 self.assertTrue((ROOT / video).is_file())
+
+    def test_rebuilding_leaves_unchanged_outputs_alone(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory)
+            build(catalog, target)
+            outputs = list(target.rglob("*.html")) + [target / "README.md"]
+            timestamps = {p: p.stat().st_mtime_ns for p in outputs}
+            build(catalog, target)
+            self.assertEqual({p: p.stat().st_mtime_ns for p in outputs}, timestamps)
+            example = target / "p" / "lca" / "index.html"
+            example.write_text("stale", encoding="utf-8")
+            with self.assertRaisesRegex(SystemExit, "p/lca/index.html"):
+                build(catalog, target, check=True)
+            self.assertEqual(example.read_text(), "stale")
+            build(catalog, target)
+            build(catalog, target, check=True)
+
+    def test_unknown_group_is_rejected_before_publishing(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        catalog["projects"][-1]["group"] = "typo"
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, "typo"):
+                build(catalog, Path(directory))
+            self.assertFalse(list(Path(directory).iterdir()))
+
+    def test_profile_and_explorer_use_one_snapshot(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        trials = read_trials()
+        trials["holdout", "071", "C"].update(placed=False, strict_end=False)
+        with tempfile.TemporaryDirectory() as directory, patch("build.read_trials", return_value=trials) as read:
+            target = Path(directory)
+            build(catalog, target)
+            read.assert_called_once()
+            for path in ("README.md", "p/placetube/index.html"):
+                text = (target / path).read_text(encoding="utf-8")
+                self.assertIn("37/50", text)
+                self.assertIn("15/50", text)
 
     def test_placement_cohorts_and_denominators(self):
         trials = read_trials()

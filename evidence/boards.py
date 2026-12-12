@@ -20,6 +20,12 @@ def read_tracks(path=Path(__file__).with_suffix(".csv")):
     return tracks
 
 
+def joint_detections(tracks):
+    """Frames with complete table and image-right grids in one side-camera view."""
+    pairs = zip(tracks["table"], tracks["image-right"], strict=True)
+    return [i for i, states in enumerate(pairs) if states == (2, 2)]
+
+
 if __name__ == "__main__":
     results = read_tracks()
     for area, observations in results.items():
@@ -27,5 +33,4 @@ if __name__ == "__main__":
         localized = sum(state > 0 for state in observations)
         complete = observations.count(2)
         print(f"{area}: region {localized}/{total}, full grid {complete}/{total}")
-    pair = zip(results["table"], results["image-right"])
-    print("Both full grids in the same image:", [i for i, labels in enumerate(pair) if labels == (2, 2)])
+    print("Both full grids in the same image:", joint_detections(results))
