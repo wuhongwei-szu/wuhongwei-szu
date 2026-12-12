@@ -126,21 +126,6 @@
           "label": "AIRSEAI 平台",
           "url": "https://github.com/AIRSEAI/AIRSEAI-2.0",
           "scope": "public"
-        },
-        {
-          "label": "已合入的三摄观测 PR",
-          "url": "https://github.com/zhouhongjun-cuhk/airseai-lab/pull/13",
-          "scope": "private"
-        },
-        {
-          "label": "源码与评测",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/tree/codex/placetube-rgb-reproduction/projects/placetube_rgb",
-          "scope": "private"
-        },
-        {
-          "label": "模型与示范",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/releases/tag/placetube-rgb-stock-c-v1",
-          "scope": "private"
         }
       ],
       "video": {
@@ -255,11 +240,6 @@
           "label": "关节与先验适配提交",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/commit/f8e8b57902222ff81925208723b912ff72696a05",
           "scope": "public"
-        },
-        {
-          "label": "模型与恢复包",
-          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12",
-          "scope": "private"
         }
       ],
       "video": {
@@ -429,19 +409,9 @@
           "scope": "public"
         },
         {
-          "label": "已合入的查询与评测实现",
-          "url": "https://github.com/IceLab-JCIE/LCA08-Agent4LCA/pull/22",
-          "scope": "private"
-        },
-        {
-          "label": "源码与实验",
-          "url": "https://github.com/wuhongwei-szu/LCA-agentRL",
-          "scope": "private"
-        },
-        {
-          "label": "LoRA 模型与恢复说明",
-          "url": "https://github.com/wuhongwei-szu/LCA-agentRL/releases/tag/lca-gwp-lora-v7-v10-archive-v1",
-          "scope": "private"
+          "label": "重复查表与工具预算分析",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/lca.md#模型什么时候在重复劳动",
+          "scope": "public"
         }
       ],
       "sample": {
@@ -639,16 +609,6 @@
           "label": "采集恢复测试与逆序反例",
           "url": "https://github.com/wuhongwei-szu/AIRSEAI-2.0/blob/personal/blindpeg-vr/tests/test_collection_recovery.py",
           "scope": "public"
-        },
-        {
-          "label": "ACT 权重和轨迹恢复包",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/releases/tag/blindpeg-act-evidence-v1",
-          "scope": "private"
-        },
-        {
-          "label": "个人复跑包的逐文件检查",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/blob/87d2f33d9bfe58d6b68edca285954730f6bc20b8/reproduction/blindpeg/README.md",
-          "scope": "private"
         }
       ]
     },
@@ -713,26 +673,6 @@
           "label": "插销起点与叠块松手后对照图",
           "url": "assets/openarm-checks.png",
           "scope": "public"
-        },
-        {
-          "label": "复现代码与逐项记录",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/blob/66d8c0a4931c7a5aa396f6438be6ab85ffac630d/reproduction/stackcube/README.md",
-          "scope": "private"
-        },
-        {
-          "label": "示范、三摄 ACT、行为克隆与 PPO 检查点",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/releases/tag/stackcube-reproduction-v1",
-          "scope": "private"
-        },
-        {
-          "label": "PPO 配置提交",
-          "url": "https://github.com/zhouhongjun-cuhk/airseai-lab/pull/7",
-          "scope": "private"
-        },
-        {
-          "label": "个人恢复包的验证步骤",
-          "url": "https://github.com/wuhongwei-szu/airseai-lab/blob/3a959e72967897a2dd493d8b979afbe3b671bd6e/reproduction/stackcube/README.md",
-          "scope": "private"
         }
       ]
     },
@@ -793,7 +733,7 @@
         {
           "image": "assets/piper-outcomes.png",
           "alt": "48 个摆位中三种方法的逐次成败和未下插记录",
-          "caption": "新组 48 个摆位，每列同一起点。绿色背景标出新增成功。"
+          "caption": "前一批 48 个摆位，每列对应同一个起点。绿色背景标出双指反馈额外救回的摆位。"
         },
         {
           "image": "assets/piper-pads.png",
@@ -813,7 +753,12 @@
       ],
       "links": [
         {
-          "label": "48 个摆位的逐例对照图",
+          "label": "四种方法在同一批 48 个摆位上的逐组得失",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/piper.md",
+          "scope": "public"
+        },
+        {
+          "label": "前一批 48 个摆位的逐例对照图",
           "url": "assets/piper-outcomes.png",
           "scope": "public"
         },
@@ -821,16 +766,6 @@
           "label": "官方 PiPER 模型",
           "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/agilex_piper",
           "scope": "public"
-        },
-        {
-          "label": "仿真、曲线和逐步测量",
-          "url": "https://github.com/wuhongwei-szu/dynamic-peg-in-hole",
-          "scope": "private"
-        },
-        {
-          "label": "新增 48 个摆位的对照与逐例复跑",
-          "url": "https://github.com/wuhongwei-szu/dynamic-peg-in-hole/blob/main/experiments/finger-array/replication.md",
-          "scope": "private"
         }
       ],
       "video": {
@@ -916,11 +851,6 @@
           "label": "检查代码与输入格式",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/code/pipeline",
           "scope": "public"
-        },
-        {
-          "label": "模型与动作恢复",
-          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12",
-          "scope": "private"
         }
       ],
       "video": {
@@ -981,11 +911,6 @@
           "label": "训练曲线",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/celebration_training.png",
           "scope": "public"
-        },
-        {
-          "label": "恢复归档",
-          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12",
-          "scope": "private"
         }
       ],
       "video": {
@@ -1047,11 +972,6 @@
           "label": "训练链与参考出处",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/training.md",
           "scope": "public"
-        },
-        {
-          "label": "恢复归档",
-          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12",
-          "scope": "private"
         }
       ],
       "video": {
@@ -1117,9 +1037,9 @@
           "scope": "public"
         },
         {
-          "label": "整车控制与 CAD 恢复",
-          "url": "https://github.com/wuhongwei-szu/robot-hardware-reproduction",
-          "scope": "private"
+          "label": "视觉端和电控端的通信检查",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/hardware.md",
+          "scope": "public"
         }
       ]
     },
@@ -1158,9 +1078,9 @@
       ],
       "links": [
         {
-          "label": "循迹代码与 STEP 装配",
-          "url": "https://github.com/wuhongwei-szu/robot-hardware-reproduction",
-          "scope": "private"
+          "label": "视觉识别、两次绕障和模拟串口检查",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/hardware.md",
+          "scope": "public"
         }
       ],
       "directory": "相机认色和避障，滑杆夹爪负责取放。"
@@ -1204,9 +1124,9 @@
       ],
       "links": [
         {
-          "label": "Arduino 程序恢复",
-          "url": "https://github.com/wuhongwei-szu/robot-hardware-reproduction",
-          "scope": "private"
+          "label": "小车停车前后的两版程序对照",
+          "url": "https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/hardware.md",
+          "scope": "public"
         }
       ],
       "directory": "循迹、夹取和返程。再用原程序回放，检查小车回到起点后会不会又开走。"

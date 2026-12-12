@@ -95,13 +95,15 @@ class PortfolioTests(unittest.TestCase):
                     build(catalog, Path(directory))
                 self.assertEqual(list(Path(directory).iterdir()), [])
 
-    def test_project_links_keep_access_labels(self):
+    def test_public_catalog_does_not_offer_restricted_links(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
         for project in catalog["projects"]:
-            public, _, restricted = sources(project).partition("<details>")
-            for item in project["links"]:
-                target = restricted if item["scope"] == "private" else public
-                self.assertIn(item["label"], target, project["id"])
+            markup = sources(project)
+            for link in project["links"]:
+                self.assertEqual(link["scope"], "public")
+                self.assertIn(link["label"], markup)
+        with self.assertRaisesRegex(ValueError, "restricted link"):
+            sources({"id": "example", "links": [{"scope": "private"}]})
 
     def test_media_links_resolve_inside_site(self):
         self.assertEqual(safe_url("assets/mark.svg", "../../"), "../../assets/mark.svg")

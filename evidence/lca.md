@@ -61,4 +61,4 @@
 
 我建立固定文本的 162 题选证评测，开发 PDF 检索、查页读表、请求评分和逐引文复核，并把真实工具交互转为 Qwen3.5-9B 的训练前缀。在短引用接口的同题对照中，未训练底座正确直接完成 0/6，v7 SFT 完成 2/6。v10 以 19 条完整教师轨迹构成 82 个动作前缀，完成全部 82 次训练更新。检索规模、系统测试和同底座微调各按原实验计算。
 
-[项目展示](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/) · [团队合入的查询和评测实现（项目权限）](https://github.com/IceLab-JCIE/LCA08-Agent4LCA/pull/22) · [个人模型归档（项目权限）](https://github.com/wuhongwei-szu/LCA-agentRL/releases/tag/lca-gwp-lora-v7-v10-archive-v1)
+[项目展示](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/) · [切换石膏板厚度，核对声明原件](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example)

@@ -38,15 +38,11 @@ python evidence/boards.py
 - **Big Fish Terminal**　[模拟第三个文件写入失败和安装期间的用户编辑](https://github.com/wuhongwei-szu/big-fish-terminal/blob/main/tests/test_install.py)
 - **DeepSeek Balance Widget**　[月度重算、缓存占用与重试](https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/blob/main/tests/UsageTests.cs) · [Windows 构建与测试](https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/actions/runs/48997502890)
 
-## 私有源码、模型和恢复包（需相应仓库权限）
+## 仿真对照与实物记录
 
-| 方向 | 已归档内容 |
-| --- | --- |
-| OpenArm 三项操作 | [复跑入口与固定版本](https://github.com/wuhongwei-szu/airseai-lab/blob/1ffc2cbd9c097dcb37555cc9c622bd3789a780ac/MY_EXPERIMENTS.md) · [PlaceTube 两阶段策略与示范](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/placetube-rgb-stock-c-v1) · [BlindPeg 左右臂 ACT 与训练数据](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/blindpeg-act-evidence-v1) · [StackCube 示范、三摄 ACT、BC 与 PPO 检查点](https://github.com/wuhongwei-szu/airseai-lab/releases/tag/stackcube-reproduction-v1) |
-| 人形运动 | [源码、参考动作、选定检查点及回放验收](https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12) · [T800 行走项目](https://github.com/wuhongwei-szu/smp-t800-locomotion) |
-| 建筑碳查询 | [LCA 源码与实验](https://github.com/wuhongwei-szu/LCA-agentRL) · [v7、v10 LoRA 与恢复说明](https://github.com/wuhongwei-szu/LCA-agentRL/releases/tag/lca-gwp-lora-v7-v10-archive-v1) |
-| 动态插销与实物硬件 | [PiPER 自由孔座源码、资产版本与测量](https://github.com/wuhongwei-szu/dynamic-peg-in-hole) · [RDK X5、STM32、Arduino 与 STEP 文件](https://github.com/wuhongwei-szu/robot-hardware-reproduction) |
+- [PiPER 插销](piper.md)　同一批摆位四种方法，分别统计真正触底、接触后没到底和未下插。腕力单独比较。
+- [三台小车](hardware.md)　把原程序放回电脑上，检查红外循迹的终点动作、视觉取放顺序和串口一致性。
 
 ## 怎么更新这个站点
 
-项目名称、描述和媒体路径集中在 [catalog.json](../catalog.json)。修改后执行 `python -B build.py` 更新个人主页 README、首页和项目页，执行 `python -B build.py --check` 检查生成结果。`python -B -m unittest` 会继续核对本地链接、实验分组、角点统计和步态记录。步态播放器的数据来自运动仓库的 `python scripts/check_replays.py --export playback.json`，将输出保存为本站的 `assets/t800.json`。
+项目名称、描述和媒体路径集中在 [catalog.json](../catalog.json)。修改后执行 `python -B build.py` 更新个人主页 README、首页和项目页，执行 `python -B build.py --check` 检查生成结果。`python -B -m unittest` 会继续核对本地链接、实验分组、角点统计和步态记录。步态播放器的数据来自运动仓库的 `python scripts/check_replays.py --foot-speeds --export playback.json`，将输出保存为本站的 `assets/t800.json`。

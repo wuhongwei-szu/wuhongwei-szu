@@ -125,16 +125,15 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
 
 
 def sources(project):
-    public, private = [], []
+    items = []
     for item in project.get("links", []):
-        if item.get("scope") not in ("public", "private"):
-            raise ValueError(f"Unknown source visibility for {project['id']}")
-        group = private if item["scope"] == "private" else public
-        group.append(f'<li><a href="{e(safe_url(item["url"],"../../"))}">{e(item["label"])} ↗</a></li>')
-    result = f'<ul>{"".join(public)}</ul>' if public else ""
-    if private:
-        result += f'<details><summary>源码与归档（需项目权限）</summary><ul>{"".join(private)}</ul></details>'
-    return f'<section id="sources" class="sources"><h2>代码和相关资料</h2>{result}</section>' if result else ""
+        if item.get("scope") != "public":
+            raise ValueError(f"Unknown source visibility or restricted link for {project['id']}")
+        href = e(safe_url(item["url"], "../../"))
+        items.append(f'<li><a href="{href}">{e(item["label"])} ↗</a></li>')
+    if not items:
+        return ""
+    return f'<section id="sources" class="sources"><h2>代码和相关资料</h2><ul>{"".join(items)}</ul></section>'
 
 
 def detail(data, project, group, next_project, holdout):
