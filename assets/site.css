@@ -140,10 +140,11 @@ figcaption { margin-top: .64rem; }
 .scrub { max-width: 100%; gap: 1rem; flex-wrap: nowrap; margin-top: .5rem; color: var(--muted); font-size: .9rem; }
 .scrub input { width: 100%; min-width: 0; flex: 1; height: 33px; accent-color: var(--accent); }
 .scrub output { min-width: 3rem; text-align: right; font-variant-numeric: tabular-nums; }
-.cloud-stage { border-radius: .5rem; background: #091821; overflow: hidden; }
+.cloud-stage { position: relative; aspect-ratio: 8 / 5; border-radius: .5rem; background: #091821; overflow: hidden; }
 .cloud-stage canvas { touch-action: pan-y; cursor: grab; }
 .cloud-stage canvas:active { cursor: grabbing; }
-#cloud[aria-busy=true] .cloud-stage { opacity: .65; }
+.load-status { position: absolute; inset: auto 0 0; padding: .7rem; text-align: center; color: white; background: #091821de; font-size: .9rem; }
+.cloud-stage img[hidden] ~ .load-status { inset: 0; display: grid; place-items: center; }
 .example, .experiment, .boards { background: #f1f5fa; border-radius: .7rem; padding: clamp(1rem,3vw,2rem); }
 .experiment .switch { margin-block: 1rem .75rem; }
 .criterion { font-size: .93rem; }

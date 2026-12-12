@@ -210,7 +210,8 @@ def cloud_panel(project):
     return f"""<figure id="cloud" class="demo">
 <div class="switch" role="group" aria-label="真机操作回合" hidden>{controls}</div>
 <div class="cloud-stage">{picture(project['image'],project['alt'],'../../',True)}
-<canvas width="768" height="480" role="img" aria-label="机械臂与工作台的高度着色点云" hidden></canvas></div>
+<canvas width="768" height="480" role="img" aria-label="机械臂与工作台的高度着色点云" hidden></canvas>
+<p class="load-status" role="status" hidden></p></div>
 <label class="scrub" hidden>水平旋转<input type="range" min="0" max="35" value="0" aria-label="水平角度"><output>0°</output></label>
 <figcaption>基座单机深度 · 每帧取 20,000 点。蓝色较低，黄色较高。拖动切换 36 个预渲染视角，空白处保留原有深度缺口。</figcaption>
 </figure>"""

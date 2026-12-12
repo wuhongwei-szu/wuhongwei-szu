@@ -75,29 +75,52 @@ function clouds(root) {
                       width, height, 0, 0, width, height);
   }
 
-  choices(root, src => {
+  const status = root.querySelector(".load-status");
+  const views = [...root.querySelectorAll(".switch button")];
+  function imageFor(src, priority) {
     if (!cache.has(src)) {
       const image = new Image();
+      image.fetchPriority = priority;
       image.src = src;
       cache.set(src, image);
     }
-    sheet = cache.get(src);
-    const next = sheet;
-    label.hidden = true;
+    return cache.get(src);
+  }
+  function warmOtherView(current) {
+    const connection = navigator.connection;
+    if (connection?.saveData || /2g/.test(connection?.effectiveType || "")) return;
+    for (const button of views) {
+      if (button.dataset.key !== current) imageFor(button.dataset.key, "low");
+    }
+  }
+
+  choices(root, src => {
+    const episode = views.find(b => b.dataset.key === src).textContent;
+    const next = imageFor(src, "high");
+    sheet = next;
+    slider.disabled = true;
     canvas.hidden = true;
-    fallback.hidden = false;
+    // Only the first episode has a static fallback. Never mix its image with the second label.
+    fallback.hidden = src !== views[0].dataset.key;
+    status.hidden = false;
+    status.textContent = "正在载入 " + episode + " 的旋转视角…";
     root.setAttribute("aria-busy", "true");
     next.decode().then(() => {
       if (next !== sheet) return;
       paint(Number(slider.value));
+      canvas.setAttribute("aria-label", episode + " · 机械臂与工作台的高度着色点云");
       canvas.hidden = false;
       fallback.hidden = true;
+      status.hidden = true;
       label.hidden = false;
+      slider.disabled = false;
       root.removeAttribute("aria-busy");
+      warmOtherView(src);
     }).catch(() => {
       if (next !== sheet) return;
+      cache.delete(src);
       root.removeAttribute("aria-busy");
-      root.querySelector("figcaption").textContent = "视角文件未载入。静态图为回合一第 275 帧。";
+      status.textContent = episode + " 加载失败。请再次选择该回合重试。";
     });
   });
   slider.addEventListener("input", () => paint(Number(slider.value)));

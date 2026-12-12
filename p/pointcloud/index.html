@@ -25,7 +25,8 @@
 <h1>真机 RGB-D 采集与多视角点云</h1><p class="project-intro">我负责团队复现中的真机采集与诊断。针对夹爪遮挡与透明管架的深度缺口，接入侧面相机，逐帧检查动作、深度和棋盘格是否可用。</p></header><figure id="cloud" class="demo">
 <div class="switch" role="group" aria-label="真机操作回合" hidden><button type="button" aria-pressed="true" data-key="../../assets/cloud-turn-1.webp">回合一 · 第 275 帧</button><button type="button" aria-pressed="false" data-key="../../assets/cloud-turn-2.webp">回合二 · 第 265 帧</button></div>
 <div class="cloud-stage"><img src="../../assets/cloud-height.png" alt="基座相机第一个回合第 275 帧的真机点云，按高度着色" loading="eager" decoding="async">
-<canvas width="768" height="480" role="img" aria-label="机械臂与工作台的高度着色点云" hidden></canvas></div>
+<canvas width="768" height="480" role="img" aria-label="机械臂与工作台的高度着色点云" hidden></canvas>
+<p class="load-status" role="status" hidden></p></div>
 <label class="scrub" hidden>水平旋转<input type="range" min="0" max="35" value="0" aria-label="水平角度"><output>0°</output></label>
 <figcaption>基座单机深度 · 每帧取 20,000 点。蓝色较低，黄色较高。拖动切换 36 个预渲染视角，空白处保留原有深度缺口。</figcaption>
 </figure><dl class="metrics"><div><dt>基座回放</dt><dd><strong>809 帧</strong><p class="">两回合各 410、399 帧，15 Hz。</p></dd></div><div><dt>四机位静止联采</dt><dd><strong>各 274 帧</strong><p class="">10 秒内每路均有 274 个不同设备时间戳。</p></dd></div><div><dt>侧机桌面棋盘完整检出</dt><dd><strong>60 / 421</strong><p class="">每次都找到 17 × 17 个内角点。</p></dd></div></dl><section class="boards demo" id="boards"><h2>新侧机位能识别哪块棋盘？</h2>
