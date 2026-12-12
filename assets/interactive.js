@@ -58,6 +58,12 @@ function trials(root) {
     reached_without_same_grasp_depth: "到孔口但未同夹插过 25 mm",
   };
   const matrix = root.querySelector(".matrix");
+  const shortcuts = [...root.querySelectorAll(".quick button")];
+  for (const button of shortcuts) {
+    const i = rows.findIndex(row => row.case === button.dataset.key);
+    button.disabled = i < 0;
+    if (i >= 0) button.addEventListener("click", () => show(i));
+  }
   const showFit = fitDiagram(root.querySelector(".fit"), rows);
   const note = root.querySelector("output");
   let selected = rows.findIndex(row => row.case === "071");
@@ -71,6 +77,7 @@ function trials(root) {
     selected = i;
     const row = rows[i];
     for (const [j, button] of cells.entries()) button.setAttribute("aria-pressed", String(i === j));
+    for (const button of shortcuts) button.setAttribute("aria-pressed", String(button.dataset.key === row.case));
     const events = ["摆位 " + row.case, names[row.stage], "共 " + row.steps + " 步"];
     if (row.depth_step) events.push("第 " + row.depth_step + " 步插过 25 mm");
     if (row.open_step) events.push("第 " + row.open_step + " 步张开");
@@ -190,7 +197,14 @@ function chapters(group) {
       video.currentTime = Number(button.dataset.time);
     });
   }
-  if (!group.dataset.run) group.hidden = false;
+  if (group.dataset.run) return;
+  group.hidden = false;
+  // Only a published frame or step is addressable from an experiment note.
+  const query = new URLSearchParams(location.search);
+  const target = [...group.querySelectorAll("button")].find(button =>
+    ["frame", "step"].some(key => query.has(key) && button.dataset[key] === query.get(key))
+  );
+  if (target) target.click();
 }
 
 // Draw the full trace only once per run. Each frame needs just a cursor and four values.
@@ -356,3 +370,108 @@ document.querySelectorAll("#cloud").forEach(clouds);
 document.querySelectorAll("#example").forEach(example);
 document.querySelectorAll(".chapters").forEach(chapters);
 document.querySelectorAll("#telemetry").forEach(gait);
+
+function routes(root) {
+  const { runs, side_mm: side, radius_mm: radius, hz } = JSON.parse(root.querySelector("script").textContent);
+  const find = selector => root.querySelector(selector);
+  const seed = find("select"), slider = find("input"), goals = find(".route-goals");
+  const status = { finished: "走完一圈", terminated: "提前终止", timeout: "用尽时间" };
+  const time = step => (step / hz).toFixed(2) + " 秒";
+  const labels = ["1", "2", "3", "起点 4"].map(text => {
+    const circle = document.createElementNS(goals.namespaceURI, "circle");
+    const label = document.createElementNS(goals.namespaceURI, "text");
+    label.textContent = text;
+    goals.append(circle, label);
+    return { circle, label };
+  });
+  const play = find(".route-play");
+  let direction, tracks, endStep, frame = null;
+  // Announce waypoint changes, not 50 timestamps per second.
+  find("output").setAttribute("aria-live", "off");
+
+  function pause() {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    play.textContent = "播放路线";
+  }
+
+  function compare() {
+    pause();
+    const pair = runs.filter(r => r.seed === Number(seed.value) && r.direction === direction);
+    endStep = Math.max(...pair.map(r => r.steps));
+    play.disabled = !endStep;
+    const dy = direction === "ccw" ? side : -side;
+    const corners = [[side, 0], [side, dy], [0, dy], [0, 0]];
+    // Use the full pair so the scale stays fixed while scrubbing, even after a missed turn.
+    const points = corners.concat(pair.flatMap(r => r.trace.map(([, x, y]) => [x, y])));
+    const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const scale = 304 / (Math.max(x1 - x0, y1 - y0) + 2 * radius);
+    const xy = ([x, y]) => [180 + (x - (x0 + x1) / 2) * scale, 180 - (y - (y0 + y1) / 2) * scale];
+    find(".route-guide").setAttribute("points", corners.map(xy).join(" "));
+    corners.map(xy).forEach(([x, y], i) => {
+      const { circle, label } = labels[i];
+      circle.setAttribute("cx", x);
+      circle.setAttribute("cy", y);
+      circle.setAttribute("r", radius * scale);
+      label.setAttribute("x", x);
+      label.setAttribute("y", y + (corners[i][1] > dy / 2 ? -1 : 1) * (radius * scale + 14) + 5);
+    });
+    tracks = pair.map(run => {
+      const cls = ".route-" + run.mode;
+      const trace = run.trace.map(([step, x, y]) => [step, ...xy([x, y])]);
+      return { run, trace, line: find("polyline" + cls), marker: find("rect" + cls + ",circle" + cls),
+               note: find('[data-mode="' + run.mode + '"]') };
+    });
+    draw();
+  }
+
+  function draw() {
+    const step = Number(slider.value);
+    find("output").value = time(step);
+    slider.setAttribute("aria-valuetext", time(step) + "，第 " + step + " 步");
+    for (const { run, trace, line, marker, note } of tracks) {
+      const path = [];
+      let [last, x, y] = trace[0];
+      for (const [t, nx, ny] of trace) {
+        if (t > step) {
+          const f = (step - last) / (t - last);
+          x += (nx - x) * f;
+          y += (ny - y) * f;
+          path.push([x, y]);
+          break;
+        }
+        [last, x, y] = [t, nx, ny];
+        path.push([x, y]);
+      }
+      line.setAttribute("points", path.join(" "));
+      marker.setAttribute("transform", "translate(" + x + " " + y + ")");
+      const count = run.visits.filter(t => t <= step).length;
+      const state = step >= run.steps ? time(run.steps) + " " + status[run.status] :
+        step ? "前往 " + (count + 1) + " 号点" : "尚未出发";
+      const text = "已到 " + count + "/4 个点 · " + state;
+      if (note.textContent !== text) note.textContent = text;
+    }
+  }
+  choices(root, key => { direction = key; compare(); });
+  seed.addEventListener("change", compare);
+  slider.addEventListener("input", () => { pause(); draw(); });
+  play.addEventListener("click", () => {
+    if (frame !== null) { pause(); return; }
+    const first = Number(slider.value) >= endStep ? 0 : Number(slider.value);
+    let start;
+    function advance(now) {
+      if (start === undefined) start = now;
+      const step = Math.min(endStep, first + Math.floor((now - start) * hz / 1000));
+      if (step !== Number(slider.value)) { slider.value = step; draw(); }
+      if (step >= endStep) pause();
+      else frame = requestAnimationFrame(advance);
+    }
+    play.textContent = "暂停路线";
+    frame = requestAnimationFrame(advance);
+  });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+  find(".route-view").hidden = false;
+}
+
+document.querySelectorAll("#routes").forEach(routes);

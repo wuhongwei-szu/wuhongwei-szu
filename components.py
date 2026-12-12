@@ -1,6 +1,7 @@
 """HTML components and media panels shared by the public project pages."""
 
 import json
+from math import dist
 from html import escape
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote, unquote, urlsplit
@@ -70,7 +71,8 @@ def chapter_bar(markers, hz, frames, *, run=None, speed=1, steps=False):
         # to the previous presentation timestamp in the browser.
         seek = seconds if steps else (index + 0.25) / hz
         stamp = f"第 {index:,} 步" if steps else f"{seconds:.2f} 秒"
-        buttons.append(f'<button type="button" data-time="{seek:.6f}">'
+        marker = "step" if steps else "frame"
+        buttons.append(f'<button type="button" data-time="{seek:.6f}" data-{marker}="{index}">'
                        f'{e(label)}<small>{stamp}</small></button>')
     label = f' data-run="{e(run)}"' if run else ""
     return (f'<div class="chapters"{label} role="group" aria-label="跳到关键画面" hidden>'
@@ -151,6 +153,10 @@ def trial_panel(rows):
 <div class="switch" role="group" aria-label="选择判据">{buttons}</div>
 <p class="criterion"></p><div class="matrix" role="group" aria-label="{len(rows)} 个摆位"></div>
 <div class="legend">✓ 达标　·　– 未达标</div><output class="case-note"></output>
+<div class="quick" role="group" aria-label="比较两个放稳的摆位">
+<span>两次都放稳了，换着看管尖</span>
+{toggle("摆位 062", "062")}{toggle("摆位 071", "071", True)}
+</div>
 <figure class="fit" hidden>
 <svg viewBox="0 0 240 225" aria-hidden="true">
   <rect x="40" y="31" width="160" height="160" rx="1" fill="#e7f4f1" stroke="#107568" stroke-width="1.3"/>
@@ -170,7 +176,6 @@ def trial_panel(rows):
 <p class="fit-result"></p>
 <p class="fit-xy"></p>
 <p>俯视管轴。绿色方框是中心允许偏移的范围，每轴 ±1 mm。圆环表示孔口处，实心点表示管尖，灰点是其他放稳回合的管尖。</p>
-<p>对比 062 和 071，看看两次都放稳了，为什么只有一次满足严格末态。</p>
 </figcaption>
 </figure>
 {embed({"rows": rows, "criteria": criteria})}</section>"""
@@ -223,12 +228,12 @@ def example_panel(sample):
         rows.append(f"""<div class="answer" data-thickness="{e(opt['thickness'])}">
 <span>{e(opt['thickness'])} mm · 第 {e(opt['group'])} 组</span>
 <div><strong>{e(opt['value'])}</strong> kg CO₂ eq</div>
-<a class="link" href="{url}">核对原件第 {e(opt['page'])} 页 ↗</a></div>""")
+<a class="link" href="{url}">原件第 {e(opt['page'])} 页（PDF）↗</a></div>""")
     return f"""<section class="demo example" id="example"><div><h2>一平方米石膏板，生产阶段排放多少？</h2>
 <p>{e(sample['name'])} · {e(sample['document'])}<br>总全球变暖潜势 · A1–A3</p>
 <div class="switch" role="group" aria-label="石膏板厚度" hidden>{''.join(buttons)}</div></div>
 <div aria-live="polite">{''.join(rows)}</div>
-<p class="legend">原文查表示例。切换厚度查看对应的结果组和页码，页面不调用模型。</p></section>"""
+<p class="legend">按每平方米展示同一份声明的两组原值。切换厚度即可核对结果和页码，网页不调用模型。</p></section>"""
 
 
 def project_media(project):
@@ -244,3 +249,82 @@ def project_media(project):
         note = f'<figcaption>{e(caption)}</figcaption>' if caption else ""
         return f'<figure class="cover"><a href="{src}">{picture(project["image"],project["alt"],"../../",True)}</a>{note}</figure>'
     return ""
+
+
+def check_routes(data):
+    """Validate the compact replay before writing any page."""
+    runs = data["runs"]
+    seeds = range(3001, 3011)
+    keys = {(seed, way, mode) for seed in seeds for way in ("ccw", "cw") for mode in ("timed", "feedback")}
+    if (len(runs) != len(keys) or {(r["seed"], r["direction"], r["mode"]) for r in runs} != keys
+            or (data["hz"], data["limit"], data["side_mm"], data["radius_mm"]) != (50, 1000, 3000, 400)):
+        raise ValueError("Expected paired T800 square routes for both directions and all ten seeds")
+    for run in runs:
+        end, visits, trace = run["steps"], run["visits"], run["trace"]
+        ticks = [t for t, x, y in trace]
+        if (any(type(t) is not int for t in [end, *ticks, *visits]) or not 0 <= end <= data["limit"]
+                or run["status"] not in ("finished", "terminated", "timeout")
+                or (run["status"] == "timeout" and end != data["limit"])
+                or not trace or trace[0] != [0, 0, 0]
+                or any(type(n) is not int for xyz in trace for n in xyz)
+                or ticks != sorted({*range(0, end+1, 5), *visits, end})
+                or (run["status"] == "terminated" and end >= data["limit"])
+                or len(visits) > 4 or visits != sorted(set(visits)) or any(not 1 <= t <= end for t in visits)
+                or (run["status"] == "finished") != (len(visits) == 4)
+                or (len(visits) == 4 and visits[-1] != end)):
+            raise ValueError(f"Check T800 route steps and visits for {run['seed']} {run['direction']} {run['mode']}")
+
+        side = data["side_mm"]
+        y2 = side if run["direction"] == "ccw" else -side
+        goals = [(side, 0), (side, y2), (0, y2), (0, 0)]
+        index = 0
+        for t, x, y in trace:
+            gap = dist((x, y), goals[index]) - data["radius_mm"]
+            # Nearest-mm XY can shift the distance by sqrt(0.5) mm.
+            if (t in visits and gap > .708) or (t not in visits and gap < -.708):
+                raise ValueError("Trace does not match the reported waypoint visits")
+            if t in visits:
+                index += 1
+    demo = {r["mode"]: r for r in runs if r["seed"] == 3001 and r["direction"] == "ccw"}
+    if (demo["timed"]["visits"] != [150] or demo["timed"]["status"] != "timeout"
+            or demo["feedback"]["visits"] != [141, 408, 675, 900]):
+        raise ValueError("Square video differs from the published paired replay")
+    return seeds
+
+
+def route_panel():
+    data = json.loads(project_file("assets/routes.json").read_bytes())
+    seeds = check_routes(data)
+
+    def score(mode):
+        group = [r for r in data["runs"] if r["mode"] == mode]
+        return f"{sum(r['status'] == 'finished' for r in group)}/{len(group)}"
+
+    movie = safe_url("assets/square-3001.mp4", "../../")
+    poster = safe_url("assets/square-3001.png", "../../")
+    options = "".join(f'<option>{seed}</option>' for seed in seeds)
+    return f"""<section class="demo" id="routes">
+<h2>转三个弯，能回到起点吗？</h2>
+<p>同一套行走策略，左边按时转弯，右边每步都根据仿真器给出的位置修正方向。沿边长 3 米的正方形走，20 秒内依次进入四个半径 40 厘米的圆就算完成。</p>
+<figure class="route-movie">
+<video src="{movie}" poster="{poster}" muted controls playsinline preload="none" aria-label="T800 同起点逆时针绕行，左侧按时转向，右侧按位置纠偏"></video>
+<figcaption>初始状态 3001 · 逆时针。右边在 18 秒到达最后一个点，随后定格。左边错过第二个点，继续走到 20 秒。动作按每秒 50 帧原速回放。</figcaption>
+</figure>
+<h3>换个起步姿态再比较</h3>
+<p>10 组初始状态各跑两个方向。按时转向完成 <strong>{score('timed')}</strong> 次，按位置纠偏完成 <strong>{score('feedback')}</strong> 次。编号对应初始姿态和速度的随机种子。下图可以单独播放每一组路线。</p>
+<div class="route-view" hidden>
+<div class="route-select"><label>初态 <select aria-label="初始状态编号">{options}</select></label>
+<div class="switch" role="group" aria-label="绕行方向">{toggle("逆时针", "ccw", True)}{toggle("顺时针", "cw")}</div></div>
+<svg viewBox="0 0 360 360" role="img" aria-label="仿真俯视图，从起点依次走到 1、2、3，再回到起点 4">
+<polygon class="route-guide"/><g class="route-goals"></g>
+<polyline class="route-feedback"/><polyline class="route-timed"/>
+<rect class="route-timed" x="-7" y="-7" width="14" height="14"/><circle class="route-feedback" r="4.5"/>
+</svg>
+<dl aria-live="polite">
+<dt class="route-timed">按时转向</dt><dd data-mode="timed"></dd>
+<dt class="route-feedback">按位置纠偏</dt><dd data-mode="feedback"></dd>
+</dl>
+<div><div class="route-player"><button type="button" class="route-play">播放路线</button>
+<label class="scrub">进度<input type="range" min="0" max="{data['limit']}" value="{data['limit']}" aria-label="两条路线的共同时间"><output></output></label></div>
+<p class="legend">拖动看同一时刻的位置。每 5 步取一点，另保留到点和停止的那一步，中间按步号插值。到点次数由完整轨迹计算，停止后保留最后的位置。</p></div>
+</div>{embed(data)}</section>"""

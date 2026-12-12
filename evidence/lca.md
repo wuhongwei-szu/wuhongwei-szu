@@ -6,7 +6,7 @@
 
 ## 厚度怎么改变引用
 
-同一份 GIB® 石膏板环境产品声明 S-P-01000（v2.2）把 10 mm 和 13 mm 的 Standard 规格列在不同组。取 1 m²、生产阶段 A1–A3、总全球变暖潜势，两个结果分别为 1.20 和 1.68 kg CO₂ eq。可以在[项目页切换厚度](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example)，直接打开原件的[第 20 页](https://epd-australasia.com/wp-content/uploads/2018/05/SP01000-Winstone-Wallboards-EPD-GIB_vNov23.pdf#page=20)或[第 40 页](https://epd-australasia.com/wp-content/uploads/2018/05/SP01000-Winstone-Wallboards-EPD-GIB_vNov23.pdf#page=40)。这是公开声明的查表示例。
+同一份 [GIB® 石膏板环境产品声明 S-P-01000（v2.2）](https://www.environdec.com/library/epd1000)把 10 mm 和 13 mm 的 Standard 规格列在不同组。取 1 m²、生产阶段 A1–A3、总全球变暖潜势，两个结果分别为 1.20 和 1.68 kg CO₂ eq。可以在[项目页切换厚度](https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example)，在原件里核对[第 20 页](https://api.prod.environdec.com/api/v1/EPDLibrary/Files/EPDs/c4309a3b-064e-44ac-95dc-99ca12c1e0dc/Documents#page=20)或[第 40 页](https://api.prod.environdec.com/api/v1/EPDLibrary/Files/EPDs/c4309a3b-064e-44ac-95dc-99ca12c1e0dc/Documents#page=40)。有些浏览器会直接下载原件，可按文件页码查到这两组数据。
 
 ## 表格定位的速度与一致性
 

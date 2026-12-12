@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from build import REPO, ROOT, SITE, build, render_pages, sources
-from components import chapter_bar, safe_url, video_panel
+from components import chapter_bar, check_routes, safe_url, video_panel
 from evidence.boards import read_tracks
 from evidence.placetube import paired_results, read_trials
 from evidence.placetube_clearance import analyze
@@ -182,6 +182,20 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(count, detail)
                 self.assertNotIn(count, profile)
 
+    def test_square_routes_are_paired_and_visits_land_inside_their_goals(self):
+        data = json.loads((ROOT / "assets/routes.json").read_bytes())
+        self.assertEqual(list(check_routes(data)), list(range(3001, 3011)))
+        with patch.dict(data, runs=data["runs"][:-1] + [data["runs"][0]]):
+            with self.assertRaisesRegex(ValueError, "paired T800"):
+                check_routes(data)
+        run = next(r for r in data["runs"] if r["status"] == "finished")
+        with patch.dict(run, trace=run["trace"][:-1]):
+            with self.assertRaisesRegex(ValueError, "steps and visits"):
+                check_routes(data)
+        with patch.dict(run, trace=run["trace"][:-1] + [[run["steps"], 3000, 0]]):
+            with self.assertRaisesRegex(ValueError, "waypoint visits"):
+                check_routes(data)
+
     def test_placement_cohorts_and_denominators(self):
         trials = read_trials()
         counts, probability = paired_results(trials)
@@ -216,6 +230,8 @@ class PortfolioTests(unittest.TestCase):
                 self.assertEqual(rendered.count("data-time="), len(video["chapters"]))
                 for label, index in video["chapters"]:
                     self.assertIn(label, rendered)
+                    marker = "step" if "speed" in video else "frame"
+                    self.assertIn(f'data-{marker}="{index}"', rendered)
                     seconds = (index / video["speed"] if "speed" in video else index + 0.25) / video["fps"]
                     self.assertIn(f'data-time="{seconds:.6f}"', rendered)
         for bad in ([], [["past end", 500]], [["early", -1]], [["fraction", 20.5]], [["a", 0], ["b", 0]]):

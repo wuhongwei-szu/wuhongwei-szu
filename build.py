@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 
-from components import boards_panel, e, picture, project_media, safe_url, trial_panel
+from components import boards_panel, e, picture, project_media, route_panel, safe_url, trial_panel
 from evidence.placetube import read_trials
 from evidence.placetube_clearance import analyze as check_clearance
 
@@ -73,7 +73,7 @@ def feature_preview(project):
         f'<span>第 {e(v["page"])} 页</span></div>' for v in sample["options"]
     )
     return (f'<div class="source-table"><b>{e(sample["name"])} · A1–A3</b>'
-            f'<div class="column-names"><span>厚度</span><span>kg CO₂ eq</span><span>来源</span></div>{rows}</div>')
+            f'<div class="column-names"><span>厚度</span><span>kg CO₂ eq/m²</span><span>来源</span></div>{rows}</div>')
 
 
 def homepage(data, groups):
@@ -96,7 +96,7 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
             continue
         s = p["spotlight"]
         pid = ident(p["id"])
-        anchor = "example" if "sample" in p else "cloud" if "views" in p else "replay"
+        anchor = {"lca": "example", "pointcloud": "cloud", "t800": "routes"}.get(pid, "replay")
         highlights.append(f"""<article class="feature">
 <a href="p/{pid}/index.html#{anchor}"><div class="visual {pid}">{feature_preview(p)}</div>
 <div class="copy"><h3>{e(s['title'])}</h3><p>{e(s['detail'])}</p><span class="link">{e(s['action'])} →</span></div></a></article>""")
@@ -161,6 +161,8 @@ def detail(data, project, group, next_project, holdout):
         extra = trial_panel(holdout)
     elif pid == "pointcloud":
         extra = boards_panel()
+    elif pid == "t800":
+        extra = route_panel()
     onward = f'<a class="onward" href="../{ident(next_project["id"])}/index.html">下一项　{e(next_project["title"])} →</a>'
     main = (title + project_media(project) + facts + extra +
             f'<div class="article">{body}{album}{sources(project)}{onward}</div>')
@@ -183,7 +185,7 @@ def profile_readme(data):
 
 **{link("placetube", "PlaceTube", "#replay")}**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。{link("placetube", "松手后还稳吗？", "#trials")}
 
-- {link("t800", "T800 行走与转向", "#replay")}　拖动回放，看机器人转弯时哪只脚在支撑。
+- {link("t800", "T800 走正方形", "#routes")}　同一起点，按时间转弯和看位置纠偏，哪种走法能绕一圈回来？
 - {link("pointcloud", "真机点云", "#cloud")}　转动视角，看看透明管架在深度相机里缺了哪一块。
 - {link("lca", "LCA Agent", "#example")}　换个石膏板厚度，跟着答案找到碳排数据在原表里的那一格。
 
