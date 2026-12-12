@@ -18,7 +18,7 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
 <a class="brand" href="../../index.html" aria-label="吴鸿威 首页"><img src="../../assets/mark.svg" width="20" height="20" alt="">Hongwei Wu</a>
-<nav aria-label="主导航"><a href="../../index.html#selected">项目</a><a href="../../index.html#publication">论文</a><a href="../../index.html#projects">索引</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
+<nav aria-label="主导航"><a href="../../index.html#selected">演示</a><a href="../../index.html#projects">全部项目</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
 </header>
 <main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
 <a href="../../index.html#group-manipulation">机器人装配</a></nav>
@@ -42,9 +42,10 @@
 <div class="legend"><i class="state-0"></i>无候选<i class="state-1"></i>仅定位<i class="state-2"></i>289 个角点齐全</div>
 <p>同一侧机画面中，只有第 16、219、235 帧同时找齐桌面和画面右侧的角点。双机融合还需要两台相机之间的相对位姿。</p></section><div class="article"><section><h2>一条时长报错，能不能用这批数据？</h2><p class="">两条序列在动作完成后手动结束，采集器仍按每回合 120 秒验收。我逐条比对操作结束事件、控制命令和发令回执，确认保存了 809 帧，再把深度像素投影到机械臂基座坐标系。回放能看见夹爪和桌面，也能看见管架附近的大块缺口。</p></section>
 <section><h2>加一台相机，先检查它实际看到了什么</h2><p class="">我在团队的采集工具上接入侧机深度，和基座、双腕一起试采。随后调整侧机位置，在桌面和两侧腕部所在区域搜索普通棋盘格。程序先找棋盘轮廓，再展开透视，检查能否从原始图像找齐 289 个角点。</p></section>
+<section><h2>整幅画面有深度，管架附近呢？</h2><p class="">我把同一次静止采集的两帧点云各自放回像素网格。基座相机整幅画面有 97.7% 的位置能读到深度，到管架区域只剩 83.8%（3,154/3,763）。侧机的管架区域是 75.3%（2,757/3,661）。</p><p class="">这个区域也包含管架本身的孔隙和背景。两张图的视角不同，单看这两个比例还不能算双机能补回多少点。</p></section>
 <section><h2>从单机检出到双机对齐</h2><p class="">侧机画面中，桌面棋盘每帧都能定位，但只有 60 帧能找齐角点。画面右侧完整检出 20 帧，左侧为 0 帧。下一步是用两台相机共同看见的棋盘估计相对位置，再在其他回合检查管架边缘和孔位能否重合。</p></section>
-<section id="sources" class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/pointcloud.md">采集与标定记录 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/boards.csv">421 帧逐帧检测结果 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/boards.py">复算各区域检出率 ↗</a></li><li><a href="https://jwang771.github.io/3dworldsimulator/">3D World Simulator 原论文与作者演示 ↗</a></li></ul></section><a class="onward" href="../blindpeg/index.html">下一项　BlindPeg · 视觉与触觉插销 →</a></div></main>
+<section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/pointcloud.md">采集与标定记录 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/depth-coverage.csv">静止联采的深度覆盖统计 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/boards.csv">421 帧逐帧检测结果 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/boards.py">复算各区域检出率 ↗</a></li><li><a href="https://jwang771.github.io/3dworldsimulator/">3D World Simulator 原论文与作者演示 ↗</a></li></ul></section><a class="onward" href="../blindpeg/index.html">下一项　BlindPeg · 视觉与触觉插销 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
-<a href="../../resume.pdf">简历 PDF ↗</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+<a href="../../index.html#projects">项目集</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
 </body>
 </html>

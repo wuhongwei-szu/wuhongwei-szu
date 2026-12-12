@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>智能救援机器人 · 吴鸿威</title>
-<meta name="description" content="我负责机械设计、视觉与整车控制联调。搭建差速底盘、分层结构和舵机取物机构，把识球、对准、抓取与投放接成整车流程。">
+<meta name="description" content="我参与机械设计和整车控制联调，把相机、差速底盘和舵机取物架装进一台分层小车。">
 <link rel="canonical" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/">
 <meta property="og:title" content="智能救援机器人 · 吴鸿威">
-<meta property="og:description" content="我负责机械设计、视觉与整车控制联调。搭建差速底盘、分层结构和舵机取物机构，把识球、对准、抓取与投放接成整车流程。">
+<meta property="og:description" content="我参与机械设计和整车控制联调，把相机、差速底盘和舵机取物架装进一台分层小车。">
 <meta property="og:url" content="https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/">
 <meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/rescue.jpg">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
@@ -18,14 +18,14 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
 <a class="brand" href="../../index.html" aria-label="吴鸿威 首页"><img src="../../assets/mark.svg" width="20" height="20" alt="">Hongwei Wu</a>
-<nav aria-label="主导航"><a href="../../index.html#selected">项目</a><a href="../../index.html#publication">论文</a><a href="../../index.html#projects">索引</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
+<nav aria-label="主导航"><a href="../../index.html#selected">演示</a><a href="../../index.html#projects">全部项目</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
 </header>
 <main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
 <a href="../../index.html#group-hardware">实体机器人与嵌入式</a></nav>
 <header class="project-head"><p class="eyebrow">九九归一队 · RDK X5 / STM32</p>
-<h1>智能救援机器人</h1><p class="project-intro">我负责机械设计、视觉与整车控制联调。搭建差速底盘、分层结构和舵机取物机构，把识球、对准、抓取与投放接成整车流程。</p></header><figure class="cover"><a href="../../assets/rescue.jpg"><img src="../../assets/rescue.jpg" alt="智能救援车的真实整车侧面，可见底盘与抓取机构" loading="eager" decoding="async"></a><figcaption>团队原车侧照。</figcaption></figure><p class="takeaway">完成救援车实物、机构 CAD 和上下位机控制联调。</p><div class="article"><section><h2>看见目标后怎样控制整车</h2><p class="">上位机使用 RDK X5 和 YOLOv5 识别目标球体，下位机用 STM32 控制差速行驶和舵机。视觉指令与底盘、夹爪动作通过同一串口协议联调。</p></section>
-<section class="album"><h2>图像记录</h2><div><figure><a href="../../assets/rescue-cad.png"><img src="../../assets/rescue-cad.png" alt="救援车 CAD" loading="lazy" decoding="async"></a><figcaption>机构与整车布置设计。</figcaption></figure></div></section><section id="sources" class="sources"><h2>资料与证据</h2><ul><li><a href="https://etc.gdut.edu.cn/info/1034/2145.htm">广东省大学生工程实践与创新能力大赛赛事公示 ↗</a></li></ul><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/robot-hardware-reproduction">整车控制与 CAD 恢复 ↗</a></li></ul></details></section><a class="onward" href="../winter/index.html">下一项　视觉循迹与智能运载小车 →</a></div></main>
+<h1>智能救援机器人</h1><p class="project-intro">我参与机械设计和整车控制联调，把相机、差速底盘和舵机取物架装进一台分层小车。</p></header><figure class="cover"><a href="../../assets/rescue.jpg"><img src="../../assets/rescue.jpg" alt="智能救援车的真实整车侧面，可见底盘与抓取机构" loading="eager" decoding="async"></a><figcaption>团队原车侧照。</figcaption></figure><p class="takeaway">相机找球，底盘转向靠近目标，到达设定距离后停车并放下取物架。</p><div class="article"><section><h2>画面里不止一个球时，先追哪一个？</h2><p class="">RDK X5 上的 YOLOv5 先筛出置信度超过 0.6 的球，再挑画面里最大的一个。球心偏离图像中心超过 80 像素时，小车先转向。</p><p class="">我把动作指令通过串口发给 STM32。按球的已知尺寸估距，进入 11.3 cm 的设定范围后，程序发出停车和放下取物架的命令。</p></section>
+<section class="album"><h2>图像记录</h2><div><figure><a href="../../assets/rescue-cad.png"><img src="../../assets/rescue-cad.png" alt="救援车 CAD" loading="lazy" decoding="async"></a><figcaption>机构与整车布置设计。</figcaption></figure></div></section><section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://etc.gdut.edu.cn/info/1034/2145.htm">广东省大学生工程实践与创新能力大赛赛事公示 ↗</a></li></ul><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/robot-hardware-reproduction">整车控制与 CAD 恢复 ↗</a></li></ul></details></section><a class="onward" href="../winter/index.html">下一项　视觉循迹与智能运载小车 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
-<a href="../../resume.pdf">简历 PDF ↗</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+<a href="../../index.html#projects">项目集</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
 </body>
 </html>

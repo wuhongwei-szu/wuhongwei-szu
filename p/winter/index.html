@@ -18,14 +18,15 @@
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
 <a class="brand" href="../../index.html" aria-label="吴鸿威 首页"><img src="../../assets/mark.svg" width="20" height="20" alt="">Hongwei Wu</a>
-<nav aria-label="主导航"><a href="../../index.html#selected">项目</a><a href="../../index.html#publication">论文</a><a href="../../index.html#projects">索引</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
+<nav aria-label="主导航"><a href="../../index.html#selected">演示</a><a href="../../index.html#projects">全部项目</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
 </header>
 <main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
 <a href="../../index.html#group-hardware">实体机器人与嵌入式</a></nav>
 <header class="project-head"><p class="eyebrow">AL &amp; 开源冬令营 · SolidWorks / OpenCV</p>
-<h1>视觉循迹与智能运载小车</h1><p class="project-intro">设计双层底板和槽口滑杆夹爪，用颜色、二值化和形态学处理提取行驶线与物块，连接视觉、循迹和停车取放。</p></header><figure class="cover"><a href="../../assets/winter-assembly.png"><img src="../../assets/winter-assembly.png" alt="运载小车的原始三维总装图" loading="eager" decoding="async"></a><figcaption>原设计书中的整车装配。</figcaption></figure><p class="takeaway">交付整车装配、夹爪设计与循迹控制。</p><div class="article"><section><h2>我的工作</h2><p class="">从结构装配到整车联调，我用 RDK X5 处理图像、STM32 接收动作指令，按停车、取物、搬运和放置组织控制。</p></section>
-<section class="album"><h2>图像记录</h2><div><figure><a href="../../assets/winter-gripper.png"><img src="../../assets/winter-gripper.png" alt="槽口滑杆夹爪 CAD" loading="lazy" decoding="async"></a><figcaption>夹爪几何与滑杆配合。</figcaption></figure></div></section><section id="sources" class="sources"><h2>资料与证据</h2><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/robot-hardware-reproduction">循迹代码与 STEP 装配 ↗</a></li></ul></details></section><a class="onward" href="../arduino/index.html">下一项　Arduino 红外循迹搬运车 →</a></div></main>
+<h1>视觉循迹与智能运载小车</h1><p class="project-intro">设计双层底板和槽口滑杆夹爪，用颜色、二值化和形态学处理提取行驶线与物块，连接视觉、循迹和停车取放。</p></header><figure class="cover"><a href="../../assets/winter-assembly.png"><img src="../../assets/winter-assembly.png" alt="运载小车的原始三维总装图" loading="eager" decoding="async"></a><figcaption>原设计书中的整车装配。</figcaption></figure><p class="takeaway">把颜色识别、循迹和滑杆夹爪接起来，完成小车停车取放。</p><div class="article"><section><h2>为什么换掉打印齿轮</h2><p class="">我们要夹的是海绵块。原来的打印齿轮容易断齿，后来改成槽口配滑杆，带着夹爪直线开合。相机沿黑线找方向，遇到橙色障碍分四段绕开，在两次有效红线处分别取物和放下。</p></section>
+<section><h2>给原程序换一台模拟相机</h2><p class="">我把合成的 640 × 480 图像送进原控制程序，串口输出留在内存里。小车控制逻辑走过 21 次状态切换，经过两轮绕障，最终发出放置指令。记录的 3,783 个模拟串口帧格式和校验全部通过。</p></section>
+<section class="album"><h2>图像记录</h2><div><figure><a href="../../assets/winter-gripper.png"><img src="../../assets/winter-gripper.png" alt="槽口滑杆夹爪 CAD" loading="lazy" decoding="async"></a><figcaption>夹爪几何与滑杆配合。</figcaption></figure></div></section><section id="sources" class="sources"><h2>代码和相关资料</h2><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/robot-hardware-reproduction">循迹代码与 STEP 装配 ↗</a></li></ul></details></section><a class="onward" href="../arduino/index.html">下一项　Arduino 红外循迹搬运车 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
-<a href="../../resume.pdf">简历 PDF ↗</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+<a href="../../index.html#projects">项目集</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
 </body>
 </html>

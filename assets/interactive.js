@@ -13,6 +13,42 @@ function choices(root, select) {
   group.hidden = false;
 }
 
+function fitDiagram(figure, rows) {
+  const cloud = figure.querySelector(".fit-cloud");
+  const current = figure.querySelector(".fit-current");
+  const tip = current.querySelector(".at-tip");
+  const mouth = current.querySelector(".at-mouth");
+  const segment = current.querySelector("line");
+  const coords = ([x, y]) => [120 + x * 80, 111 - y * 80];
+  const setXY = (el, [x, y], suffix = "") => {
+    el.setAttribute(suffix ? "x" + suffix : "cx", x);
+    el.setAttribute(suffix ? "y" + suffix : "cy", y);
+  };
+  for (const { fit } of rows) {
+    if (!fit) continue;
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    dot.setAttribute("r", 2.5);
+    setXY(dot, coords(fit.tip));
+    cloud.append(dot);
+  }
+  return ({ fit, case: id }) => {
+    figure.hidden = !fit;
+    if (!fit) return;
+    current.style.color = fit.strict_end ? "#164abb" : "#a93410";
+    setXY(tip, coords(fit.tip));
+    setXY(mouth, coords(fit.mouth));
+    setXY(segment, coords(fit.tip), "1");
+    setXY(segment, coords(fit.mouth), "2");
+    const margin = fit.clearance_mm;
+    const offset = margin < 0 ? "横向超出" : "最小净空";
+    figure.querySelector(".fit-result").textContent =
+      id + " · " + offset + " " + Math.abs(margin).toFixed(3) + " mm";
+    const xy = point => point.map(n => n.toFixed(3)).join(", ");
+    figure.querySelector(".fit-xy").textContent =
+      "孔口 (" + xy(fit.mouth) + ")，管尖 (" + xy(fit.tip) + ")，单位 mm。";
+  };
+}
+
 function trials(root) {
   const { rows, criteria } = JSON.parse(root.querySelector("script").textContent);
   const names = {
@@ -22,6 +58,7 @@ function trials(root) {
     reached_without_same_grasp_depth: "到孔口但未同夹插过 25 mm",
   };
   const matrix = root.querySelector(".matrix");
+  const showFit = fitDiagram(root.querySelector(".fit"), rows);
   const note = root.querySelector("output");
   let selected = rows.findIndex(row => row.case === "071");
   const cells = rows.map((row, i) => {
@@ -38,7 +75,9 @@ function trials(root) {
     if (row.depth_step) events.push("第 " + row.depth_step + " 步插过 25 mm");
     if (row.open_step) events.push("第 " + row.open_step + " 步张开");
     events.push(row.strict_end ? "末态严格合格" : "末态未达严格要求");
+    if (row.fit) events.push("末帧插深 " + row.fit.depth_mm.toFixed(2) + " mm");
     note.textContent = events.join(" · ");
+    showFit(row);
   }
   choices(root, key => {
     const [, label, description] = criteria.find(([id]) => key === id);

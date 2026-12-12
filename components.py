@@ -108,6 +108,28 @@ def trial_panel(rows):
 <div class="switch" role="group" aria-label="选择判据">{buttons}</div>
 <p class="criterion"></p><div class="matrix" role="group" aria-label="{len(rows)} 个摆位"></div>
 <div class="legend">✓ 达标　·　– 未达标</div><output class="case-note"></output>
+<figure class="fit" hidden>
+<svg viewBox="0 0 240 225" aria-hidden="true">
+  <rect x="40" y="31" width="160" height="160" rx="1" fill="#e7f4f1" stroke="#107568" stroke-width="1.3"/>
+  <path d="M20 111H220 M120 10V211" stroke="#74889c" stroke-width=".8" stroke-dasharray="3 4"/>
+  <g fill="#52687e" font-size="11" text-anchor="middle">
+    <text x="40" y="211">−1</text><text x="120" y="211">0</text><text x="200" y="211">+1</text>
+    <text x="17" y="35">+1</text><text x="17" y="195">−1</text><text x="218" y="16">mm</text>
+  </g>
+  <g class="fit-cloud" fill="#738ba3" opacity=".55"></g>
+  <g class="fit-current" stroke="currentColor" fill="currentColor">
+    <line stroke-width="2"/><circle class="at-mouth" r="6" fill="none" stroke-width="2"/>
+    <circle class="at-tip" r="3"/>
+  </g>
+</svg>
+<figcaption>
+<h3>松手后，管子离孔壁还有多远？</h3>
+<p class="fit-result"></p>
+<p class="fit-xy"></p>
+<p>俯视管轴。绿色方框是中心允许偏移的范围，每轴 ±1 mm。圆环表示孔口处，实心点表示管尖，灰点是其他放稳回合的管尖。</p>
+<p>对比 062 和 071，看看两次都放稳了，为什么只有一次满足严格末态。</p>
+</figcaption>
+</figure>
 {embed({"rows": rows, "criteria": criteria})}</section>"""
 
 

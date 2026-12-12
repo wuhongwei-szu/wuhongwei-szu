@@ -12,6 +12,7 @@ from build import ROOT, build, sources
 from components import safe_url
 from evidence.boards import read_tracks
 from evidence.placetube import paired_results, read_trials
+from evidence.placetube_clearance import analyze
 
 
 class References(HTMLParser):
@@ -35,8 +36,9 @@ class PortfolioTests(unittest.TestCase):
     def test_generated_pages_and_navigation(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
         build(catalog, ROOT, check=True)
-        files = [ROOT / f for f in ("index.html", "resume.html", "resume-en.html")]
-        files.extend(ROOT / "p" / p["id"] / "index.html" for p in catalog["projects"])
+        files = [ROOT / "index.html", *(ROOT / "p").glob("*/index.html")]
+        names = {name for p in catalog["projects"] for name in (p["id"], *p.get("aliases", []))}
+        self.assertEqual({path.parent.name for path in files[1:]}, names)
         pages = {path: References(path) for path in files}
         for source, doc in pages.items():
             for ref in doc.targets:
@@ -124,14 +126,34 @@ class PortfolioTests(unittest.TestCase):
                         build(catalog, Path(directory))
                     self.assertEqual(list(Path(directory).iterdir()), [])
 
+    def test_finished_placements_match_the_release_geometry(self):
+        trials = read_trials()
+        geometry = analyze(trials)
+        self.assertEqual(len(geometry), 38)
+        outside = {key for key, g in geometry.items() if g["clearance_mm"] < 0}
+        self.assertEqual(len(outside), 22)
+        self.assertIn("062", outside)
+        self.assertNotIn("071", outside)
+        self.assertEqual(sum(trials["holdout", key, "C"]["strict_entry"] for key in outside), 21)
+        self.assertTrue(all(v["open_window_strict_steps"] == 8 * int(v["strict_end"])
+                            for v in geometry.values()))
+        trials["holdout", "071", "C"]["strict_end"] = False
+        with self.assertRaisesRegex(ValueError, "Strict endpoint"):
+            analyze(trials)
+
     def test_profile_and_explorer_use_one_snapshot(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
         trials = read_trials()
+        geometry = analyze(trials)
         trials["holdout", "071", "C"].update(placed=False, strict_end=False)
-        with tempfile.TemporaryDirectory() as directory, patch("build.read_trials", return_value=trials) as read:
+        geometry.pop("071")
+        with (tempfile.TemporaryDirectory() as directory,
+              patch("build.read_trials", return_value=trials) as read,
+              patch("build.check_clearance", return_value=geometry) as verify):
             target = Path(directory)
             build(catalog, target)
             read.assert_called_once()
+            verify.assert_called_once_with(trials)
             for path in ("README.md", "p/placetube/index.html"):
                 text = (target / path).read_text(encoding="utf-8")
                 self.assertIn("37/50", text)
