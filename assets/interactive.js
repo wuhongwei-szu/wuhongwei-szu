@@ -190,7 +190,7 @@ function chapters(group) {
       video.currentTime = Number(button.dataset.time);
     });
   }
-  group.hidden = false;
+  if (!group.dataset.run) group.hidden = false;
 }
 
 // Draw the full trace only once per run. Each frame needs just a cursor and four values.
@@ -229,6 +229,38 @@ function speedChart(canvas, run) {
   };
 }
 
+function gaitControls(root, video, skip) {
+  const bar = root.querySelector(".transport");
+  const play = bar.querySelector(".play");
+  const rate = bar.querySelector(".rate");
+  const expand = bar.querySelector(".expand");
+  const label = () => { play.textContent = video.paused ? (video.ended ? "重播" : "播放") : "暂停"; };
+  const toggle = () => {
+    if (video.paused) video.play().catch(() => { video.controls = true; });
+    else video.pause();
+  };
+  play.addEventListener("click", toggle);
+  video.addEventListener("click", () => { if (!video.controls) toggle(); });
+  for (const event of ["play", "pause", "ended", "loadeddata"]) video.addEventListener(event, label);
+  const applyRate = () => { video.defaultPlaybackRate = video.playbackRate = Number(rate.value); };
+  rate.addEventListener("change", applyRate);
+  video.addEventListener("loadedmetadata", applyRate);
+  bar.querySelector(".prev").addEventListener("click", () => skip(-1));
+  bar.querySelector(".next").addEventListener("click", () => skip(1));
+  expand.hidden = !document.fullscreenEnabled || !video.requestFullscreen;
+  expand.addEventListener("click", () => {
+    video.requestFullscreen().catch(() => { video.controls = true; });
+  });
+  document.addEventListener("fullscreenchange", () => {
+    video.controls = document.fullscreenElement === video;
+  });
+  video.addEventListener("error", () => { video.controls = true; });
+  // Keep controls below the feet, with native controls in full screen and without JS.
+  video.controls = false;
+  bar.hidden = false;
+  label();
+}
+
 function gait(panel) {
   const root = panel.parentElement;
   const runs = JSON.parse(panel.querySelector("script").textContent);
@@ -237,9 +269,18 @@ function gait(panel) {
   const step = panel.querySelector("#step");
   const command = panel.querySelector(".target");
   const measured = panel.querySelector(".measured");
+  const horizontal = panel.querySelector(".horizontal");
+  const vTarget = panel.querySelector(".v-command");
+  const vLine = panel.querySelector(".v-measured");
+  const tip = panel.querySelector(".v-tip");
+  const bars = root.querySelectorAll(".chapters[data-run]");
   const left = panel.querySelector("#left");
   const right = panel.querySelector("#right");
   let run, cursor, last;
+  function foot(node, label, speed) {
+    node.textContent = label + (speed == null ? "离地" : "着地 · " + speed.toFixed(3) + " m/s");
+    node.classList.toggle("down", speed != null);
+  }
   function display(time) {
     const index = Math.max(0, Math.min(run.measured.length - 1, Math.floor(time * run.hz + 1e-5)));
     if (index === last) return;
@@ -247,34 +288,49 @@ function gait(panel) {
     slider.value = index;
     step.textContent = (index + 1) + " / " + run.measured.length + " 步";
     slider.setAttribute("aria-valuetext", step.textContent);
+    // In a ground-plane view with the command pointing up, left is negative SVG x.
+    const scale = 54 / Math.max(1, run.command[index], run.horizontal[index]);
+    const x = 66 - scale * run.lateral[index];
+    const y = 66 - scale * run.measured[index];
+    vTarget.setAttribute("d", "M66 66V" + (66 - scale * run.command[index]));
+    vLine.setAttribute("d", "M66 66L" + x + " " + y);
+    tip.setAttribute("cx", x);
+    tip.setAttribute("cy", y);
     command.textContent = "指令 " + run.command[index].toFixed(2) + " m/s";
-    measured.textContent = "实测 " + run.measured[index].toFixed(3) + " m/s";
-    left.textContent = run.left[index] ? "左脚着地" : "左脚离地";
-    right.textContent = run.right[index] ? "右脚着地" : "右脚离地";
-    left.classList.toggle("down", Boolean(run.left[index]));
-    right.classList.toggle("down", Boolean(run.right[index]));
+    measured.textContent = "沿指令方向 " + run.measured[index].toFixed(3) + " m/s";
+    horizontal.textContent = "水平合速度 " + run.horizontal[index].toFixed(3) + " m/s";
+    foot(left, "左脚", run.left_speed[index]);
+    foot(right, "右脚", run.right_speed[index]);
     cursor(index);
   }
   choices(root, key => {
     const resume = !video.paused;
-    const switching = run && run !== runs[key];
+    const previous = run;
     run = runs[key];
-    if (switching) {
-      video.removeAttribute("poster");
-      video.src = run.url;
-      if (resume) video.play().catch(() => {});
-    }
+    if (run === previous) return;
+    // Only the two turns share the same time line. Allow immediate switching
+    // before metadata arrives by setting the default playback position.
+    const paired = previous && previous.measured.length === run.measured.length && previous.hz === run.hz;
+    const index = paired ? last : 0;
+    for (const bar of bars) bar.hidden = bar.dataset.run !== key;
     last = -1;
     slider.max = run.measured.length - 1;
     cursor = speedChart(panel.querySelector("canvas"), run);
-    display(video.currentTime);
+    video.removeAttribute("poster");
+    if (previous) video.src = run.url;
+    video.currentTime = (index + 0.25) / run.hz;
+    if (resume) video.play().catch(() => {});
+    display(index / run.hz);
   });
-  slider.addEventListener("input", () => {
-    const position = (Number(slider.value) + 0.25) / run.hz;
+  function seek(frame) {
+    const clamped = Math.max(0, Math.min(run.measured.length - 1, frame));
+    const position = (clamped + 0.25) / run.hz;
     video.pause();
     video.currentTime = position;
     display(position);
-  });
+  }
+  slider.addEventListener("input", () => seek(Number(slider.value)));
+  gaitControls(root, video, offset => seek(last + offset));
   for (const name of ["seeked", "loadeddata", "ended", "pause"]) {
     video.addEventListener(name, () => display(video.currentTime));
   }
@@ -288,6 +344,7 @@ function gait(panel) {
     video.addEventListener("timeupdate", () => display(video.currentTime));
   }
   panel.hidden = false;
+  root.classList.add("synchronized");
 }
 
 const preview = document.querySelector("#preview");

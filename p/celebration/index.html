@@ -24,9 +24,9 @@
 <a href="../../index.html#group-motion">人形运动</a></nav>
 <header class="project-head"><p class="eyebrow">EngineAI T800 · 全身跟踪</p>
 <h1>T800 庆祝动作训练</h1><p class="project-intro">将官方舞蹈参考接入训练，修复复位后的身体状态缓存与回放时序，从固定起点核对整段动作。</p></header><figure class="demo player " id="replay">
-<video src="../../assets/t800-dance.mp4" preload="metadata" playsinline controls
-poster="../../assets/t800-celebration.png" aria-label="T800 策略回放，固定起点、1,054 帧。"></video>
-<figcaption>T800 策略回放，固定起点、1,054 帧。</figcaption></figure><p class="takeaway">1,024 个并行环境、20,000 次更新，完整回放 21.08 秒。</p><div class="article"><section><h2>回放验收</h2><p class="">我从头回放 1,054 帧，并保留原失败终止条件。该回合的平均身体位置误差约 0.054 m。</p></section>
+<div class="movie"><video src="../../assets/t800-dance.mp4" preload="metadata" playsinline controls
+poster="../../assets/t800-celebration.png" aria-label="T800 庆祝动作，模型 19999 的固定起点仿真。最后两个按钮从参考动作抬脚最高点前半秒开始，方便看清换脚。"></video></div>
+<div class="chapters" role="group" aria-label="跳到关键画面" hidden><button type="button" data-time="4.785000">转过半圈<small>4.78 秒</small></button><button type="button" data-time="8.945000">交替举手<small>8.94 秒</small></button><button type="button" data-time="16.165000">左脚迈小步<small>16.16 秒</small></button><button type="button" data-time="18.965000">换右脚收势<small>18.96 秒</small></button></div><figcaption>T800 庆祝动作，模型 19999 的固定起点仿真。最后两个按钮从参考动作抬脚最高点前半秒开始，方便看清换脚。</figcaption></figure><p class="takeaway">1,024 个并行环境、20,000 次更新，完整回放 21.08 秒。</p><div class="article"><section><h2>回放验收</h2><p class="">我从头回放 1,054 帧，并保留原失败终止条件。该回合的平均身体位置误差约 0.054 m。</p></section>
 <section><h2>接下来想看的细节</h2><p class="">整段动作能跟下来以后，我更关心换脚的时候有没有滑。我会把脚底接触和脚在地面上的位移对到同一帧，先找最明显的片段。</p></section>
 <section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/celebration.mp4">完整视频 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/celebration_training.png">训练曲线 ↗</a></li></ul><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12">恢复归档 ↗</a></li></ul></details></section><a class="onward" href="../punch/index.html">下一项　G1 到 T800 的快速出拳重定向 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>

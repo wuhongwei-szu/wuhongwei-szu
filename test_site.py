@@ -1,6 +1,7 @@
 """Run with 'python -B -m unittest' at the repository root. No network required."""
 
 import json
+import math
 import re
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from build import REPO, ROOT, SITE, build, render_pages, sources
-from components import safe_url
+from components import chapter_bar, safe_url, video_panel
 from evidence.boards import read_tracks
 from evidence.placetube import paired_results, read_trials
 from evidence.placetube_clearance import analyze
@@ -197,11 +198,44 @@ class PortfolioTests(unittest.TestCase):
         pair = zip(tracks["table"], tracks["image-right"])
         self.assertEqual([i for i, frame in enumerate(pair) if frame == (2, 2)], [16, 219, 235])
 
+    def test_keyframes_are_local_to_their_clip(self):
+        data = json.loads((ROOT / "catalog.json").read_bytes())
+        videos = {p["id"]: p["video"] for p in data["projects"] if "video" in p}
+        self.assertEqual(set(videos), {"piper", "placetube", "g1", "celebration", "punch", "t800"})
+        for pid, video in videos.items():
+            rendered = video_panel(video)
+            if pid == "t800":
+                for key, frames in (("straight", 500), ("ccw", 1000), ("cw", 1000)):
+                    self.assertIn(f'data-run="{key}"', rendered)
+                    for _, frame in video["stops"][key]:
+                        self.assertLess(frame, frames)
+                        self.assertIn(f'data-time="{(frame + 0.25) / 50:.6f}"', rendered)
+            else:
+                self.assertEqual(rendered.count("data-time="), len(video["chapters"]))
+                for label, index in video["chapters"]:
+                    self.assertIn(label, rendered)
+                    seconds = (index / video["speed"] if "speed" in video else index + 0.25) / video["fps"]
+                    self.assertIn(f'data-time="{seconds:.6f}"', rendered)
+        for bad in ([], [["past end", 500]], [["early", -1]], [["fraction", 20.5]], [["a", 0], ["b", 0]]):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                chapter_bar(bad, 50, 500)
+        gait = videos["t800"]
+        with patch.dict(gait, stops={"straight": [["a", 10]]}), self.assertRaisesRegex(ValueError, "key frames"):
+            video_panel(gait)
+
     def test_gait_has_one_sample_per_video_frame(self):
         runs = json.loads((ROOT / "assets/t800.json").read_bytes())
         for name, length, support in (("straight", 500, 448), ("ccw", 1000, 871), ("cw", 1000, 883)):
             series = runs[name]
             self.assertEqual(series["hz"], 50)
-            for key in ("measured", "command", "left", "right"):
+            for key in ("measured", "command", "left", "right", "horizontal", "lateral", "left_speed", "right_speed"):
                 self.assertEqual(len(series[key]), length)
             self.assertEqual(sum(a != b for a, b in zip(series["left"], series["right"])), support)
+            for side in ("left", "right"):
+                for value, contact in zip(series[side + "_speed"], series[side]):
+                    self.assertEqual(value is not None, bool(contact))
+            for along, across, planar in zip(series["measured"], series["lateral"], series["horizontal"]):
+                self.assertAlmostEqual(math.hypot(along, across), planar, delta=.00013)
+        self.assertEqual(runs["cw"]["measured"][652], 0.0276)
+        self.assertEqual(runs["cw"]["horizontal"][652], 0.5826)
+        self.assertEqual(runs["ccw"]["left_speed"][856], 0.6846)

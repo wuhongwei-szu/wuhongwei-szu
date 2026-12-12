@@ -55,16 +55,33 @@ def embed(data):
     return '<script type="application/json">' + payload.replace("<", "\\u003c") + "</script>"
 
 
+def chapter_bar(markers, hz, frames, *, run=None, speed=1, steps=False):
+    """Map source step numbers or zero-based MP4 frame indices to seek targets."""
+    indices = [index for _, index in markers]
+    if (type(hz) is not int or hz < 1 or type(frames) is not int or frames < 1
+            or type(speed) is not int or speed < 1 or not indices
+            or any(type(i) is not int or i < 0 or i >= frames * speed for i in indices)
+            or sorted(set(indices)) != indices or any(not label.strip() for label, _ in markers)):
+        raise ValueError("Check chapter order, frame bounds, frame rate and playback speed")
+    buttons = []
+    for label, index in markers:
+        seconds = index / (speed * hz)
+        # For frame-based jumps, seek inside the frame to avoid rounding back
+        # to the previous presentation timestamp in the browser.
+        seek = seconds if steps else (index + 0.25) / hz
+        stamp = f"第 {index:,} 步" if steps else f"{seconds:.2f} 秒"
+        buttons.append(f'<button type="button" data-time="{seek:.6f}">'
+                       f'{e(label)}<small>{stamp}</small></button>')
+    label = f' data-run="{e(run)}"' if run else ""
+    return (f'<div class="chapters"{label} role="group" aria-label="跳到关键画面" hidden>'
+            f'{"".join(buttons)}</div>')
+
+
 def video_panel(video):
     chapters = controls = readings = ""
     if "chapters" in video:
-        steps = [step for _, step in video["chapters"]]
-        if (not steps or steps[0] < 0 or sorted(set(steps)) != steps
-                or video["fps"] <= 0 or video["speed"] <= 0):
-            raise ValueError("Check chapter order, frame rate and playback speed")
-        buttons = "".join(f'<button type="button" data-time="{step / (video["speed"] * video["fps"]):.5f}">'
-                          f'{e(label)}<small>第 {step:,} 步</small></button>' for label, step in video["chapters"])
-        chapters = f'<div class="chapters" hidden>{buttons}</div>'
+        chapters = chapter_bar(video["chapters"], video["fps"], video["frames"],
+                               speed=video.get("speed", 1), steps="speed" in video)
     if "runs" in video:
         series = json.loads(project_file(video["series"]).read_bytes())
         names = [name for name, _, _ in video["runs"]]
@@ -72,26 +89,52 @@ def video_panel(video):
             raise ValueError("Video runs and telemetry must correspond one-to-one")
         if video["src"] != video["runs"][0][2]:
             raise ValueError("Initial video differs from the selected run")
+        jumps = video.get("stops", {})
+        if set(jumps) != set(names):
+            raise ValueError("Expected key frames for each run")
         buttons = []
         first_run = names[0]
         for i, (name, label, src) in enumerate(video["runs"]):
             row = series[name]
-            sizes = {len(row[k]) for k in ("command", "measured", "left", "right")}
+            columns = ("command", "measured", "horizontal", "lateral", "left", "right", "left_speed", "right_speed")
+            sizes = {len(row[k]) for k in columns}
             if not row["hz"] > 0 or 0 in sizes or len(sizes) != 1:
                 raise ValueError("Mismatched playback data")
+            for side in ("left", "right"):
+                for down, value in zip(row[side], row[side + "_speed"]):
+                    if down not in (0, 1) or bool(down) != (value is not None) or (down and value < 0):
+                        raise ValueError("Foot speeds apply to contact frames only")
+            chapters += chapter_bar(jumps[name], row["hz"], len(row["command"]), run=name)
             buttons.append(toggle(label, name, i == 0))
             row["url"] = safe_url(src, "../../")
         controls = f'<div class="switch" role="group" aria-label="运动方向" hidden>{"".join(buttons)}</div>'
         readings = f"""<div id="telemetry" hidden>{embed(series)}
+<div class="velocity">
+<svg viewBox="0 0 132 132" role="img" aria-label="速度俯视图，虚线向上表示指令，蓝线表示当前水平速度">
+  <circle cx="66" cy="66" r="60" stroke="#cad8e8" fill="#f3f7fd"/>
+  <path d="M8 66H124 M66 8V124" stroke="#d6dfeb"/>
+  <path class="v-command" fill="none" stroke="#172d40" stroke-width="2" stroke-dasharray="5 3"/>
+  <path class="v-measured" stroke="#164abb" stroke-width="4" stroke-linecap="round"/>
+  <circle class="v-tip" r="4" fill="#164abb"/><circle cx="66" cy="66" r="3" fill="#172d40"/>
+</svg>
 <div class="signals"><span id="step"></span><span class="target"></span><span class="measured"></span>
-<span class="foot" id="left"></span><span class="foot" id="right"></span></div>
-<canvas width="1400" height="190" role="img" aria-label="速度随时间变化，虚线为指令，蓝色实线为实测，下方两排为左右脚着地时段"></canvas>
+<span class="horizontal"></span></div></div>
+<canvas width="1400" height="265" role="img" aria-label="速度随时间变化，虚线为指令，蓝色实线为沿指令方向的速度。下方两排为左右脚着地时段。"></canvas>
 <label class="scrub">逐帧查看<input type="range" min="0" max="{len(series[first_run]['measured']) - 1}" value="0" aria-label="回放帧"></label>
+<div class="feet"><span class="foot" id="left"></span><span class="foot" id="right"></span></div>
 </div>"""
+    transport = """<div class="transport" role="group" aria-label="播放控制" hidden>
+<button type="button" class="play">播放</button>
+<button type="button" class="prev">上一帧</button><button type="button" class="next">下一帧</button>
+<select class="rate" aria-label="播放速度">
+<option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+<option value="1" selected>1×</option><option value="2">2×</option></select>
+<button type="button" class="expand">全屏</button>
+</div>""" if readings else ""
     return f"""<figure class="demo player {'gait' if readings else ''}" id="replay">
-{controls}<video src="{e(safe_url(video['src'],'../../'))}" preload="metadata" playsinline controls
-poster="{e(safe_url(video['poster'],'../../'))}" aria-label="{e(video['caption'])}"></video>
-{chapters}{readings}<figcaption>{e(video['caption'])}</figcaption></figure>"""
+{controls}<div class="movie"><video src="{e(safe_url(video['src'],'../../'))}" preload="metadata" playsinline controls
+poster="{e(safe_url(video['poster'],'../../'))}" aria-label="{e(video['caption'])}"></video>{transport}</div>
+{readings}{chapters}<figcaption>{e(video['caption'])}</figcaption></figure>"""
 
 
 def trial_panel(rows):

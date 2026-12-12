@@ -64,6 +64,18 @@ def add_page(data, title, description, main, project=None):
 """
 
 
+def feature_preview(project):
+    if "sample" not in project:
+        return picture(project["image"], project["alt"])
+    sample = project["sample"]
+    rows = "".join(
+        f'<div><span>{e(v["thickness"])} mm</span><strong>{e(v["value"])}</strong>'
+        f'<span>第 {e(v["page"])} 页</span></div>' for v in sample["options"]
+    )
+    return (f'<div class="source-table"><b>{e(sample["name"])} · A1–A3</b>'
+            f'<div class="column-names"><span>厚度</span><span>kg CO₂ eq</span><span>来源</span></div>{rows}</div>')
+
+
 def homepage(data, groups):
     projects = data["projects"]
     lead = next(p for p in projects if p["id"] == "placetube")
@@ -72,11 +84,11 @@ def homepage(data, groups):
 <h1>{e(data['name'])} <span lang="en">{e(data['name_en'])}</span></h1>
 <p class="intro-text">{e(data['intro'])}</p>
 <div class="actions"><a class="primary" href="#projects">全部作品 ↓</a>
-<a class="link" href="p/placetube/index.html#replay">看插管回放</a></div></div>
+<a class="link" href="p/placetube/index.html#trials">看插管实验</a></div></div>
 <figure class="hero-demo">
 <video id="preview" muted playsinline loop controls preload="metadata" aria-label="PlaceTube 三视角仿真，六倍速"
 src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['poster']))}"></video>
-<figcaption><a href="p/placetube/index.html#replay">PlaceTube · 三机位分段回放 ↗</a><span>仿真 / 6×</span></figcaption>
+<figcaption><a href="p/placetube/index.html#replay">PlaceTube · 双臂插管回放 →</a><span>仿真 / 6×</span></figcaption>
 </figure></section>"""
     highlights = []
     for p in projects:
@@ -84,10 +96,9 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
             continue
         s = p["spotlight"]
         pid = ident(p["id"])
-        image = "assets/lca-evidence.png" if pid == "lca" else p["image"]
-        alt = p["gallery"][0]["alt"] if pid == "lca" else p["alt"]
+        anchor = "example" if "sample" in p else "cloud" if "views" in p else "replay"
         highlights.append(f"""<article class="feature">
-<a href="p/{pid}/index.html"><div class="visual {pid}">{picture(image,alt)}</div>
+<a href="p/{pid}/index.html#{anchor}"><div class="visual {pid}">{feature_preview(p)}</div>
 <div class="copy"><h3>{e(s['title'])}</h3><p>{e(s['detail'])}</p><span class="link">{e(s['action'])} →</span></div></a></article>""")
     selection = f"""<section id="selected"><div class="section-title"><h2>挑几个看看</h2>
 <a href="{REPO}/tree/main/evidence" class="link">实验记录 ↗</a></div>

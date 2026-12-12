@@ -24,9 +24,9 @@
 <a href="../../index.html#group-motion">人形运动</a></nav>
 <header class="project-head"><p class="eyebrow">EngineAI T800 · 全身动作</p>
 <h1>G1 到 T800 的快速出拳重定向</h1><p class="project-intro">将 Rapid Punch 参考动作从 G1 映射到 T800，校正肘部旋向与中立姿态，调整跟踪和动作变化率奖励。</p></header><figure class="demo player " id="replay">
-<video src="../../assets/t800-rapid.mp4" preload="metadata" playsinline controls
-poster="../../assets/t800-punch.png" aria-label="从 G1 重定向到 T800 的快速动作，仿真回放 1,190 帧。"></video>
-<figcaption>从 G1 重定向到 T800 的快速动作，仿真回放 1,190 帧。</figcaption></figure><p class="takeaway">1,024 个并行环境完成 8,000 次更新，回放全部 1,190 帧。</p><div class="article"><section><h2>动作和指标</h2><p class="">策略完整执行出拳、转身和踢腿，共 23.8 秒。沿同一回合记录全局锚点与身体相对位置误差，用来定位转向段的漂移。</p></section>
+<div class="movie"><video src="../../assets/t800-rapid.mp4" preload="metadata" playsinline controls
+poster="../../assets/t800-punch.png" aria-label="T800 快速出拳，模型 7996 的固定起点仿真。从 14.98 秒开始看转身，再过一秒留意它在哪里落脚。"></video></div>
+<div class="chapters" role="group" aria-label="跳到关键画面" hidden><button type="button" data-time="3.185000">右拳连出两次<small>3.18 秒</small></button><button type="button" data-time="7.645000">双拳举过头<small>7.64 秒</small></button><button type="button" data-time="14.985000">交叉迈步转身<small>14.98 秒</small></button><button type="button" data-time="18.105000">右腿前踢<small>18.10 秒</small></button></div><figcaption>T800 快速出拳，模型 7996 的固定起点仿真。从 14.98 秒开始看转身，再过一秒留意它在哪里落脚。</figcaption></figure><p class="takeaway">1,024 个并行环境完成 8,000 次更新，回放全部 1,190 帧。</p><div class="article"><section><h2>动作和指标</h2><p class="">策略完整执行出拳、转身和踢腿，共 23.8 秒。沿同一回合记录全局锚点与身体相对位置误差，用来定位转向段的漂移。</p></section>
 <section><h2>转身时的误差</h2><p class="">这条回放的全局锚点位置误差平均 0.168 m，最大 0.435 m。接下来要把身体相对姿态和整个人在场地中的漂移分开看，确认偏移主要累积在哪段动作。</p></section>
 <section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/media/taunt.mp4">23.8 秒实录 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/training.md">训练链与参考出处 ↗</a></li></ul><details><summary>源码与归档（需项目权限）</summary><ul><li><a href="https://github.com/wuhongwei-szu/humanoid-robotics-reproduction/releases/tag/restore-20261004-walk12">恢复归档 ↗</a></li></ul></details></section><a class="onward" href="../rescue/index.html">下一项　智能救援机器人 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
