@@ -71,8 +71,8 @@ def homepage(data, groups):
 <div><p class="eyebrow">{e(data['handle'])}</p>
 <h1>{e(data['name'])} <span lang="en">{e(data['name_en'])}</span></h1>
 <p class="intro-text">{e(data['intro'])}</p>
-<div class="actions"><a class="primary" href="#projects">逛逛这 {len(projects)} 个项目 ↓</a>
-<a class="link" href="#selected">先看演示</a></div></div>
+<div class="actions"><a class="primary" href="#projects">全部作品 ↓</a>
+<a class="link" href="p/placetube/index.html#replay">看插管回放</a></div></div>
 <figure class="hero-demo">
 <video id="preview" muted playsinline loop controls preload="metadata" aria-label="PlaceTube 三视角仿真，六倍速"
 src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['poster']))}"></video>
@@ -89,7 +89,7 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
         highlights.append(f"""<article class="feature">
 <a href="p/{pid}/index.html"><div class="visual {pid}">{picture(image,alt)}</div>
 <div class="copy"><h3>{e(s['title'])}</h3><p>{e(s['detail'])}</p><span class="link">{e(s['action'])} →</span></div></a></article>""")
-    selection = f"""<section id="selected"><div class="section-title"><h2>可以动手试试</h2>
+    selection = f"""<section id="selected"><div class="section-title"><h2>挑几个看看</h2>
 <a href="{REPO}/tree/main/evidence" class="link">实验记录 ↗</a></div>
 <div class="highlights">{''.join(highlights)}</div></section>"""
     nav, sections = [], []
@@ -103,7 +103,7 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
         for p in members:
             image = picture(p["image"], "") if p.get("image") else ""
             entries.append(f"""<li><a href="p/{ident(p['id'])}/index.html">{image}
-<div><h4>{e(p['title'])}</h4><p>{e(p['result'])}</p></div><span aria-hidden="true">↗</span></a></li>""")
+<div><h4>{e(p['title'])}</h4><p>{e(p.get("directory", p["result"]))}</p></div><span aria-hidden="true">↗</span></a></li>""")
         sections.append(f"""<section class="group" id="{anchor}"><h3>{e(group['title'])}</h3>
 <ul>{''.join(entries)}</ul></section>""")
     directory = f"""<section id="projects"><div class="section-title"><h2>按方向找项目</h2>
@@ -157,40 +157,27 @@ def detail(data, project, group, next_project, holdout):
     return add_page(data, project["title"] + " · " + data["name"], summary, main, project)
 
 
-def profile_readme(data, holdout):
+def profile_readme(data):
+    """Keep GitHub focused on a few demos. The catalog owns the full directory."""
     projects = {item["id"]: item for item in data["projects"]}
 
     def link(pid, label, anchor=""):
         return f"[{label}]({SITE}p/{ident(projects[pid]['id'])}/{anchor})"
 
-    return f"""# 你好，我是{data['name']} 👋
+    preview = safe_url("assets/placetube-071.gif")
+    return f"""## 你好，我是{data['name']} · {data['name_en']} 👋
 
-{data['intro']}
+我在深圳大学学工程力学，做机器人操作和人形运动。平时也写些自己用的[小工具]({SITE}#group-tools)。
 
-**[逛逛我的项目集 ↗]({SITE})**　·　[按方向找项目]({SITE}#projects)　·　[代码、数据和实验记录](evidence/README.md)
+[![PlaceTube 六倍速仿真回放。右手夹起试管，左腕相机靠近孔口，右手对准后松开。]({preview})]({SITE}p/placetube/#replay)
 
-[![PlaceTube 仿真回放，机身相机和两只手腕的视角同步播放](assets/placetube-071.gif)]({SITE}p/placetube/#replay)
+**{link("placetube", "PlaceTube", "#replay")}**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。{link("placetube", "松手后还稳吗？", "#trials")}
 
-这段是 **{link("placetube", "PlaceTube")}**。机器人要把一根 28 mm 的管放进 30 mm 的方孔，居中时每边只剩 1 mm。我分别适配了抓取和搬运策略，快到孔口时再让左腕相机换个角度看。换一批摆位试，**{sum(t["placed"] for t in holdout)}/{len(holdout)}** 次放稳了。再要求管子最后的姿态和孔壁间隙也合格，还有 **{sum(t["strict_end"] for t in holdout)}/{len(holdout)}** 次。{link("placetube", "切换判据看看差在哪儿 →", "#trials")}
+- {link("t800", "T800 行走与转向", "#replay")}　拖动回放，看机器人转弯时哪只脚在支撑。
+- {link("pointcloud", "真机点云", "#cloud")}　转动视角，看看透明管架在深度相机里缺了哪一块。
+- {link("lca", "LCA Agent", "#example")}　换个石膏板厚度，跟着答案找到碳排数据在原表里的那一格。
 
-## 机器人
-
-- {link("t800", "T800 行走和转向", "#replay")}　换方向的时候，脚到底在迈步还是在滑？我把指令、实测速度和两只脚的接触状态放到了同一条时间轴上。
-- {link("pointcloud", "真机相机和点云", "#cloud")}　从基座深度图重建桌面，再接了一台侧面相机，逐帧检查它能看清哪块棋盘。
-- {link("blindpeg", "BlindPeg")}、{link("piper", "PiPER 插销")} 和 {link("stackcube", "StackCube")}　我用这几个任务试过遥操作、模仿学习、双目定位和指腹受力纠偏。
-- {link("g1", "G1 羽毛球动作")}、{link("celebration", "T800 庆祝动作")} 和 {link("punch", "出拳与转身")}　从视频和参考动作出发，看看机器人能跟到哪一帧。
-
-## 机器人之外
-
-- {link("lca", "LCA Agent", "#example")}　做建材碳数据查询。换一块不同厚度的石膏板，答案和引用的表格都要跟着变。
-- 我也做过{link("rescue", "救援机器人")}、{link("winter", "视觉运载小车")}、{link("arduino", "红外循迹搬运车")}和{link("caiwen", "菜问")}。页面里留了实物、装配和调试记录。
-- 机械设计这边有{link("gyroid", "增材制造比赛做的 Gyroid 晶格护颈枕")}，还有{link("optics", "精密模压项目的资料整理")}。
-
-## 自己也在用的小工具
-
-- [Orby]({data["github"]}/orby)　能收语音、记偏好、发提醒的微信助手。
-- [Big Fish Terminal]({data["github"]}/big-fish-terminal)　给 Windows Terminal 做的鲸鱼主题，连提示符和安装器一起打包。
-- [DeepSeek Balance Widget]({data["github"]}/DeepSeekBalanceWidget)　在桌面上看余额和用量，按月补齐历史记录。
+**[全部作品 ↗]({SITE})**　·　[代码与实验记录]({REPO}/tree/main/evidence)
 """
 
 
@@ -211,7 +198,7 @@ def render_pages(data):
     fits = check_clearance(trials)
     holdout = [dict(row, fit=fits.get(case)) for (group, case, _), row in sorted(trials.items())
                if group == "holdout"]
-    pages = {"README.md": profile_readme(data, holdout), "index.html": homepage(data, groups)}
+    pages = {"README.md": profile_readme(data), "index.html": homepage(data, groups)}
     for i, project in enumerate(projects):
         following = projects[(i + 1) % len(projects)]
         pages[f"p/{project['id']}/index.html"] = detail(

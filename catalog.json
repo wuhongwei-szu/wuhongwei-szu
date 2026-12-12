@@ -1,7 +1,7 @@
 {
   "name": "吴鸿威",
   "name_en": "Hongwei Wu",
-  "intro": "我在深圳大学学工程力学。最近在折腾双臂装配、人形机器人和点云，也写一些自己每天会用的小工具。这里收着我和朋友们做过的项目，有仿真回放、实物照片，也有踩过的坑。",
+  "intro": "我在深圳大学学工程力学，最近在做机器人装配和人形运动。这里放了我和朋友们做过的东西，从机械臂插管、双足转弯，到自己每天用的小工具。",
   "github": "https://github.com/wuhongwei-szu",
   "groups": [
     {
@@ -37,7 +37,7 @@
       "title": "PlaceTube · 双臂机器人自主插管",
       "subtitle": "Isaac Lab · LeRobot Diffusion Policy · 视觉伺服",
       "summary": "直径 28 mm 的管，要放进宽 30 mm 的方孔。我适配抓取和搬运两套扩散策略，控制左腕换角度观察，让右手根据三路相机画面校正管尖。",
-      "result": "在 50 个全新仿真摆位中，38 次完成同一次夹持下的插入、松手和留孔。",
+      "result": "让右手夹管、对孔和松手，用左腕相机补上被挡住的视角。",
       "image": "assets/placetube-base.png",
       "alt": "机身相机记录右腕将管插入 R0C1 方孔",
       "body": [
@@ -173,8 +173,8 @@
         "speed": 6
       },
       "spotlight": {
-        "title": "试管插进去了，松手后会怎样？",
-        "detail": "50 个新摆位，38 次松手后留孔。切换判据，看其中多少次还能满足严格的末态几何要求。",
+        "title": "手松开后，试管还能放稳吗？",
+        "detail": "左腕换个角度看孔，右手把管子放进去。挑一个摆位，看看松手前后差在哪儿。",
         "action": "看三机位回放"
       }
     },
@@ -185,7 +185,7 @@
       "title": "T800 行走与转向",
       "subtitle": "EngineAI T800 · SMP / MjLab",
       "summary": "以 12 段行走基线为起点，完成 25 个关节、足踝、指令方向与运动先验的适配，在 512 个并行环境中调步态、验转向。",
-      "result": "目标 0.75 m/s，500 步直行实测均速 0.738 m/s。",
+      "result": "让同一套行走策略连续转三个直角，比较顺时针和逆时针的步态。",
       "image": "assets/t800-steering.png",
       "alt": "EngineAI T800 在仿真棋盘地面行走和转向",
       "body": [
@@ -290,9 +290,9 @@
         "series": "assets/t800.json"
       },
       "spotlight": {
-        "title": "T800 是在走，还是在滑？",
-        "detail": "直行 500 步，平均速度 0.738 m/s。拖动视频，查看速度指令与左右脚的触地时刻。",
-        "action": "对照步态"
+        "title": "T800 转弯时，哪只脚在撑？",
+        "detail": "把画面停在换脚的一瞬间，对照速度曲线和双脚的触地信号。",
+        "action": "逐帧看步态"
       }
     },
     {
@@ -302,7 +302,7 @@
       "title": "LCA Agent · 建筑材料碳数据溯源",
       "subtitle": "多轮检索 · PDF 表格 · Qwen3.5-9B",
       "summary": "给出产品名称和厚度，怎样找到对应的碳排数值？我把条件追问、原文检索和表格取值接成一个流程，并单独检验答案和引用是否都成立。",
-      "result": "检索覆盖 1,528 份环境产品声明、28,615 页。评分器在 1,033 个受控变体中识别出全部 473 个预设关键错误。",
+      "result": "从产品规格追到环境声明原表，分别检查数值和引用位置。",
       "image": "assets/lca-corpus.png",
       "alt": "1,528 份环境产品声明和 28,615 页原文，材料规格、结果格与引文的关联示意",
       "body": [
@@ -416,8 +416,8 @@
         ]
       },
       "spotlight": {
-        "title": "数字正确，引用就对了吗？",
-        "detail": "把 161 个正确答案的引用换成错误单元格。数值仍全部正确，证据核验却全部拦下。",
+        "title": "同一款石膏板，换个厚度呢？",
+        "detail": "改一下厚度，看看每平方米的碳排结果和原表里引用的单元格怎么变。",
         "action": "试一次查表"
       }
     },
@@ -428,7 +428,7 @@
       "title": "真机 RGB-D 采集与多视角点云",
       "subtitle": "RealSense · OpenCV · 3D World Simulator 复现",
       "summary": "我负责团队复现中的真机采集与诊断。针对夹爪遮挡与透明管架的深度缺口，接入侧面相机，逐帧检查动作、深度和棋盘格是否可用。",
-      "result": "两次操作回放了 809 帧基座深度。后来把侧面相机也接进来，比较管架附近的深度覆盖和棋盘格检出。",
+      "result": "把基座相机拍到的深度还原成点云，接入侧机，再检查棋盘格能否被程序识别。",
       "image": "assets/cloud-height.png",
       "alt": "基座相机第一个回合第 275 帧的真机点云，按高度着色",
       "metrics": [
@@ -504,8 +504,8 @@
         }
       ],
       "spotlight": {
-        "title": "从真机深度图到点云",
-        "detail": "回放 809 帧真机数据，接入侧机后逐帧检查棋盘角点。旋转两次操作的点云，查看遮挡和缺口。",
+        "title": "深度相机看得见透明管架吗？",
+        "detail": "转动两次真机操作的点云，看看夹爪下方和管架周围缺了哪些点。",
         "action": "旋转点云"
       }
     },
@@ -516,7 +516,7 @@
       "title": "BlindPeg · 视觉与触觉插销",
       "subtitle": "OpenArm · Isaac Lab Mimic · LeRobot ACT",
       "summary": "我把 PICO 双臂示范接入录制、回放与轨迹扩增，再训练右臂策略，把三路图像、四路模拟触觉和关节状态映射成连续动作。",
-      "result": "孔板在半径 2 mm 内变化时，右臂连续落座 3 秒的成绩为 47/50 和 48/50。",
+      "result": "改变孔板的初始位置，检验机械臂能否插入并保持稳定。",
       "image": "assets/blindpeg-align.png",
       "alt": "左臂夹持黄色插销在孔板上方对准",
       "body": [
@@ -611,7 +611,7 @@
       "title": "StackCube · 双臂示范重定向与叠放",
       "subtitle": "StackCube · PICO / Isaac Lab Mimic",
       "summary": "我把 16 维关节目标转换成 14 维双臂末端位姿与夹爪命令，再用物理回放检查红块能否在松手、撤臂后留在蓝块上。",
-      "result": "每个目标保持两个控制步，末端跟踪误差的 95 分位数从 7.7 mm 降到 4.4 mm，降幅约 43%。",
+      "result": "把双臂示范转换成末端动作，调整目标保持时间，减少夹爪的跟踪误差。",
       "image": "assets/stackcube.png",
       "alt": "右手撤离，红色方块留在蓝色方块上",
       "body": [
@@ -695,7 +695,7 @@
       "title": "PiPER · 会倾转的孔座，如何插到底？",
       "subtitle": "MuJoCo · 双目灰度视觉 · 双指力阵列",
       "summary": "销碰到孔沿，孔座也会跟着动。我用双目视觉估计孔心和销尖，再根据两片指腹的受力调整下插方向，并在夹指边缘受压时回退。",
-      "result": "在另一组 48 个仿真摆位里，双指纠偏把触底次数从 26 提到 42。边缘停压降低了峰值力，也多了两次提前回退。",
+      "result": "销一碰到孔沿，底座就可能倾转。我用两片指腹的受力来调整下插方向。",
       "image": "assets/piper.png",
       "alt": "PiPER 在自由孔座上方下插的仿真全景与近景",
       "body": [
@@ -798,7 +798,7 @@
       "title": "从单目视频到 G1 全身跟踪",
       "subtitle": "Unitree G1 · GVHMR / GMR / BeyondMimic",
       "summary": "串起视频动作恢复、人体到机器人的关节重定向与跟踪策略训练，校正坐标系、关节对应和参考动作落地高度。",
-      "result": "完整跟踪羽毛球风格参考动作 236 帧，持续 4.72 秒。",
+      "result": "从一段羽毛球视频恢复身体动作，逐帧看 G1 能不能跟上挥拍和换脚。",
       "image": "assets/g1-tracking.png",
       "alt": "G1 在仿真中复现羽毛球风格的全身动作",
       "body": [
@@ -904,7 +904,8 @@
         "src": "assets/t800-dance.mp4",
         "poster": "assets/t800-celebration.png",
         "caption": "T800 策略回放，固定起点、1,054 帧。"
-      }
+      },
+      "directory": "复现一段舞蹈，回头检查机器人把腿抬到了多高。"
     },
     {
       "id": "punch",
@@ -949,7 +950,8 @@
         "src": "assets/t800-rapid.mp4",
         "poster": "assets/t800-punch.png",
         "caption": "从 G1 重定向到 T800 的快速动作，仿真回放 1,190 帧。"
-      }
+      },
+      "directory": "把出拳、转身和踢腿移到另一台机器人上，检查转身时的位置偏差。"
     },
     {
       "id": "rescue",
@@ -1032,7 +1034,8 @@
           "url": "https://github.com/wuhongwei-szu/robot-hardware-reproduction",
           "scope": "private"
         }
-      ]
+      ],
+      "directory": "相机认色和避障，滑杆夹爪负责取放。"
     },
     {
       "id": "arduino",
@@ -1077,7 +1080,8 @@
           "url": "https://github.com/wuhongwei-szu/robot-hardware-reproduction",
           "scope": "private"
         }
-      ]
+      ],
+      "directory": "循迹、夹取和返程。再用原程序回放，检查小车回到起点后会不会又开走。"
     },
     {
       "id": "caiwen",
@@ -1103,7 +1107,8 @@
           "url": "https://www.socchina.net/wx/details?id=719820b444d04247914b0757007028dc&value=3",
           "scope": "public"
         }
-      ]
+      ],
+      "directory": "在嵌入式设备上做食材解析和烹饪决策。"
     },
     {
       "id": "gyroid",

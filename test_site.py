@@ -1,6 +1,7 @@
 """Run with 'python -B -m unittest' at the repository root. No network required."""
 
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +9,7 @@ from unittest.mock import patch
 from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
-from build import ROOT, build, sources
+from build import REPO, ROOT, SITE, build, render_pages, sources
 from components import safe_url
 from evidence.boards import read_tracks
 from evidence.placetube import paired_results, read_trials
@@ -141,7 +142,25 @@ class PortfolioTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Strict endpoint"):
             analyze(trials)
 
-    def test_profile_and_explorer_use_one_snapshot(self):
+    def test_profile_is_an_entry_point_to_the_same_projects(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        pages = render_pages(catalog)
+        profile = pages["README.md"]
+        self.assertIn("assets/placetube-071.gif", profile)
+        self.assertLess(len(profile.splitlines()), 20)
+        for link in re.findall(r"\]\(([^()\n]+)\)", profile):
+            if link.startswith(SITE):
+                url = urlsplit(link.removeprefix(SITE))
+                filename = url.path + "index.html"
+                self.assertIn(filename, pages, link)
+                if url.fragment:
+                    self.assertIn(f'id="{url.fragment}"', pages[filename], link)
+            elif link.startswith(REPO + "/tree/main/"):
+                self.assertTrue((ROOT / link.removeprefix(REPO + "/tree/main/")).is_dir())
+            else:
+                self.assertTrue((ROOT / link).is_file(), link)
+
+    def test_experiment_counts_stay_on_the_detail_page(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
         trials = read_trials()
         geometry = analyze(trials)
@@ -154,10 +173,11 @@ class PortfolioTests(unittest.TestCase):
             build(catalog, target)
             read.assert_called_once()
             verify.assert_called_once_with(trials)
-            for path in ("README.md", "p/placetube/index.html"):
-                text = (target / path).read_text(encoding="utf-8")
-                self.assertIn("37/50", text)
-                self.assertIn("15/50", text)
+            detail = (target / "p/placetube/index.html").read_text(encoding="utf-8")
+            profile = (target / "README.md").read_text(encoding="utf-8")
+            for count in ("37/50", "15/50"):
+                self.assertIn(count, detail)
+                self.assertNotIn(count, profile)
 
     def test_placement_cohorts_and_denominators(self):
         trials = read_trials()
