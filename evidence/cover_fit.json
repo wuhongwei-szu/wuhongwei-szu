@@ -1,0 +1,24 @@
+{
+  "june": {
+    "solids": 1,
+    "overlap_mm3": 54.76437,
+    "removed_mm3": 54.76437,
+    "low_edge_delta_mm": 0.0,
+    "high_edge_delta_mm": -13.0
+  },
+  "shift_y_mm": 13.0,
+  "translated_june": {
+    "solids": 1,
+    "overlap_mm3": 0.0,
+    "removed_mm3": 0.0,
+    "low_edge_delta_mm": 13.0,
+    "high_edge_delta_mm": 0.0
+  },
+  "august": {
+    "solids": 2,
+    "overlap_mm3": 0.0,
+    "removed_mm3": 0.0,
+    "low_edge_delta_mm": 0.0,
+    "high_edge_delta_mm": 0.0
+  }
+}

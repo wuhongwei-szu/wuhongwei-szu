@@ -228,6 +228,60 @@ def depth_panel():
 </section>"""
 
 
+def cover_panel():
+    """The cropped Y-Z section and a separate full-span comparison share a datum."""
+    results = json.loads((ROOT / "evidence/cover_fit.json").read_bytes())
+    offset = results["shift_y_mm"]
+    if offset != 13:
+        raise ValueError("The enclosure section is drawn for the 13 mm revision")
+    variants = (
+        ("june", "6 月后盖", 0, -offset, "榫头碰到了底座的实心部分，右端短了 13 mm。"),
+        ("translated_june", "平移 13 mm", offset, 0, "把旧盖的榫头移到槽里，左端就短了 13 mm。"),
+        ("august", "8 月后盖", 0, 0, "榫头落在槽内，后盖两端都与底座对齐。"),
+    )
+    # Section at X = 1.5 mm, cropped to Z = 113…127 mm. The upper corner
+    # round starts above this crop. All Y changes here are rigid translations.
+    tenon = ("M-.622 121V119.6798L-2.5902 118.6346 -2.4321 118H5.7881"
+             "L5.9462 118.6346 3.978 119.6798V121Z")
+    slot = ("M-8 121H12.178V119.8L10.178 118.738 10.4116 117.8H18.9444"
+            "L19.178 118.738 17.178 119.8V121H22.178V112H-8Z")
+    buttons, panels = [], []
+    for key, label, low, high, note in variants:
+        row = results[key]
+        volume = row["overlap_mm3"]
+        if ((low, high) != (row["low_edge_delta_mm"], row["high_edge_delta_mm"]) or
+                row["removed_mm3"] != volume or volume != (54.76437 if high else 0)):
+            raise ValueError("CAD measurement and illustration differ")
+        shift = offset + high
+        buttons.append(toggle(label, key, not buttons))
+        value = f"{volume:.2f} mm³ 重叠" if volume else "无实体重叠"
+        panels.append(f"""<figure data-lid="{key}">
+<h3>{label}</h3>
+<svg viewBox="0 0 32 14" role="img" aria-label="{e(label)}的局部剖面。{e(note)}">
+<g transform="translate(8 127) scale(1 -1)">
+<path fill="#294c73" d="{slot}"/>
+<path fill="#146d61" d="M-8 128H{22.178 + high:.3f}V121H-8Z"/>
+<path fill="{'#de5127' if volume else '#146d61'}" transform="translate({shift} 0)" d="{tenon}"/>
+</g>
+<g fill="white" font-size="1.36" font-weight="600"><text x="1.2" y="3.3">后盖</text>
+<text x="1.2" y="12.3">底座</text></g>
+</svg>
+<figcaption><b>{value}</b><span>{note}</span>
+<span class="lid-width">两端对照</span>
+<svg viewBox="0 0 72.178 6" aria-hidden="true">
+<rect width="72.178" height="2.5" fill="#eadcc8"/>
+<rect x="{low}" width="{72.178 + high - low:.3f}" height="2.5" fill="#146d61"/>
+<rect y="3.5" width="72.178" height="2.5" fill="#294c73"/>
+</svg></figcaption></figure>""")
+    return f"""<section id="fit" class="demo">
+<h2>榫头对上了，后盖就能装好吗？</h2>
+<p>整理图纸时，我把 6 月和 8 月的调料盒后盖分别配到 8 月的底座上。剖面放大榫槽，两条色带对照整块后盖和底座的宽度。</p>
+<div class="switch" role="group" aria-label="比较后盖版本" hidden>{"".join(buttons)}</div>
+<div aria-live="polite">{"".join(panels)}</div>
+<p class="legend">剖面取自底座侧壁。橙色表示两个零件占了同一块空间。重叠体积由完整三维模型计算，打印公差和实际插拔手感需要装配后再试。</p>
+</section>"""
+
+
 def boards_panel():
     tracks = read_tracks()
     both = "、".join(map(str, joint_detections(tracks)))

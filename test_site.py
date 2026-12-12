@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from build import REPO, ROOT, SITE, build, render_pages, sources
-from components import chapter_bar, check_routes, safe_url, video_panel
+from components import chapter_bar, check_routes, cover_panel, safe_url, video_panel
 from evidence.boards import read_tracks
 from evidence.depth_tiles import DEFAULT as TILES, read_tiles, totals
 from evidence.placetube import paired_results, read_trials
@@ -196,6 +196,16 @@ class PortfolioTests(unittest.TestCase):
         with patch.dict(run, trace=run["trace"][:-1] + [[run["steps"], 3000, 0]]):
             with self.assertRaisesRegex(ValueError, "waypoint visits"):
                 check_routes(data)
+
+    def test_cover_variants_follow_the_measured_solids(self):
+        records = json.loads((ROOT / "evidence/cover_fit.json").read_bytes())
+        self.assertEqual(cover_panel().count("data-lid="), 3)
+        for name, field in (("june", "removed_mm3"), ("translated_june", "low_edge_delta_mm"),
+                            ("august", "overlap_mm3")):
+            with self.subTest(name=name), patch.dict(records[name], {field: 99}):
+                with patch("components.json.loads", return_value=records):
+                    with self.assertRaisesRegex(ValueError, "CAD measurement"):
+                        cover_panel()
 
     def test_placement_cohorts_and_denominators(self):
         trials = read_trials()

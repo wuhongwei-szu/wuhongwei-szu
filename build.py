@@ -5,7 +5,9 @@ import json
 import re
 from pathlib import Path
 
-from components import boards_panel, depth_panel, e, picture, project_media, route_panel, safe_url, trial_panel
+from components import (
+    boards_panel, cover_panel, depth_panel, e, picture, project_media, route_panel, safe_url, trial_panel,
+)
 from evidence.placetube import read_trials
 from evidence.placetube_clearance import analyze as check_clearance
 
@@ -32,7 +34,7 @@ def add_page(data, title, description, main, project=None):
     canonical = SITE + ("p/" + ident(project["id"]) + "/" if project else "")
     image = (project or {}).get("image") or "assets/placetube-071.jpg"
     github = e(safe_url(data["github"]))
-    interactive = not project or any(key in project for key in ("views", "sample", "video"))
+    interactive = not project or project["id"] == "caiwen" or any(key in project for key in ("views", "sample", "video"))
     script = f'<script defer src="{prefix}assets/interactive.js"></script>' if interactive else ""
     return f"""<!doctype html>
 <html lang="zh-Hans">
@@ -163,6 +165,8 @@ def detail(data, project, group, next_project, holdout):
         extra = depth_panel() + boards_panel()
     elif pid == "t800":
         extra = route_panel()
+    elif pid == "caiwen":
+        extra = cover_panel()
     onward = f'<a class="onward" href="../{ident(next_project["id"])}/index.html">下一项　{e(next_project["title"])} →</a>'
     main = (title + project_media(project) + facts + extra +
             f'<div class="article">{body}{album}{sources(project)}{onward}</div>')

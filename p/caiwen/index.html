@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>菜问 · 端侧食材解析与烹饪决策 · 吴鸿威</title>
-<meta name="description" content="参与基于 Hi3516CV610 的端侧食材解析与量化烹饪决策装置，团队参加第九届全国大学生嵌入式芯片与系统设计竞赛。">
+<title>菜问 · 会认食材的厨房秤 · 吴鸿威</title>
+<meta name="description" content="食材放上秤，摄像头从上方拍照。取完调料，盖好盖子，等读数稳定。前后两次重量之差，就是这次的用量。我负责这套装置的三维建模、3D 打印、电路板制作与焊接、蓝牙配网和演示视频。">
 <link rel="canonical" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/caiwen/">
-<meta property="og:title" content="菜问 · 端侧食材解析与烹饪决策 · 吴鸿威">
-<meta property="og:description" content="参与基于 Hi3516CV610 的端侧食材解析与量化烹饪决策装置，团队参加第九届全国大学生嵌入式芯片与系统设计竞赛。">
+<meta property="og:title" content="菜问 · 会认食材的厨房秤 · 吴鸿威">
+<meta property="og:description" content="食材放上秤，摄像头从上方拍照。取完调料，盖好盖子，等读数稳定。前后两次重量之差，就是这次的用量。我负责这套装置的三维建模、3D 打印、电路板制作与焊接、蓝牙配网和演示视频。">
 <meta property="og:url" content="https://wuhongwei-szu.github.io/wuhongwei-szu/p/caiwen/">
-<meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/placetube-071.jpg">
+<meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/caiwen-assembly.png">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <link rel="stylesheet" href="../../assets/site.css">
-
+<script defer src="../../assets/interactive.js"></script>
 </head>
 <body class="detail">
 <a class="skip" href="#main">跳至正文</a>
@@ -22,9 +22,67 @@
 </header>
 <main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
 <a href="../../index.html#group-hardware">实体机器人与嵌入式</a></nav>
-<header class="project-head"><p class="eyebrow">Hi3516CV610 · 团队竞赛作品</p>
-<h1>菜问 · 端侧食材解析与烹饪决策</h1><p class="project-intro">参与基于 Hi3516CV610 的端侧食材解析与量化烹饪决策装置，团队参加第九届全国大学生嵌入式芯片与系统设计竞赛。</p></header><p class="takeaway">2026 芯片应用赛道 · 南部赛区三等奖。</p><div class="article"><section><h2>竞赛记录</h2><p class="">深圳大学“AI在细盐前”队，作品编号 12819。打开 2026 年 8 月 24 日的分赛区获奖公告，在附件第 14 页可以查到本队。</p></section>
-<section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://www.socchina.net/wx/details?id=719820b444d04247914b0757007028dc&amp;value=3">组委会获奖公告 · 查看附件第 14 页 ↗</a></li></ul></section><a class="onward" href="../gyroid/index.html">下一项　Gyroid 晶格护颈枕 →</a></div></main>
+<header class="project-head"><p class="eyebrow">Hi3516CV610 · 机械设计与装配</p>
+<h1>菜问 · 会认食材的厨房秤</h1><p class="project-intro">食材放上秤，摄像头从上方拍照。取完调料，盖好盖子，等读数稳定。前后两次重量之差，就是这次的用量。我负责这套装置的三维建模、3D 打印、电路板制作与焊接、蓝牙配网和演示视频。</p></header><figure class="cover"><a href="../../assets/caiwen-assembly.png"><img src="../../assets/caiwen-assembly.png" alt="菜问整机装配图，左侧是独立的调料盒，右侧是称重盘，立柱顶端的相机朝向盘心" loading="eager" decoding="async"></a><figcaption>我画的整机装配图。食材盘和调料盒各自称重，摄像头固定在盘心上方。</figcaption></figure><p class="takeaway">2026 年全国大学生嵌入式芯片与系统设计竞赛 · 芯片应用赛道南部赛区三等奖</p><section id="fit" class="demo">
+<h2>榫头对上了，后盖就能装好吗？</h2>
+<p>整理图纸时，我把 6 月和 8 月的调料盒后盖分别配到 8 月的底座上。剖面放大榫槽，两条色带对照整块后盖和底座的宽度。</p>
+<div class="switch" role="group" aria-label="比较后盖版本" hidden><button type="button" aria-pressed="true" data-key="june">6 月后盖</button><button type="button" aria-pressed="false" data-key="translated_june">平移 13 mm</button><button type="button" aria-pressed="false" data-key="august">8 月后盖</button></div>
+<div aria-live="polite"><figure data-lid="june">
+<h3>6 月后盖</h3>
+<svg viewBox="0 0 32 14" role="img" aria-label="6 月后盖的局部剖面。榫头碰到了底座的实心部分，右端短了 13 mm。">
+<g transform="translate(8 127) scale(1 -1)">
+<path fill="#294c73" d="M-8 121H12.178V119.8L10.178 118.738 10.4116 117.8H18.9444L19.178 118.738 17.178 119.8V121H22.178V112H-8Z"/>
+<path fill="#146d61" d="M-8 128H9.178V121H-8Z"/>
+<path fill="#de5127" transform="translate(0.0 0)" d="M-.622 121V119.6798L-2.5902 118.6346 -2.4321 118H5.7881L5.9462 118.6346 3.978 119.6798V121Z"/>
+</g>
+<g fill="white" font-size="1.36" font-weight="600"><text x="1.2" y="3.3">后盖</text>
+<text x="1.2" y="12.3">底座</text></g>
+</svg>
+<figcaption><b>54.76 mm³ 重叠</b><span>榫头碰到了底座的实心部分，右端短了 13 mm。</span>
+<span class="lid-width">两端对照</span>
+<svg viewBox="0 0 72.178 6" aria-hidden="true">
+<rect width="72.178" height="2.5" fill="#eadcc8"/>
+<rect x="0" width="59.178" height="2.5" fill="#146d61"/>
+<rect y="3.5" width="72.178" height="2.5" fill="#294c73"/>
+</svg></figcaption></figure><figure data-lid="translated_june">
+<h3>平移 13 mm</h3>
+<svg viewBox="0 0 32 14" role="img" aria-label="平移 13 mm的局部剖面。把旧盖的榫头移到槽里，左端就短了 13 mm。">
+<g transform="translate(8 127) scale(1 -1)">
+<path fill="#294c73" d="M-8 121H12.178V119.8L10.178 118.738 10.4116 117.8H18.9444L19.178 118.738 17.178 119.8V121H22.178V112H-8Z"/>
+<path fill="#146d61" d="M-8 128H22.178V121H-8Z"/>
+<path fill="#146d61" transform="translate(13.0 0)" d="M-.622 121V119.6798L-2.5902 118.6346 -2.4321 118H5.7881L5.9462 118.6346 3.978 119.6798V121Z"/>
+</g>
+<g fill="white" font-size="1.36" font-weight="600"><text x="1.2" y="3.3">后盖</text>
+<text x="1.2" y="12.3">底座</text></g>
+</svg>
+<figcaption><b>无实体重叠</b><span>把旧盖的榫头移到槽里，左端就短了 13 mm。</span>
+<span class="lid-width">两端对照</span>
+<svg viewBox="0 0 72.178 6" aria-hidden="true">
+<rect width="72.178" height="2.5" fill="#eadcc8"/>
+<rect x="13.0" width="59.178" height="2.5" fill="#146d61"/>
+<rect y="3.5" width="72.178" height="2.5" fill="#294c73"/>
+</svg></figcaption></figure><figure data-lid="august">
+<h3>8 月后盖</h3>
+<svg viewBox="0 0 32 14" role="img" aria-label="8 月后盖的局部剖面。榫头落在槽内，后盖两端都与底座对齐。">
+<g transform="translate(8 127) scale(1 -1)">
+<path fill="#294c73" d="M-8 121H12.178V119.8L10.178 118.738 10.4116 117.8H18.9444L19.178 118.738 17.178 119.8V121H22.178V112H-8Z"/>
+<path fill="#146d61" d="M-8 128H22.178V121H-8Z"/>
+<path fill="#146d61" transform="translate(13.0 0)" d="M-.622 121V119.6798L-2.5902 118.6346 -2.4321 118H5.7881L5.9462 118.6346 3.978 119.6798V121Z"/>
+</g>
+<g fill="white" font-size="1.36" font-weight="600"><text x="1.2" y="3.3">后盖</text>
+<text x="1.2" y="12.3">底座</text></g>
+</svg>
+<figcaption><b>无实体重叠</b><span>榫头落在槽内，后盖两端都与底座对齐。</span>
+<span class="lid-width">两端对照</span>
+<svg viewBox="0 0 72.178 6" aria-hidden="true">
+<rect width="72.178" height="2.5" fill="#eadcc8"/>
+<rect x="0" width="72.178" height="2.5" fill="#146d61"/>
+<rect y="3.5" width="72.178" height="2.5" fill="#294c73"/>
+</svg></figcaption></figure></div>
+<p class="legend">剖面取自底座侧壁。橙色表示两个零件占了同一块空间。重叠体积由完整三维模型计算，打印公差和实际插拔手感需要装配后再试。</p>
+</section><div class="article"><section><h2>把装配和检修一起考虑</h2><p class="">调料盒经常拿起放下。我用定位孔和限位槽固定称重模块、电路板，再给后盖做了插榫。检修时可以徒手拆盖，不用撬开胶层。</p><p class="">摄像头这边，镜头要一直对着食材盘，外壳又得方便清洁。我用螺钉把相机固定在支架上，把排线藏进立柱，外罩单独扣上。</p></section>
+<section><h2>和队友一起做的厨房秤</h2><p class="">队友负责食材识别、称重程序和应用等工作。团队在 Hi3516CV610 上做端侧食材解析，把食材种类和用量用于烹饪建议。</p><p class="">深圳大学“AI在细盐前”队，作品编号 12819。组委会 2026 年 8 月 24 日公布的分赛区获奖名单第 14 页收录了这件作品。</p></section>
+<section class="album"><h2>图像记录</h2><div><figure><a href="../../assets/caiwen-housing.png"><img src="../../assets/caiwen-housing.png" alt="调料盒的定位孔、插槽和电路板" loading="lazy" decoding="async"></a><figcaption>从调料盒后侧看，电路板和称重模块都能从开口处接触到。</figcaption></figure><figure><a href="../../assets/caiwen-camera.png"><img src="../../assets/caiwen-camera.png" alt="半透明外壳下的相机固定架、安装孔与镜头开口" loading="lazy" decoding="async"></a><figcaption>内部支架固定相机，外罩用卡扣合上，可以单独拆下。</figcaption></figure></div></section><section id="sources" class="sources"><h2>代码和相关资料</h2><ul><li><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/blob/main/evidence/cover_fit.py">后盖与底座的三维干涉检查程序 ↗</a></li><li><a href="https://www.socchina.net/wx/details?id=719820b444d04247914b0757007028dc&amp;value=3">组委会获奖公告 · 查看附件第 14 页 ↗</a></li></ul></section><a class="onward" href="../gyroid/index.html">下一项　Gyroid 晶格护颈枕 →</a></div></main>
 <footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
 <a href="../../index.html#projects">项目集</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
 </body>

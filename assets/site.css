@@ -360,3 +360,19 @@ dt.route-timed::before { border-top-style: dashed; }
   .route-select { justify-content: space-between; }
 }
 @media print { .route-select, .route-player { display: none; } }
+
+#fit { max-width: 880px; margin: 2.7rem auto; }
+#fit .switch { margin-top: 1.2rem; }
+#fit .switch:not([hidden]) + div h3 { display: none; }
+#fit figure { display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 1.4rem; margin-block: 1rem; }
+#fit h3 { grid-column: 1 / -1; }
+#fit svg { display: block; width: 100%; }
+#fit figure > svg { background: var(--soft); border-radius: .6rem; }
+#fit figcaption { display: grid; gap: .4rem; font-size: 1rem; color: var(--text); }
+#fit figcaption b { font-size: 1.12rem; }
+#fit .lid-width { margin-top: .8rem; color: var(--muted); font-size: .85rem; }
+@media (max-width: 680px) {
+  #fit figure { grid-template-columns: 1fr; gap: .6rem; }
+  #fit .switch button { flex: auto; padding-inline: .28rem; font-size: .86rem; }
+  #fit .lid-width { margin-top: .15rem; }
+}

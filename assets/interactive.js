@@ -368,6 +368,7 @@ if (preview && !matchMedia("(prefers-reduced-motion: reduce)").matches && !navig
 document.querySelectorAll("#trials").forEach(trials);
 document.querySelectorAll("#cloud").forEach(clouds);
 document.querySelectorAll("#example").forEach(panel => variants(panel, "thickness"));
+document.querySelectorAll("#fit").forEach(panel => variants(panel, "lid"));
 document.querySelectorAll("#depth").forEach(panel => variants(panel, "inset"));
 document.querySelectorAll(".chapters").forEach(chapters);
 document.querySelectorAll("#telemetry").forEach(gait);
