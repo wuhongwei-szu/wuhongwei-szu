@@ -69,13 +69,14 @@ def add_page(data, title, description, main, project=None):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{e(canonical)}">
 <meta property="og:image" content="{e(safe_url(image, SITE))}">
+<link rel="icon" type="image/svg+xml" href="{prefix}assets/mark.svg">
 <link rel="stylesheet" href="{prefix}assets/site.css">
 {script}
 </head>
 <body class="{'detail' if project else 'home'}">
 <a class="skip" href="#main">跳至正文</a>
 <header class="mast wrap">
-<a class="brand" href="{home}" aria-label="{e(data['name'])} 首页"><i aria-hidden="true"></i>Hongwei Wu</a>
+<a class="brand" href="{home}" aria-label="{e(data['name'])} 首页"><img src="{prefix}assets/mark.svg" width="20" height="20" alt="">Hongwei Wu</a>
 <nav aria-label="主导航"><a href="{home}#selected">项目</a><a href="{home}#publication">论文</a><a href="{home}#projects">索引</a><a href="{github}">GitHub ↗</a></nav>
 </header>
 <main id="main" class="wrap" tabindex="-1">{main}</main>

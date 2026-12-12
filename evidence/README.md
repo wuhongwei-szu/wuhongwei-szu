@@ -26,7 +26,7 @@ python evidence/boards.py
 | T800 与 G1 | [实跑视频和逐动作结果](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/results.md) · [实际训练曲线与配置](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/docs/training.md) · [适配运动先验的本人提交](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/commit/f8e8b57902222ff81925208723b912ff72696a05) |
 | 建筑碳查询 | [查询规模、多模型对照、同底座训练与原始结果图](lca.md) |
 | 救援车、运载车与 Arduino | [救援车实物与 CAD](https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/) · [冬令营总装和槽口滑杆夹爪设计](https://wuhongwei-szu.github.io/wuhongwei-szu/p/winter/) · [Arduino 整车与装配](https://wuhongwei-szu.github.io/wuhongwei-szu/p/arduino/) |
-| 菜问 | 第九届全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道，深圳大学“AI在细盐前”队获南部赛区三等奖。组委会名单第 14 页列有作品编号 12819。[组委会名单](https://socoss.socchina.net/file/ueditor/image/20260824/f12bbd74166445ac8bd7628ad46830ab.pdf#page=14) |
+| 菜问 | 第九届全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道，深圳大学“AI在细盐前”队获南部赛区三等奖。组委会名单第 14 页列有作品编号 12819。[组委会公告与名单附件](https://www.socchina.net/wx/details?id=719820b444d04247914b0757007028dc&value=3) |
 | 增材制造 | 个人获奖证书记载第十九届“高教杯”机械类增材制造赛道二等奖。同期决赛产品说明书由两名选手署名，收录 Gyroid 晶格设计及装配样件。[深圳大学赛事说明](https://ce.szu.edu.cn/info/4601/63131.htm) · [设计原图](https://wuhongwei-szu.github.io/wuhongwei-szu/p/gyroid/) |
 | 精擎智造 | 项目分工表列明我负责整理已有设计、样机、实验、论文和专利，交付件为《精擎智造现有研究成果汇总》。[项目与交付规模](https://wuhongwei-szu.github.io/wuhongwei-szu/p/optics/) |
 | 开源软件 | [Orby 稳定版](https://github.com/wuhongwei-szu/orby/releases/tag/v0.3.1) · [Big Fish Terminal 安装器与主题](https://github.com/wuhongwei-szu/big-fish-terminal) · [DeepSeek Balance Widget 代码与构建](https://github.com/wuhongwei-szu/DeepSeekBalanceWidget) |
