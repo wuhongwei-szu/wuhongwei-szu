@@ -152,6 +152,8 @@ class PortfolioTests(unittest.TestCase):
         profile = pages["README.md"]
         self.assertIn("assets/placetube-071.gif", profile)
         self.assertLess(len(profile.splitlines()), 20)
+        self.assertIn(f"[PlaceTube]({SITE}p/placetube/)", profile)
+        self.assertIn(f"]({SITE}p/placetube/#replay)", profile)
         for link in re.findall(r"\]\(([^()\n]+)\)", profile):
             if link.startswith(SITE):
                 url = urlsplit(link.removeprefix(SITE))
@@ -163,6 +165,18 @@ class PortfolioTests(unittest.TestCase):
                 self.assertTrue((ROOT / link.removeprefix(REPO + "/tree/main/")).is_dir())
             else:
                 self.assertTrue((ROOT / link).is_file(), link)
+
+    def test_tool_install_links_precede_the_implementation_notes(self):
+        catalog = json.loads((ROOT / "catalog.json").read_bytes())
+        pages = render_pages(catalog)
+        for item in catalog["projects"]:
+            if item["group"] == "tools":
+                page = pages["p/" + item["id"] + "/index.html"]
+                label = item["links"][0]["label"]
+                self.assertEqual(page.count(label), 1)
+                self.assertLess(page.index(label), page.index(item["body"][0]["heading"]))
+        self.assertIn("git status -sb", pages["p/big-fish/index.html"])
+        self.assertIn('src="../../assets/balance-widget.png"', pages["p/balance/index.html"])
 
     def test_experiment_counts_stay_on_the_detail_page(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
@@ -179,6 +193,8 @@ class PortfolioTests(unittest.TestCase):
             verify.assert_called_once_with(trials)
             detail = (target / "p/placetube/index.html").read_text(encoding="utf-8")
             profile = (target / "README.md").read_text(encoding="utf-8")
+            self.assertIn("37 次松手后", detail)
+            self.assertIn("其中 15 次", detail)
             for count in ("37/50", "15/50"):
                 self.assertIn(count, detail)
                 self.assertNotIn(count, profile)

@@ -324,7 +324,19 @@ def example_panel(sample):
 <p class="legend">按每平方米展示同一份声明的两组原值。切换厚度即可核对结果和页码，网页不调用模型。</p></section>"""
 
 
+def shell_preview(project):
+    # This is static HTML. Never run a terminal or read visitors' settings.
+    image = picture(project["image"], project["alt"], "../../", True)
+    prompt = ('<strong>🐋 主人</strong> in <b>~/lab</b> <em>main</em> 21:08')
+    return f"""<figure class="shell-preview">
+<div>{image}<samp>{prompt}<br><em>❯</em> <span>git status -sb<br>## main</span><br><br>{prompt}<br><em>❯ ▋</em></samp></div>
+<figcaption>Big Fish Blue · 网页预览。沿用主题的默认背景、Starship 提示符和配色，目录和命令是示例。</figcaption>
+</figure>"""
+
+
 def project_media(project):
+    if project["id"] == "big-fish":
+        return shell_preview(project)
     if "views" in project:
         return cloud_panel(project)
     if "sample" in project:

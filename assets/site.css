@@ -376,3 +376,20 @@ dt.route-timed::before { border-top-style: dashed; }
   #fit .switch button { flex: auto; padding-inline: .28rem; font-size: .86rem; }
   #fit .lid-width { margin-top: .15rem; }
 }
+
+.tool-link { margin-top: .9rem; }
+.shell-preview { max-width: 940px; margin-inline: auto; }
+.shell-preview > div { position: relative; overflow: hidden; border-radius: .55rem; background: #1c2833; }
+.shell-preview img { width: 100%; }
+.shell-preview samp {
+  position: absolute; inset: 6% auto auto 4%; white-space: nowrap;
+  font: clamp(.71rem,2vw,1.15rem)/1.55 "Cascadia Code",Consolas,monospace; color: #8fa3b0;
+}
+.shell-preview strong { color: #85c1e9; }
+.shell-preview b { color: #5dade2; }
+.shell-preview em { font-style: normal; font-weight: 700; color: #f39c12; }
+.shell-preview span { color: #f5f5f5; }
+.shell-preview figcaption { margin-top: .6rem; }
+@media (max-width: 480px) {
+  .shell-preview samp { font-size: clamp(.61rem,2.9vw,.86rem); }
+}

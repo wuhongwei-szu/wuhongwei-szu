@@ -126,13 +126,15 @@ src="{e(safe_url(lead['video']['src']))}" poster="{e(safe_url(lead['video']['pos
     return add_page(data, title, data["intro"], hero + selection + directory)
 
 
-def sources(project):
-    items = []
-    for item in project.get("links", []):
-        if item.get("scope") != "public":
-            raise ValueError(f"Unknown source visibility or restricted link for {project['id']}")
-        href = e(safe_url(item["url"], "../../"))
-        items.append(f'<li><a href="{href}">{e(item["label"])} ↗</a></li>')
+def source_link(project, item):
+    if item.get("scope") != "public":
+        raise ValueError(f"Unknown source visibility or restricted link for {project['id']}")
+    href = e(safe_url(item["url"], "../../"))
+    return f'<a href="{href}">{e(item["label"])} ↗</a>'
+
+
+def sources(project, *, start=0):
+    items = [f'<li>{source_link(project, item)}</li>' for item in project.get("links", [])[start:]]
     if not items:
         return ""
     return f'<section id="sources" class="sources"><h2>代码和相关资料</h2><ul>{"".join(items)}</ul></section>'
@@ -141,10 +143,13 @@ def sources(project):
 def detail(data, project, group, next_project, holdout):
     pid = ident(project["id"])
     summary = project["summary"]
+    primary = ""
+    if project["group"] == "tools" and project.get("links"):
+        primary = f'<p class="tool-link link">{source_link(project, project["links"][0])}</p>'
     title = f"""<nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
 <a href="../../index.html#group-{ident(group['id'])}">{e(group['title'])}</a></nav>
 <header class="project-head"><p class="eyebrow">{e(project.get('subtitle',''))}</p>
-<h1>{e(project['title'])}</h1>{paragraphs(summary,'project-intro')}</header>"""
+<h1>{e(project['title'])}</h1>{paragraphs(summary,'project-intro')}{primary}</header>"""
     metrics = "".join(f'<div><dt>{e(m["label"])}</dt><dd><strong>{e(m["value"])}</strong>'
                       f'{paragraphs(m.get("detail",""))}</dd></div>' for m in project.get("metrics", []))
     facts = f'<dl class="metrics">{metrics}</dl>' if metrics else paragraphs(project["result"], "takeaway")
@@ -160,6 +165,10 @@ def detail(data, project, group, next_project, holdout):
     album = '<section class="album"><h2>图像记录</h2><div>' + "".join(gallery) + "</div></section>" if gallery else ""
     extra = ""
     if pid == "placetube":
+        placed = sum(row["placed"] for row in holdout)
+        strict = sum(row["strict_end"] and row["placed"] for row in holdout)
+        facts = paragraphs(f"换了 {len(holdout)} 个新摆位，{placed} 次松手后管子留在孔里。"
+                           f"其中 {strict} 次的深度、倾角和孔壁间隙也都合格。", "takeaway")
         extra = trial_panel(holdout)
     elif pid == "pointcloud":
         extra = depth_panel() + boards_panel()
@@ -169,7 +178,7 @@ def detail(data, project, group, next_project, holdout):
         extra = cover_panel()
     onward = f'<a class="onward" href="../{ident(next_project["id"])}/index.html">下一项　{e(next_project["title"])} →</a>'
     main = (title + project_media(project) + facts + extra +
-            f'<div class="article">{body}{album}{sources(project)}{onward}</div>')
+            f'<div class="article">{body}{album}{sources(project, start=1 if primary else 0)}{onward}</div>')
     return add_page(data, project["title"] + " · " + data["name"], summary, main, project)
 
 
@@ -187,7 +196,7 @@ def profile_readme(data):
 
 [![PlaceTube 六倍速仿真回放。右手夹起试管，左腕相机靠近孔口，右手对准后松开。]({preview})]({SITE}p/placetube/#replay)
 
-**{link("placetube", "PlaceTube", "#replay")}**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。{link("placetube", "松手后还稳吗？", "#trials")}
+**{link("placetube", "PlaceTube")}**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。{link("placetube", "松手后还稳吗？", "#trials")}
 
 - {link("t800", "T800 走正方形", "#routes")}　同一起点，按时间转弯和看位置纠偏，哪种走法能绕一圈回来？
 - {link("pointcloud", "真机点云", "#cloud")}　转动视角，看看透明管架在深度相机里缺了哪一块。

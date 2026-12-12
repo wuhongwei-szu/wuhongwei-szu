@@ -4,7 +4,7 @@
 
 [![PlaceTube 六倍速仿真回放。右手夹起试管，左腕相机靠近孔口，右手对准后松开。](assets/placetube-071.gif)](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#replay)
 
-**[PlaceTube](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#replay)**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。[松手后还稳吗？](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#trials)
+**[PlaceTube](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/)**　管子居中时，每边只有 1 mm 余量。我让左腕相机凑近孔口，帮右手对准。[松手后还稳吗？](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#trials)
 
 - [T800 走正方形](https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/#routes)　同一起点，按时间转弯和看位置纠偏，哪种走法能绕一圈回来？
 - [真机点云](https://wuhongwei-szu.github.io/wuhongwei-szu/p/pointcloud/#cloud)　转动视角，看看透明管架在深度相机里缺了哪一块。
