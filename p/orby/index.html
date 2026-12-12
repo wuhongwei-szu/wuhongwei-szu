@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="实现双账号会话路由、持久记忆、语音理解、多气泡回复和事件提醒，并为消息重试与收件游标恢复提供工具。"><title>Orby · 微信 AI 陪伴机器人 · 吴鸿威</title>
-<link rel="stylesheet" href="../../assets/site.css"></head>
-<body class="detail"><a class="skip" href="#main">跳至正文</a>
-<header class="mast wrap"><a class="brand" href="../../index.html" aria-label="吴鸿威作品集首页"><span class="mark" aria-hidden="true"></span>项目作品集</a>
-<nav aria-label="主导航"><a href="../../index.html#selected">代表项目</a><a href="../../index.html#projects">项目索引</a><a class="external" href="https://github.com/wuhongwei-szu">GitHub<span aria-hidden="true">↗</span></a></nav></header>
-<main id="main" tabindex="-1" class="wrap"><div class="trail"><a href="../../index.html#projects">项目索引</a><span aria-hidden="true">/</span>
-<a href="../../index.html#group-tools">开源软件</a></div>
-<header class="project-head"><p class="subtitle">自托管 · 会话与记忆</p><h1>Orby · 微信 AI 陪伴机器人</h1>
-<p class="project-intro">实现双账号会话路由、持久记忆、语音理解、多气泡回复和事件提醒，并为消息重试与收件游标恢复提供工具。</p></header><div class="article"><p class="detail-result">双通道共用上下文系统，开源发布 v0.3.1。</p><section class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/orby">查看代码 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/orby/releases/tag/v0.3.1">稳定版本 <span aria-hidden="true">↗</span></a></li></ul></section></div></main>
-<footer class="wrap"><span>吴鸿威<span class="foot-separator"> / </span>Hongwei Wu</span><a href="#main">回到顶部 ↑</a></footer>
-</body></html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orby · 微信 AI 助手 · 吴鸿威</title>
+<meta name="description" content="两个微信账号共用一套助手，怎样分清谁说过什么、哪些回复真的发出去了？我用稳定账号绑定、带来源的记忆和逐条回执处理这三个问题。">
+<link rel="canonical" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/orby/">
+<meta property="og:title" content="Orby · 微信 AI 助手 · 吴鸿威">
+<meta property="og:description" content="两个微信账号共用一套助手，怎样分清谁说过什么、哪些回复真的发出去了？我用稳定账号绑定、带来源的记忆和逐条回执处理这三个问题。">
+<meta property="og:url" content="https://wuhongwei-szu.github.io/wuhongwei-szu/p/orby/">
+<meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/placetube-071.jpg">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body class="detail">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+<a class="brand" href="../../index.html" aria-label="吴鸿威 首页"><i aria-hidden="true"></i>Hongwei Wu</a>
+<nav aria-label="主导航"><a href="../../index.html#selected">项目</a><a href="../../index.html#publication">论文</a><a href="../../index.html#projects">索引</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
+</header>
+<main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
+<a href="../../index.html#group-tools">开源软件</a></nav>
+<header class="project-head"><p class="eyebrow">自托管 · 会话与记忆</p>
+<h1>Orby · 微信 AI 助手</h1><p class="project-intro">两个微信账号共用一套助手，怎样分清谁说过什么、哪些回复真的发出去了？我用稳定账号绑定、带来源的记忆和逐条回执处理这三个问题。</p></header><p class="takeaway">公开版 148 项离线测试通过，覆盖会话归属、消息投递、提醒和原音处理。</p><div class="article"><section><h2>记住更正，防止旧记录覆盖新偏好</h2><p class="">我把偏好和事实按联系人、来源与版本保存。对方更正或撤回一条偏好时，后续整理任务需要先核对版本。历史检索也会先核对当前联系人能否访问目标会话。</p></section>
+<section><h2>如何避免重复提醒</h2><p class="">同一收件人、同一分钟的多件事合并成一条消息。每项提醒单独保存状态，能确认没有发出的才补发。历史中只有生成内容、没有发送回执的回复，会带上送达未核实的标记。</p></section>
+<section><h2>公开代码能验证什么</h2><p class="">在 Windows、Python 3.11 下使用临时目录、模拟接口和合成输入运行离线回归。真实部署的原音附件接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。</p></section>
+<section id="sources" class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/orby">查看代码 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/orby/releases/tag/v0.3.1">稳定版本 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/orby/blob/main/tests/test_delivery.py">消息回执与失败恢复 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/orby/blob/main/tests/test_conversation.py">记忆与会话隔离 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/orby/blob/main/tests/test_reminder_dispatch.py">提醒调度 ↗</a></li></ul></section><a class="onward" href="../big-fish/index.html">下一项　Big Fish Terminal →</a></div></main>
+<footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
+<a href="../../resume.pdf">简历 PDF ↗</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>

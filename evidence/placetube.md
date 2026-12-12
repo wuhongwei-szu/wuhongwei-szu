@@ -2,6 +2,14 @@
 
 右手从桌面夹起直径 28 mm 的管，插入 30 mm 宽的指定方孔。机身和双腕三路相机提供动作前图像，每秒发出 20 条双臂动作。
 
+[![第 071 回合三机位同步回放，点击进入可定位到不同阶段的视频](../assets/placetube-071.jpg)](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#replay)
+
+**[查看分段回放](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#replay)** · [逐例 CSV](placetube.csv) · [复算脚本](placetube.py)
+
+071 是一次成功案例。第 1,064 步左腕开始主动取景，第 1,200 步进入近孔视觉控制，第 1,630 步同夹插深超过 25 mm，第 1,674 步双指实开，直到第 1,681 步结束仍留孔。
+
+## 三组问题，三次比较
+
 | 实验 | 判据 | 结果 |
 | --- | --- | --- |
 | 原 V9 与参考动作加图像纠偏，在同一组 50 个仿真摆位各跑一次 | 从离桌起保持同一次夹持，闭爪首次满足目标孔深度、倾角和净空 | 9/50 → 33/50 |
@@ -19,5 +27,27 @@
 两图是本次按种子顺序最先完成和最先未完成回合的第 1,800 步原始右腕画面。
 
 独立复测在评分开启前确定取前 50 个连续摆位。两次显存中断共 3,075 步独立记账。完整成绩原件 SHA-256 为 `ffb5e46b614a6804ae8bd4d437278debc3cf9a37ade4e4a27c10295a47cc836a`。
+
+## 复算两批完整放管实验
+
+在本仓库根目录运行以下命令。只需 Python 3 标准库。
+
+```bash
+python evidence/placetube.py
+```
+
+[事件表](placetube.csv)保留 50 对 B/C 和 50 个独立 C 回合，每行对应一次有效仿真。计分脚本从事件顺序与留孔记录重算完整放管，并统计两项严格几何标签。首次入孔的早期 9/50 与 33/50 对照、48 例补救试验各自使用另一批数据。
+
+| 字段 | 记录内容 |
+| --- | --- |
+| `cohort`、`case`、`policy` | 配对实验按同一编号匹配 B/C。独立复测编号为 061–110，只跑原版 C。 |
+| `steps`、`depth_step`、`open_step` | 有效控制步总数、同夹闭爪首次插过 25 mm 的步号、两指首次实开的步号。空值表示未观测到对应事件。 |
+| `first_eight`、`terminal_retained` | 从首次实开起 8 步均实开且深留目标孔、末帧仍实开留孔。 |
+| `strict_entry`、`strict_end` | 原始几何评分器给出的同夹严格首入、末帧实开且严格合格。 |
+| `recheck`、`stage` | 配对 C 是否实际启用追加复核、独立复测的结束阶段。 |
+
+B/C 的 50 对中，34 对都完成、11 对只在 C 完成、3 对只在 B 完成、2 对均未完成。对 14 个结果不同的摆位做双侧精确 McNemar 检验，p = 0.057373。6 个实际触发新增复核的摆位中，3 个仅 C 完成。项目保留 B 为正式基线。
+
+另一次工程交付将策略整理成 12 个 Python 模块、6 份运行数据、一个启动脚本和一份说明。4 条录制轨迹上的 4,702 条动作与原实现一致。表中的评测来自重构前的原始运行。
 
 [三摄原图与我的贡献](https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/projects/placetube/README.md) · [项目展示](https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/)

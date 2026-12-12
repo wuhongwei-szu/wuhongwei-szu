@@ -3,55 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>吴鸿威 Hongwei Wu | 项目简历</title>
+<title>吴鸿威 Hongwei Wu | 机器人与 AI 研究简历</title>
 <meta name="author" content="吴鸿威 Hongwei Wu">
 <meta name="description" content="深圳大学工程力学，机器人学习与工程项目简历">
-<style>
-  :root { --ink:#152c3d; --body:#293e49; --muted:#52626b; --link:#12605a; --rule:#c2d3d5; }
-  @page { size: A4 portrait; margin:0; }
-  * { box-sizing:border-box; }
-  html { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; color:var(--ink); background:#fff; }
-  body { width:210mm; margin:0 auto; }
-  main { width:210mm; padding:12mm 15mm 11mm; }
-  header { display:grid; grid-template-columns: minmax(0,1fr) auto; gap:3mm 5mm; align-items:end; border-top:0.85mm solid var(--link); padding:5mm 0 3.5mm; }
-  h1 { font-size:25pt; letter-spacing:.12mm; line-height:1.06; margin:0; font-weight:700; }
-  h1 span { font:700 13.3pt "Segoe UI",sans-serif; letter-spacing:0; display:inline-block; margin-left:2.2mm; color:var(--muted); white-space:nowrap; }
-  .affiliation { color:var(--body); font-weight:600; font-size:10.5pt; margin:2mm 0 0; letter-spacing:.18mm; }
-  .identity-links { display:grid; gap:1.45mm; text-align:right; margin-bottom:.4mm; font-size:8.3pt; line-height:1.25; }
-  .identity-links a { text-decoration:none; }
-  .identity-links b { color:var(--ink); font-weight:600; margin-right:1.8mm; }
-  a { color:var(--link); text-decoration:underline; text-decoration-thickness:.22mm; text-underline-offset:.56mm; }
-  p { margin:0; }
-  .focus { grid-column:1/-1; color:var(--body); font-size:9.75pt; line-height:1.36; margin-top:0; }
-  .frames { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.6mm; margin:0 0 4.2mm; }
-  figure { margin:0; break-inside:avoid; }
-  figure img { display:block; width:100%; height:25mm; object-fit:cover; background:#e5edf0; border:.15mm solid var(--rule); }
-  figcaption { font-size:7.65pt; color:var(--muted); line-height:1.35; margin-top:.75mm; }
-  section + section { margin-top:4.3mm; }
-  h2 { font-size:11.6pt; line-height:1.12; padding-bottom:1.6mm; border-bottom:.22mm solid var(--rule); margin:0 0 2.05mm; letter-spacing:.14mm; }
-  .item + .item { margin-top:2.8mm; }
-  h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 2mm; font-size:10.2pt; line-height:1.26; margin:0 0 .62mm; }
-  h3 a { text-decoration:none; color:var(--ink); }
-  h3 .proof { color:var(--link); font-size:7.75pt; font-weight:400; text-decoration:underline; }
-  h3 .stack { font-size:8.1pt; color:var(--muted); font-weight:400; }
-  .body { color:var(--body); font-size:9.55pt; line-height:1.44; orphans:2; widows:2; }
-  .body + .body { margin-top:.45mm; }
-  strong { color:var(--ink); font-weight:700; }
-  .quantity { white-space:nowrap; }
-  .lower { display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:4.55mm; }
-  .lower section { margin:0; }
-  .lower h3 { font-size:9.65pt; }
-  .lower .body { font-size:9.05pt; line-height:1.44; }
-  .awards .body + .body { margin-top:1.6mm; }
-  .tools { padding-top:2.1mm; margin-top:3.65mm; border-top:.22mm solid var(--rule); color:var(--body); font-size:8.65pt; line-height:1.4; }
-  .tools b { color:var(--ink); margin-right:2.1mm; }
-  .tools a { white-space:nowrap; }
-  figure,.item { break-inside:avoid; }
-  @media print {
-    html,body { width:210mm; margin:0; padding:0; }
-    * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-  }
-</style>
+<link rel="stylesheet" href="assets/resume.css">
 </head>
 <body>
 <main>
@@ -64,65 +19,64 @@
       <a href="https://github.com/wuhongwei-szu"><b>GitHub</b>github.com/wuhongwei-szu</a>
       <a href="https://wuhongwei-szu.github.io/wuhongwei-szu/"><b>图文作品集</b>wuhongwei-szu.github.io/wuhongwei-szu/</a>
     </nav>
-    <p class="focus">我做机器人装配、人形运动策略和实体机器人联调，也研发建筑材料碳数据检索与证据评测流程。</p>
+    <p class="focus">研究方向　机器人精密操作、人形运动控制、AI 智能体与科学数据检索</p>
   </header>
-
-  <div class="frames" aria-label="项目仿真原图">
-    <figure><img src="assets/placetube-test-complete.png" style="object-position:50% 52%" alt="新布局 062 的右腕末帧，双指张开后管仍留在目标孔内"><figcaption>PlaceTube · 新布局 062 松手留孔</figcaption></figure>
-    <figure><img src="assets/t800-steering.png" style="object-fit:contain" alt="T800 行走与转向仿真实录，头部、躯干、双臂与双脚完整入画"><figcaption>T800 · 行走与转向实录</figcaption></figure>
-    <figure><img src="assets/rescue.jpg" style="object-fit:contain" alt="救援车实物侧照，车体、顶部相机和前端取物结构完整入画"><figcaption>智能救援机器人 · 整车实物</figcaption></figure>
+  <div class="frames" aria-label="项目回放入口">
+    <figure><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#replay"><img src="assets/placetube-071.jpg" style="object-position:50% 52%" alt="机身和双腕三机位插管仿真"></a><figcaption>OpenArm · 三视角插管仿真</figcaption></figure>
+    <figure><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/pointcloud/#cloud"><img src="assets/cloud-height.png" style="object-fit:contain;background:#091821" alt="基座相机第 275 帧点云"></a><figcaption>真机 RGB-D · 基座坐标系点云</figcaption></figure>
+    <figure><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/#replay"><img src="assets/t800-steering.png" style="object-fit:contain;background:#e7ecf1" alt="T800 行走策略仿真回放"></a><figcaption>T800 · 速度和触地状态回放</figcaption></figure>
   </div>
 
-  <section aria-labelledby="s-robot">
-    <h2 id="s-robot">OpenArm 装配与策略学习（仿真）</h2>
+  <section aria-labelledby="robot">
+    <h2 id="robot">精密操作与多视角感知</h2>
     <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/">PlaceTube · 三相机自主插管</a><span class="stack">Isaac Lab · PICO · Diffusion</span><a class="proof" href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/blob/main/projects/placetube/README.md">原图与评测</a></h3>
-      <p class="body">接入 PICO 示范、机身与双腕 RGB，训练抓取编码器，微调搬运扩散策略，将双臂参考动作接入实时图像纠偏。</p>
-      <p class="body">同组 A/B 评测，同夹闭爪首入从 <strong>9/50 升至 33/50</strong>。另一组 50 个新布局，原版 C <strong>完整放管 38/50</strong>，要求同夹闭爪越过 <span class="quantity">25 mm</span>，实开后连续八帧及末帧留孔。</p>
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/">PlaceTube · 双臂自主插管</a><span class="stack">Isaac Lab · LeRobot Diffusion Policy · 视觉伺服</span><a class="proof" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/placetube/#trials">逐例评测 ↗</a></h3>
+      <p class="body">单侧间隙仅 1 mm。我训练抓取策略的视觉编码器，微调搬运策略，让左腕主动取景，引导右手对孔。同批仿真中，保持一次夹持并严格入孔的次数从 <strong>9/50 提至 33/50</strong>。另在 50 个新摆位中，<strong>38/50</strong> 插深超过 25 mm 且松手留孔，<strong>16/50</strong> 末态满足严格几何要求。重构后离线重放 4,702 条动作，输出一致。</p>
     </article>
     <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/blindpeg/">BlindPeg · 视觉与触觉插销</a><span class="stack">PICO · Mimic · LeRobot ACT</span><a class="proof" href="https://github.com/wuhongwei-szu/AIRSEAI-2.0/commit/4eeb205e369ea8c9fb63c829233709eb488d0d16">本人实现提交</a></h3>
-      <p class="body">接通双臂遥操作、录制、自然复位回放和 Mimic。用三路 RGB、四路模拟光学触觉与关节状态训练右臂 ACT，两批各 50 个布局，连续落座 3 秒分别为 <strong>47/50、48/50</strong>。</p>
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/piper/">PiPER · 动态孔座插销</a><span class="stack">MuJoCo · 双目视觉 · 双指力反馈</span><a class="proof" href="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/piper-outcomes.png">48 组对照 ↗</a></h3>
+      <p class="body">同批 48 个仿真摆位，按实时指腹受力纠偏后，实际触底从 <strong>27/48 提至 36/48</strong>，错位回放纠偏动作为 22/48。加入边缘停压后保持 36/48，46 次实际下插的全程腕力峰值中位数从 <strong>32.02 降至 9.66 N</strong>。</p>
     </article>
     <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/stackcube/">StackCube · 双臂重定向与叠方块</a><span class="stack">Isaac Lab Mimic · 行为克隆 · PPO</span></h3>
-      <p class="body">将 16 维关节目标转为 14 维末端位姿与夹爪动作。示范由 <strong>420 步重定时为 840 步</strong>，跟踪误差 P95 从 <strong class="quantity">7.7 降至 4.4 mm</strong>。复核放稳的示范及 PPO 保存、恢复与回放。</p>
-    </article>
-  </section>
-
-  <section aria-labelledby="s-humanoid">
-    <h2 id="s-humanoid">人形机器人运动</h2>
-    <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/">EngineAI T800 · 行走与双向转向</a><a class="proof" href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio">训练与录像</a></h3>
-      <p class="body">在同伴提供的 12 段行走基线上适配 25 关节并修正运动先验，使用 512 个并行环境调参。目标 0.75 m/s，500 步直行均速 <strong>0.738 m/s</strong>，顺、逆时针各完成 1,000 步回放。</p>
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/pointcloud/">真机 RGB-D 采集与点云诊断</a><span class="stack">RealSense · OpenCV · 团队复现</span><a class="proof" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/pointcloud/#boards">角点检出 ↗</a></h3>
+      <p class="body">核对 809 帧真机操作和控制回执，将深度投影到机器人基座坐标系。接入侧机，与基座、双腕完成四路静止联采。移动侧机后逐帧定位棋盘，桌面区域 421/421 帧可定位，其中 <strong>60/421</strong> 帧找齐全部 289 个角点。</p>
     </article>
     <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/g1/">Unitree G1 · 视频到全身动作跟踪</a><span class="stack">GVHMR → GMR → BeyondMimic</span></h3>
-      <p class="body">打通单目动作恢复、重定向和策略训练，校正坐标、关节映射与参考落地高度，固定起点完成 <strong>236 帧 / 4.72 秒</strong>跟踪。</p>
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/blindpeg/">BlindPeg 视触觉插销</a> / <a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/stackcube/">StackCube 双臂重定向</a><span class="stack">PICO · Mimic · ACT</span><a class="proof" href="https://github.com/wuhongwei-szu/AIRSEAI-2.0/commit/4eeb205e369ea8c9fb63c829233709eb488d0d16">采集实现 ↗</a></h3>
+      <p class="body">融合三路视觉与四路模拟触觉，右臂策略在两组仿真中连续落座 3 秒分别为 <strong>47/50、48/50</strong>。将叠放示范从关节目标转为末端控制并重定时，跟踪误差的 95 分位从 <strong>7.7 降至 4.4 mm</strong>。</p>
     </article>
   </section>
 
-  <section aria-labelledby="s-lca">
-    <h2 id="s-lca">建筑碳数据与证据评测</h2>
-    <article class="item">
-      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/">LCA-agent · 环境产品声明检索与评分</a></h3>
-      <p class="body">实现产品规格匹配、查表取值、追问及 A1–A3 GWP 证据追溯。检索覆盖 <strong>1,528 份声明、28,615 页</strong>。搭建 <strong>162 题</strong>固定文本选证评测并实现请求级、逐引用评分。查询与评测实现已合入团队项目。</p>
+  <section aria-labelledby="paper">
+    <h2 id="paper">论文与智能体研究</h2>
+    <p class="paper"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/#publication">Auditable BOM-to-LCA Matching: Separating Retrieval, Policy, and Feedback in Carbon-Disclosure Pipelines</a></p>
+    <p class="paper-meta"><strong>AAAI 2027 · AI for Social Impact · 已录用</strong>　Kaiqi Huang, Yizhang Zhou, <strong>Hongwei Wu</strong>, Bin Chen, Wei W. Xing</p>
+    <p class="body">第三作者。复现四种物料匹配基线，比较 ecoinvent 与环境产品声明目录，分析缩写、代号和描述粒度引发的误配。</p>
+    <article class="item" style="margin-top:2.4mm">
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/">后续研究 · LCA Agent 建材碳数据溯源</a><span class="stack">混合检索 · PDF 表格 · Qwen3.5-9B</span><a class="proof" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/lca/#example">原文查表 ↗</a></h3>
+      <p class="body">实现规格追问、查表取值及逐引用评分，覆盖 <strong>1,528 份声明、28,615 页</strong>。用 162 题构造 1,033 个受控变体，评分器检出 <strong>473/473</strong> 个预设关键错误，235 个合法替代写法均通过。查询与评测实现已合入团队项目。</p>
     </article>
   </section>
 
+  <section aria-labelledby="motion">
+    <h2 id="motion">人形机器人运动控制</h2>
+    <article class="item">
+      <h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/t800/">EngineAI T800 行走与转向</a> / <a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/g1/">Unitree G1 全身跟踪</a><a class="proof" href="https://github.com/wuhongwei-szu/humanoid-robotics-portfolio">代码与训练曲线 ↗</a></h3>
+      <p class="body">适配 T800 的 25 关节运动先验，用 512 个并行环境训练。<span class="quantity">0.75 m/s</span> 指令下仿真直行均速 <strong class="quantity">0.738 m/s</strong>，单脚支撑 <strong>448/500 步</strong>，双向转弯各 1,000 步。打通 GVHMR → GMR → BeyondMimic，G1 完成 236 帧羽毛球风格动作跟踪。</p>
+    </article>
+  </section>
   <div class="lower">
-    <section aria-labelledby="s-hw">
-      <h2 id="s-hw">实体机器人</h2>
-      <article class="item"><h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/">智能救援机器人</a></h3><p class="body">负责机械、视觉与整车联调，用 RDK X5、YOLOv5 和 STM32 串联识球、对准、抓取与投放。</p></article>
-      <article class="item"><h3><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/winter/">视觉循迹与运载小车</a></h3><p class="body">设计双层底板和槽口滑杆夹爪，联调 OpenCV 视觉、循迹与停车取放。</p></article>
+    <section aria-labelledby="hw">
+      <h2 id="hw">实体机器人与嵌入式</h2>
+      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/rescue/"><strong>智能救援机器人</strong></a>　负责机械、视觉与整车联调。用 RDK X5、YOLOv5 和 STM32 串联识球、对准与取放。</p>
+      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/winter/"><strong>视觉运载车</strong></a>　设计双层底板和夹爪，联调循迹与停车取放。</p>
     </section>
-    <section class="awards" aria-labelledby="s-awards">
-      <h2 id="s-awards">竞赛与制造</h2>
-      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/caiwen/"><strong>菜问 · Hi3516CV610 端侧食材解析</strong></a><br>第九届全国大学生嵌入式芯片与系统设计竞赛，芯片应用赛道南部赛区三等奖。</p>
-      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/additive/"><strong>第十九届“高教杯”成图大赛</strong></a><br>机械类增材制造赛道二等奖，两人团队。</p>
+    <section class="awards" aria-labelledby="award">
+      <h2 id="award">竞赛与制造</h2>
+      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/additive/"><strong>第十九届“高教杯”成图大赛</strong></a>　机械类增材制造赛道二等奖，双人团队完成 Gyroid 晶格样件设计。</p>
+      <p class="body"><a href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/caiwen/"><strong>菜问</strong></a>　第九届全国大学生嵌入式芯片与系统设计竞赛芯片应用赛道南部赛区三等奖。</p>
     </section>
   </div>
-
   <p class="tools"><b>开源工具</b><a href="https://github.com/wuhongwei-szu/orby">Orby</a> 微信陪伴桥　·　<a href="https://github.com/wuhongwei-szu/big-fish-terminal">Big Fish Terminal</a> 终端主题　·　<a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget">DeepSeek Balance Widget</a> 桌面挂件</p>
 </main>
 </body>

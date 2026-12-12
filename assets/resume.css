@@ -1,0 +1,63 @@
+:root { --ink:#152c3d; --body:#293e49; --muted:#52626b; --link:#1748b1; --rule:#bccddd; }
+@page { size: A4 portrait; margin:0; }
+* { box-sizing:border-box; }
+html { font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; color:var(--ink); background:#fff; }
+body { width:210mm; margin:0 auto; }
+main { width:210mm; padding:12mm 14.5mm 11mm; }
+header { display:grid; grid-template-columns: minmax(0,1fr) auto; gap:3mm 5mm; align-items:end; border-top:0.85mm solid var(--link); padding:4mm 0 3mm; }
+h1 { font-size:25pt; letter-spacing:.12mm; line-height:1.06; margin:0; font-weight:700; }
+h1 span { font:700 13.3pt "Segoe UI",sans-serif; letter-spacing:0; display:inline-block; margin-left:2.2mm; color:var(--muted); white-space:nowrap; }
+.affiliation { color:var(--body); font-weight:600; font-size:10.5pt; margin:2mm 0 0; letter-spacing:.18mm; }
+.identity-links { display:grid; gap:1.45mm; text-align:right; margin-bottom:.4mm; font-size:8.3pt; line-height:1.25; }
+.identity-links a { text-decoration:none; }
+.identity-links b { color:var(--ink); font-weight:600; margin-right:1.8mm; }
+a { color:var(--link); text-decoration:underline; text-decoration-thickness:.22mm; text-underline-offset:.56mm; }
+p { margin:0; }
+.focus { grid-column:1/-1; color:var(--body); font-size:9.75pt; line-height:1.36; margin-top:0; }
+.frames { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.6mm; margin:0 0 3.6mm; }
+figure { margin:0; break-inside:avoid; }
+figure img { display:block; width:100%; height:25mm; object-fit:cover; background:#e5edf0; border:.15mm solid var(--rule); }
+figcaption { font-size:7.65pt; color:var(--muted); line-height:1.35; margin-top:.75mm; }
+section + section { margin-top:4.65mm; }
+h2 { font-size:11.6pt; line-height:1.12; padding-bottom:1.6mm; border-bottom:.22mm solid var(--rule); margin:0 0 2.05mm; letter-spacing:.14mm; color:var(--link); }
+.item + .item { margin-top:2.8mm; }
+h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 2mm; font-size:10.2pt; line-height:1.26; margin:0 0 .62mm; }
+h3 a { text-decoration:none; color:var(--ink); }
+h3 .proof { color:var(--link); font-size:7.75pt; font-weight:400; text-decoration:underline; }
+h3 .stack { font-size:8.1pt; color:var(--muted); font-weight:400; }
+.body { color:var(--body); font-size:9.55pt; line-height:1.49; orphans:2; widows:2; }
+.body + .body { margin-top:.45mm; }
+strong { color:var(--ink); font-weight:700; }
+.quantity { white-space:nowrap; }
+.lower { display:grid; grid-template-columns:1fr 1fr; gap:5mm; margin-top:4.2mm; }
+.lower section { margin:0; }
+.lower h3 { font-size:9.65pt; }
+.lower .body { font-size:9.05pt; line-height:1.44; }
+.awards .body + .body { margin-top:1.6mm; }
+.tools { padding-top:2.1mm; margin-top:3mm; border-top:.22mm solid var(--rule); color:var(--body); font-size:8.65pt; line-height:1.4; }
+.tools b { color:var(--ink); margin-right:2.1mm; }
+.tools a { white-space:nowrap; }
+figure,.item { break-inside:avoid; }
+.paper { font:600 10.2pt/1.25 "Segoe UI",Arial,sans-serif; margin-bottom:.65mm; }
+.paper a { color:var(--ink); text-decoration:none; }
+.paper-meta { color:var(--muted); font-size:8.6pt; margin-bottom:.9mm; line-height:1.32; }
+.frames a { text-decoration:none; }
+@media print {
+  html,body { width:210mm; margin:0; padding:0; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+:lang(en).english { font-family: "Segoe UI", Arial, sans-serif; }
+.english main { padding: 11mm 14.5mm 9mm; }
+.english h1 { letter-spacing: -.25mm; }
+.english h1 span { font-family: "Microsoft YaHei", sans-serif; }
+.english .body { font-size: 9.75pt; line-height: 1.34; }
+.english .lower .body { font-size: 9.3pt; }
+.english .lower { margin-top: 3.3mm; }
+.english h2 { font-size: 12pt; letter-spacing: 0; margin-bottom: 1.7mm; }
+.english section + section { margin-top: 3.3mm; }
+.english .lower section { margin-top: 0; }
+.english .item + .item { margin-top: 2mm; }
+.english .frames { margin-bottom: 3.5mm; }
+.english .paper-meta { margin-bottom: .8mm; }
+.english .tools { margin-top: 2.5mm; }
+.english h3 { font-size: 10.4pt; }

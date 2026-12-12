@@ -1,13 +1,32 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="把 API 余额、当日与累计用量放进可拖动的桌面浮窗，支持托盘、缓存与 Windows DPAPI 加密。"><title>DeepSeek Balance Widget · 吴鸿威</title>
-<link rel="stylesheet" href="../../assets/site.css"></head>
-<body class="detail"><a class="skip" href="#main">跳至正文</a>
-<header class="mast wrap"><a class="brand" href="../../index.html" aria-label="吴鸿威作品集首页"><span class="mark" aria-hidden="true"></span>项目作品集</a>
-<nav aria-label="主导航"><a href="../../index.html#selected">代表项目</a><a href="../../index.html#projects">项目索引</a><a class="external" href="https://github.com/wuhongwei-szu">GitHub<span aria-hidden="true">↗</span></a></nav></header>
-<main id="main" tabindex="-1" class="wrap"><div class="trail"><a href="../../index.html#projects">项目索引</a><span aria-hidden="true">/</span>
-<a href="../../index.html#group-tools">开源软件</a></div>
-<header class="project-head"><p class="subtitle">C# · WinForms</p><h1>DeepSeek Balance Widget</h1>
-<p class="project-intro">把 API 余额、当日与累计用量放进可拖动的桌面浮窗，支持托盘、缓存与 Windows DPAPI 加密。</p></header><div class="article"><p class="detail-result">轻量桌面监视器，支持本机编译和开机启动。</p><section class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget">代码与界面截图 <span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/commit/4c12e26ac5567a164ca5c1e46aa3af573235daff">快速构建记录 <span aria-hidden="true">↗</span></a></li></ul></section></div></main>
-<footer class="wrap"><span>吴鸿威<span class="foot-separator"> / </span>Hongwei Wu</span><a href="#main">回到顶部 ↑</a></footer>
-</body></html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeepSeek Balance Widget · 吴鸿威</title>
+<meta name="description" content="我用 C# 和 Windows Forms 实现了一个可拖动的托盘挂件，把余额、当日用量和已同步历史总量放进同一个窗口。">
+<link rel="canonical" href="https://wuhongwei-szu.github.io/wuhongwei-szu/p/balance/">
+<meta property="og:title" content="DeepSeek Balance Widget · 吴鸿威">
+<meta property="og:description" content="我用 C# 和 Windows Forms 实现了一个可拖动的托盘挂件，把余额、当日用量和已同步历史总量放进同一个窗口。">
+<meta property="og:url" content="https://wuhongwei-szu.github.io/wuhongwei-szu/p/balance/">
+<meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/assets/placetube-071.jpg">
+<link rel="stylesheet" href="../../assets/site.css">
+
+</head>
+<body class="detail">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast wrap">
+<a class="brand" href="../../index.html" aria-label="吴鸿威 首页"><i aria-hidden="true"></i>Hongwei Wu</a>
+<nav aria-label="主导航"><a href="../../index.html#selected">项目</a><a href="../../index.html#publication">论文</a><a href="../../index.html#projects">索引</a><a href="https://github.com/wuhongwei-szu">GitHub ↗</a></nav>
+</header>
+<main id="main" class="wrap" tabindex="-1"><nav class="trail" aria-label="所在位置"><a href="../../index.html#projects">项目索引</a><span>/</span>
+<a href="../../index.html#group-tools">开源软件</a></nav>
+<header class="project-head"><p class="eyebrow">C# · WinForms</p>
+<h1>DeepSeek Balance Widget</h1><p class="project-intro">我用 C# 和 Windows Forms 实现了一个可拖动的托盘挂件，把余额、当日用量和已同步历史总量放进同一个窗口。</p></header><p class="takeaway">本地编译通过，6 项离线测试覆盖日期解析、空月回填、重启与刷新。</p><div class="article"><section><h2>怎样避免每次刷新都重查历史？</h2><p class="">首次取回最近 12 个月，此后只更新当月差额，并且每天向前补一个月。成功查到的零用量月份也写入缓存，跨天或重启后还能继续向前。连续三个空月或到达 2024 年 1 月时停止。</p></section>
+<section><h2>两个日期不能共用一个计数器</h2><p class="">我用合成数据重现了一种旧格式的统计错误。两个并列的日期被归到了同一天。修复后按每个日期分别累计，过滤请求次数和汇总字段。首轮同步中断时保留重试机会，手动刷新和定时刷新也不会并发写缓存。</p></section>
+<section><h2>数据范围</h2><p class="">界面累计值只覆盖已取回的月份。余额来自公开接口，用量统计依赖可选的平台会话接口。验证使用本地合成数据，不需要登录个人账户。</p></section>
+<section id="sources" class="sources"><h2>资料与证据</h2><ul><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget">代码与界面截图 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/commit/4c12e26ac5567a164ca5c1e46aa3af573235daff">快速构建记录 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/blob/main/src/UsageCache.cs">增量缓存实现 ↗</a></li><li><a href="https://github.com/wuhongwei-szu/DeepSeekBalanceWidget/blob/main/tests/UsageTests.cs">离线用量回归 ↗</a></li></ul></section><a class="onward" href="../placetube/index.html">下一项　PlaceTube · 双臂机器人自主插管 →</a></div></main>
+<footer class="wrap"><a href="../../index.html">吴鸿威 · Hongwei Wu</a>
+<a href="../../resume.pdf">简历 PDF ↗</a><a href="https://github.com/wuhongwei-szu/wuhongwei-szu/tree/main/evidence">实验记录 ↗</a><a href="#main">回到顶部 ↑</a></footer>
+</body>
+</html>
