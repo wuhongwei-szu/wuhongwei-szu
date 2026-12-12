@@ -163,6 +163,10 @@
           "text": "按时转向的设定很简单。每条边 3 米，按每秒 0.75 米走，4 秒该转一次弯。可机器人起步和换脚都要时间，也会往侧面偏。于是我保留原来的行走策略，只让方向指令跟着实际位置变化。\n换 10 组起步姿态和速度，按时转向没有一组能顺逆都走完，按位置纠偏有 6 组。试试把上图切到 3004 号、顺时针。这次按时转向也走完了，还快了 1.74 秒。\n定位直接读取仿真中的机器人位置。实验考查的是平地上依次经过四个点，没有要求在终点停稳，也没有加入视觉定位或避障。"
         },
         {
+          "heading": "提前转弯，能少绕一点吗？",
+          "text": "我让机器人离弯心还有 65 厘米时就可以提前转向，仍然要走进半径 40 厘米的圆才得分。在另外 20 组初态里，进圆再转有 9 组能顺逆都走完，提前转有 11 组。两种方法各有 8/40 条路线在起步时就提前结束。\n24 对路线两边都走完了。逐对比较，提前转向省下的时间中位数是 0.42 秒，绕到方形外最远的距离少了 17.7 厘米。代价是其中 17 对离最难靠近的那个弯心更远。\n切到“提前转会怎样？”，比较 4005 和 4015。在原来这批里，一个靠提前转向赶在时限前回家，另一个反而差了 6.8 厘米。后来我把三个选定的例子单独重跑。4005 号原来用 19.88 秒走完，提前转向再跑三次，只有一次赶上。两种走法我都保留了。"
+        },
+        {
           "heading": "关节和指令对齐",
           "text": "我在同伴提供的行走基线与初始先验上，校正 T800 的关节顺序、足端定义、肘部与基座特征，修正回放时指令与朝向的对应关系。"
         },
@@ -205,6 +209,16 @@
         {
           "label": "正方形路线与逐次结果",
           "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/evidence/route-eval",
+          "scope": "public"
+        },
+        {
+          "label": "提前转向的 80 次评估和转弯误差",
+          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/evidence/preview-eval",
+          "scope": "public"
+        },
+        {
+          "label": "三个临界案例的 18 次重跑",
+          "url": "https://github.com/wuhongwei-szu/humanoid-robotics-portfolio/tree/main/evidence/turn-repeats",
           "scope": "public"
         },
         {
@@ -326,7 +340,7 @@
       "spotlight": {
         "title": "T800 能沿正方形走回起点吗？",
         "detail": "同样的起步姿态，左边按秒表转弯，右边看位置再修正方向。换个姿态，比较两条路线。",
-        "action": "看两种走法"
+        "action": "换个起步姿态看回放"
       }
     },
     {
@@ -1285,7 +1299,7 @@
       "title": "Orby · 微信 AI 助手",
       "subtitle": "自托管 · 会话与记忆",
       "summary": "两个微信账号共用一套助手，怎样分清谁说过什么、哪些回复真的发出去了？我用稳定账号绑定、带来源的记忆和逐条回执处理这三个问题。",
-      "result": "两个微信账号共用一个助手，分开记偏好，把同一分钟的提醒合在一起发。",
+      "result": "先用六条模拟消息试一试，记录会跟着聊天时间还是处理顺序走？",
       "image": "",
       "alt": "",
       "body": [
@@ -1303,7 +1317,7 @@
         },
         {
           "heading": "公开代码能验证什么",
-          "text": "自动测试在 Windows 和 Python 3.11 下使用临时目录、模拟接口与合成消息，本地也在 Python 3.12 下复核。实际部署的原音接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。\n155 项离线测试通过，覆盖会话隔离、投递、提醒和并发写入。"
+          "text": "自动测试在 Windows 和 Python 3.11 下使用临时目录、模拟接口与合成消息，本地也在 Python 3.12 下复核。实际部署的原音接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。\n156 项离线测试通过，覆盖会话隔离、投递、提醒和并发写入。"
         }
       ],
       "metrics": [],
@@ -1315,8 +1329,13 @@
           "scope": "public"
         },
         {
+          "label": "六条合成消息的离线复现脚本",
+          "url": "https://github.com/wuhongwei-szu/orby/blob/main/scripts/replay_memory.py",
+          "scope": "public"
+        },
+        {
           "label": "Windows 自动测试记录",
-          "url": "https://github.com/wuhongwei-szu/orby/actions/runs/48998442430",
+          "url": "https://github.com/wuhongwei-szu/orby/actions/runs/49030974146",
           "scope": "public"
         },
         {
@@ -1344,7 +1363,8 @@
           "url": "https://github.com/wuhongwei-szu/orby/blob/main/tests/test_reminder_dispatch.py",
           "scope": "public"
         }
-      ]
+      ],
+      "directory": "两个微信账号共用一个助手，各记各的偏好，同一分钟的提醒合在一起发。"
     },
     {
       "id": "big-fish",

@@ -324,6 +324,29 @@ def example_panel(sample):
 <p class="legend">按每平方米展示同一份声明的两组原值。切换厚度即可核对结果和页码，网页不调用模型。</p></section>"""
 
 
+def orby_panel():
+    """Only the demo's published synthetic rows are used here. No live chat input."""
+    rows = json.loads(project_file("evidence/orby-demo.json").read_bytes())
+    if ([(r["day"], r["speaker"]) for r in rows] != [(1, "a"), (1, "b"), (3, "a"), (2, "a"), (4, "a"), (5, "a")]
+            or any(set(row) != {"day", "speaker", "message", "a", "b"} for row in rows)):
+        raise ValueError("Unexpected synthetic conversation")
+    lines = []
+    for number, row in enumerate(rows, 1):
+        suffix = " · 迟到" if number == 4 else ""
+        lines.append(f"""<tr><th scope="row">{number}</th>
+<td><small>第 {row['day']} 天 · {row['speaker'].upper()}{suffix}</small>{e(row['message'])}</td>
+<td>{e(row['a'] or '未设置')}</td><td>{e(row['b'] or '未设置')}</td></tr>""")
+    return f"""<section id="memory" class="demo">
+<h2>第二天的消息，第四条才送到</h2>
+<p>A 和 B 共用一个助手，各自记下喜欢的饮料。沿着收到消息的顺序，看看每一步后助手还记得什么。</p>
+<table><caption>离线回放 · 六条合成消息，每一行都从临时数据库读回。</caption>
+<thead><tr><th scope="col">序号</th><th scope="col">收到的消息</th>
+<th scope="col">A 的偏好</th><th scope="col">B 的偏好</th></tr></thead>
+<tbody>{"".join(lines)}</tbody></table>
+<p>第 4 条来得更晚，可它说得更早。A 的记录仍是桂花茶，直到第 5 条才清空。B 的柠檬水一直保留。</p>
+</section>"""
+
+
 def shell_preview(project):
     # This is static HTML. Never run a terminal or read visitors' settings.
     image = picture(project["image"], project["alt"], "../../", True)
@@ -351,14 +374,15 @@ def project_media(project):
     return ""
 
 
-def check_routes(data):
+def check_routes(data, *, preview=False):
     """Validate the compact replay before writing any page."""
     runs = data["runs"]
-    seeds = range(3001, 3011)
-    keys = {(seed, way, mode) for seed in seeds for way in ("ccw", "cw") for mode in ("timed", "feedback")}
+    seeds = range(4001, 4021) if preview else range(3001, 3011)
+    other = "preview" if preview else "timed"
+    keys = {(seed, way, mode) for seed in seeds for way in ("ccw", "cw") for mode in (other, "feedback")}
     if (len(runs) != len(keys) or {(r["seed"], r["direction"], r["mode"]) for r in runs} != keys
             or (data["hz"], data["limit"], data["side_mm"], data["radius_mm"]) != (50, 1000, 3000, 400)):
-        raise ValueError("Expected paired T800 square routes for both directions and all ten seeds")
+        raise ValueError("Expected paired T800 square routes for both directions and all planned initial states")
     for run in runs:
         end, visits, trace = run["steps"], run["visits"], run["trace"]
         ticks = [t for t, x, y in trace]
@@ -385,46 +409,70 @@ def check_routes(data):
                 raise ValueError("Trace does not match the reported waypoint visits")
             if t in visits:
                 index += 1
-    demo = {r["mode"]: r for r in runs if r["seed"] == 3001 and r["direction"] == "ccw"}
-    if (demo["timed"]["visits"] != [150] or demo["timed"]["status"] != "timeout"
-            or demo["feedback"]["visits"] != [141, 408, 675, 900]):
+    # These two pairs are also the annotated videos. A different clip needs
+    # new explanatory captions as well as a different set of states.
+    seed, way = (4001, "cw") if preview else (3001, "ccw")
+    demo = {r["mode"]: r["visits"] for r in runs if r["seed"] == seed and r["direction"] == way}
+    expected = ({"preview": [162, 368, 571, 767], "feedback": [162, 399, 602, 798]} if preview else
+                {"timed": [150], "feedback": [141, 408, 675, 900]})
+    if demo != expected or (not preview and not any(
+            r["seed"] == seed and r["direction"] == way and r["mode"] == "timed" and r["status"] == "timeout"
+            for r in runs)):
         raise ValueError("Square video differs from the published paired replay")
     return seeds
 
 
 def route_panel():
     data = json.loads(project_file("assets/routes.json").read_bytes())
-    seeds = check_routes(data)
+    second = json.loads(project_file("assets/preview-routes.json").read_bytes())
+    trials = {"timed": list(check_routes(data)), "preview": list(check_routes(second, preview=True))}
 
-    def score(mode):
-        group = [r for r in data["runs"] if r["mode"] == mode]
+    def score(panel, mode):
+        group = [r for r in panel["runs"] if r["mode"] == mode]
         return f"{sum(r['status'] == 'finished' for r in group)}/{len(group)}"
 
-    movie = safe_url("assets/square-3001.mp4", "../../")
-    poster = safe_url("assets/square-3001.png", "../../")
-    options = "".join(f'<option>{seed}</option>' for seed in seeds)
+    def clip(stem, description, caption):
+        mp4 = safe_url(f"assets/{stem}.mp4", "../../")
+        cover = safe_url(f"assets/{stem}.png", "../../")
+        return (f'<figure class="route-movie"><video src="{mp4}" poster="{cover}" muted controls playsinline '
+                f'preload="none" aria-label="{e(description)}"></video><figcaption>{e(caption)}</figcaption></figure>')
+
+    first_movie = clip("square-3001", "T800 逆时针绕行，左侧按时转向，右侧按位置纠偏",
+                       "初始状态 3001 · 逆时针。右边在 18 秒到达最后一个点，随后定格。左边错过第二个点，继续走到 20 秒。")
+    second_movie = clip("preview-4001", "T800 顺时针绕行，左侧提前转向，右侧进圆后转向",
+                        "初始状态 4001 · 顺时针。两边都经过了四个路点。左边在 15.34 秒完成后定格，右边在 15.96 秒完成。")
+    replay = dict(data, runs=data["runs"] + second["runs"], trials=trials)
     return f"""<section class="demo" id="routes">
 <h2>转三个弯，能回到起点吗？</h2>
-<p>同一套行走策略，左边按时转弯，右边每步都根据仿真器给出的位置修正方向。沿边长 3 米的正方形走，20 秒内依次进入四个半径 40 厘米的圆就算完成。</p>
-<figure class="route-movie">
-<video src="{movie}" poster="{poster}" muted controls playsinline preload="none" aria-label="T800 同起点逆时针绕行，左侧按时转向，右侧按位置纠偏"></video>
-<figcaption>初始状态 3001 · 逆时针。右边在 18 秒到达最后一个点，随后定格。左边错过第二个点，继续走到 20 秒。动作按每秒 50 帧原速回放。</figcaption>
-</figure>
+<p>同一套行走策略，走边长 3 米的正方形。20 秒内依次进入四个半径 40 厘米的圆就算完成。两段仿真都按每秒 50 帧原速回放。</p>
+<div class="switch study" role="group" aria-label="选择路线实验" hidden>
+{toggle("按时转还是看位置？", "timed", True)}{toggle("提前转会怎样？", "preview")}</div>
+<div data-study="timed">
+<p>左边按时间转弯，右边每步用仿真器给出的位置修正方向。10 组初始状态各走两个方向，按时转向完成 <strong>{score(data, 'timed')}</strong> 条，按位置纠偏完成 <strong>{score(data, 'feedback')}</strong> 条。</p>
+{first_movie}</div>
+<div data-study="preview">
+<p>另外 20 组初始状态，两边都看位置。左边接近弯心时就可以转向，右边等进圆再转。提前转向完成 <strong>{score(second, 'preview')}</strong> 条，进圆再转完成 <strong>{score(second, 'feedback')}</strong> 条。两边都必须实际进入每个圆。</p>
+{second_movie}</div>
 <h3>换个起步姿态再比较</h3>
-<p>10 组初始状态各跑两个方向。按时转向完成 <strong>{score('timed')}</strong> 次，按位置纠偏完成 <strong>{score('feedback')}</strong> 次。编号对应初始姿态和速度的随机种子。下图可以单独播放每一组路线。</p>
+<div class="quick examples" role="group" aria-label="选择一组有代表性的路线" hidden>
+<button type="button" data-start="3001" data-way="ccw">3001 · 错过第二个弯</button>
+<button type="button" data-start="3004" data-way="cw">3004 · 计时反而更快</button>
+<button type="button" data-start="4005" data-way="ccw">4005 · 提前转才赶上</button>
+<button type="button" data-start="4015" data-way="ccw">4015 · 提前转却超时</button>
+</div>
 <div class="route-view" hidden>
-<div class="route-select"><label>初态 <select aria-label="初始状态编号">{options}</select></label>
+<div class="route-select"><label>初态 <select aria-label="初始状态编号"></select></label>
 <div class="switch" role="group" aria-label="绕行方向">{toggle("逆时针", "ccw", True)}{toggle("顺时针", "cw")}</div></div>
 <svg viewBox="0 0 360 360" role="img" aria-label="仿真俯视图，从起点依次走到 1、2、3，再回到起点 4">
 <polygon class="route-guide"/><g class="route-goals"></g>
-<polyline class="route-feedback"/><polyline class="route-timed"/>
-<rect class="route-timed" x="-7" y="-7" width="14" height="14"/><circle class="route-feedback" r="4.5"/>
+<polyline class="route-feedback"/><polyline class="route-alternate"/>
+<rect class="route-alternate" x="-7" y="-7" width="14" height="14"/><circle class="route-feedback" r="4.5"/>
 </svg>
 <dl aria-live="polite">
-<dt class="route-timed">按时转向</dt><dd data-mode="timed"></dd>
-<dt class="route-feedback">按位置纠偏</dt><dd data-mode="feedback"></dd>
+<dt class="route-alternate">按时转向</dt><dd class="alternate-note"></dd>
+<dt class="route-feedback">按位置纠偏</dt><dd class="feedback-note"></dd>
 </dl>
 <div><div class="route-player"><button type="button" class="route-play">播放路线</button>
 <label class="scrub">进度<input type="range" min="0" max="{data['limit']}" value="{data['limit']}" aria-label="两条路线的共同时间"><output></output></label></div>
-<p class="legend">拖动看同一时刻的位置。每 5 步取一点，另保留到点和停止的那一步，中间按步号插值。到点次数由完整轨迹计算，停止后保留最后的位置。</p></div>
-</div>{embed(data)}</section>"""
+<p class="legend">上方视频固定展示一对路线。切换编号和方向会更新俯视图，拖动进度可以比较同一时刻。进度到两条路线中较晚结束的时刻为止。每 5 步取一点，另保留进圆和最后有效位置。提前终止时只画到重置前。中间按步号插值，到点次数按完整轨迹计算。</p></div>
+</div>{embed(replay)}</section>"""

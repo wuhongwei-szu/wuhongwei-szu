@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 from components import (
-    boards_panel, cover_panel, depth_panel, e, picture, project_media, route_panel, safe_url, trial_panel,
+    boards_panel, cover_panel, depth_panel, e, orby_panel, picture, project_media, route_panel, safe_url, trial_panel,
 )
 from evidence.placetube import read_trials
 from evidence.placetube_clearance import analyze as check_clearance
@@ -176,6 +176,8 @@ def detail(data, project, group, next_project, holdout):
         extra = route_panel()
     elif pid == "caiwen":
         extra = cover_panel()
+    elif pid == "orby":
+        extra = orby_panel()
     onward = f'<a class="onward" href="../{ident(next_project["id"])}/index.html">下一项　{e(next_project["title"])} →</a>'
     main = (title + project_media(project) + facts + extra +
             f'<div class="article">{body}{album}{sources(project, start=1 if primary else 0)}{onward}</div>')

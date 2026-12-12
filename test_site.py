@@ -213,6 +213,34 @@ class PortfolioTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "waypoint visits"):
                 check_routes(data)
 
+    def test_new_turn_comparison_has_all_four_conditions_and_no_reset_frame(self):
+        routes = json.loads((ROOT / "assets/preview-routes.json").read_bytes())
+        self.assertEqual(list(check_routes(routes, preview=True)), list(range(4001, 4021)))
+        with patch.dict(routes, runs=routes["runs"][:-1] + [routes["runs"][0]]):
+            with self.assertRaisesRegex(ValueError, "paired T800"):
+                check_routes(routes, preview=True)
+        resets = [r for r in routes["runs"] if r["seed"] == 4018]
+        self.assertEqual(len(resets), 4)
+        for run in resets:
+            self.assertEqual((run["status"], run["steps"], run["trace"]), ("terminated", 0, [[0, 0, 0]]))
+        with patch.dict(resets[0], status="timeout"):
+            with self.assertRaisesRegex(ValueError, "steps and visits"):
+                check_routes(routes, preview=True)
+        with patch.dict(resets[0], direction="unplanned"):
+            with self.assertRaisesRegex(ValueError, "paired T800"):
+                check_routes(routes, preview=True)
+
+    def test_orby_uses_only_the_synthetic_states_and_retains_withdrawal(self):
+        rows = json.loads((ROOT / "evidence/orby-demo.json").read_bytes())
+        self.assertEqual([r["a"] for r in rows], ["红茶", "红茶", "桂花茶", "桂花茶", None, "茉莉茶"])
+        self.assertEqual([r["b"] for r in rows], [None] + ["柠檬水"] * 5)
+        from components import orby_panel
+        self.assertIn("第 2 天 · A · 迟到", orby_panel())
+        rows[0]["unplanned"] = True
+        with patch("components.json.loads", return_value=rows):
+            with self.assertRaisesRegex(ValueError, "synthetic conversation"):
+                orby_panel()
+
     def test_cover_variants_follow_the_measured_solids(self):
         records = json.loads((ROOT / "evidence/cover_fit.json").read_bytes())
         self.assertEqual(cover_panel().count("data-lid="), 3)

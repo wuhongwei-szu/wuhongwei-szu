@@ -1,7 +1,7 @@
 "use strict";
 
 // Each panel starts with a usable static fallback. Reveal controls only after setup.
-function choices(root, select) {
+function choices(root, select, initial) {
   const group = root.querySelector(".switch");
   const buttons = [...group.querySelectorAll("button")];
   const activate = button => {
@@ -9,7 +9,7 @@ function choices(root, select) {
     select(button.dataset.key);
   };
   for (const button of buttons) button.addEventListener("click", () => activate(button));
-  activate(buttons[0]);
+  activate(buttons.find(item => item.dataset.key === initial) || buttons[0]);
   group.hidden = false;
 }
 
@@ -374,9 +374,10 @@ document.querySelectorAll(".chapters").forEach(chapters);
 document.querySelectorAll("#telemetry").forEach(gait);
 
 function routes(root) {
-  const { runs, side_mm: side, radius_mm: radius, hz } = JSON.parse(root.querySelector("script").textContent);
+  const { runs, trials, side_mm: side, radius_mm: radius, hz } = JSON.parse(root.querySelector("script").textContent);
   const find = selector => root.querySelector(selector);
   const seed = find("select"), slider = find("input"), goals = find(".route-goals");
+  const params = new URLSearchParams(location.search);
   const status = { finished: "走完一圈", terminated: "提前终止", timeout: "用尽时间" };
   const time = step => (step / hz).toFixed(2) + " 秒";
   const labels = ["1", "2", "3", "起点 4"].map(text => {
@@ -387,6 +388,12 @@ function routes(root) {
     return { circle, label };
   });
   const play = find(".route-play");
+  const examples = [...root.querySelectorAll(".examples button")];
+  for (const button of examples) button.addEventListener("click", () => {
+    seed.value = button.dataset.start;
+    slider.value = slider.max;
+    find('.route-view [data-key="' + button.dataset.way + '"]').click();
+  });
   let direction, tracks, endStep, frame = null;
   // Announce waypoint changes, not 50 timestamps per second.
   find("output").setAttribute("aria-live", "off");
@@ -400,8 +407,15 @@ function routes(root) {
   function compare() {
     pause();
     const pair = runs.filter(r => r.seed === Number(seed.value) && r.direction === direction);
+    for (const button of examples) {
+      const selected = seed.value === button.dataset.start && direction === button.dataset.way;
+      button.setAttribute("aria-pressed", String(selected));
+    }
+    const atEnd = slider.value === slider.max;
     endStep = Math.max(...pair.map(r => r.steps));
-    play.disabled = !endStep;
+    slider.max = endStep;
+    if (atEnd) slider.value = endStep;
+    slider.disabled = play.disabled = !endStep;
     const dy = direction === "ccw" ? side : -side;
     const corners = [[side, 0], [side, dy], [0, dy], [0, 0]];
     // Use the full pair so the scale stays fixed while scrubbing, even after a missed turn.
@@ -420,10 +434,11 @@ function routes(root) {
       label.setAttribute("y", y + (corners[i][1] > dy / 2 ? -1 : 1) * (radius * scale + 14) + 5);
     });
     tracks = pair.map(run => {
-      const cls = ".route-" + run.mode;
+      const alt = run.mode !== "feedback";
+      const cls = alt ? ".route-alternate" : ".route-feedback";
       const trace = run.trace.map(([step, x, y]) => [step, ...xy([x, y])]);
       return { run, trace, line: find("polyline" + cls), marker: find("rect" + cls + ",circle" + cls),
-               note: find('[data-mode="' + run.mode + '"]') };
+               note: find(alt ? ".alternate-note" : ".feedback-note") };
     });
     draw();
   }
@@ -449,13 +464,35 @@ function routes(root) {
       line.setAttribute("points", path.join(" "));
       marker.setAttribute("transform", "translate(" + x + " " + y + ")");
       const count = run.visits.filter(t => t <= step).length;
-      const state = step >= run.steps ? time(run.steps) + " " + status[run.status] :
+      // A reset frame is excluded from the trace. A zero-step trace stopped on the first action.
+      const result = run.status === "terminated" ? "第 " + (run.steps + 1) + " 步提前终止" :
+        time(run.steps) + " " + status[run.status];
+      const state = step >= run.steps ? result :
         step ? "前往 " + (count + 1) + " 号点" : "尚未出发";
       const text = "已到 " + count + "/4 个点 · " + state;
       if (note.textContent !== text) note.textContent = text;
     }
   }
-  choices(root, key => { direction = key; compare(); });
+  function study(key) {
+    for (const group of root.querySelectorAll("[data-study]")) {
+      group.hidden = group.dataset.study !== key;
+      if (group.hidden) group.querySelector("video").pause();
+    }
+    seed.replaceChildren(...trials[key].map(id => new Option(String(id), String(id))));
+    for (const button of examples) button.hidden = !trials[key].includes(Number(button.dataset.start));
+    if (trials[key].map(String).includes(params.get("seed"))) seed.value = params.get("seed");
+    find("dt.route-alternate").textContent = key === "preview" ? "提前转向" : "按时转向";
+    find("dt.route-feedback").textContent = key === "preview" ? "进圆再转" : "按位置纠偏";
+    slider.value = slider.max;
+    if (direction) {
+      // Open each study on the pair shown in its fixed video.
+      const way = key === "preview" ? "cw" : "ccw";
+      find('.route-view [data-key="' + way + '"]').click();
+    }
+  }
+  choices(root, study, params.get("study"));
+  const startDirection = params.get("direction") || (params.get("study") === "preview" ? "cw" : "ccw");
+  choices(find(".route-view"), key => { direction = key; compare(); }, startDirection);
   seed.addEventListener("change", compare);
   slider.addEventListener("input", () => { pause(); draw(); });
   play.addEventListener("click", () => {
@@ -474,6 +511,7 @@ function routes(root) {
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
   find(".route-view").hidden = false;
+  find(".examples").hidden = false;
 }
 
 document.querySelectorAll("#routes").forEach(routes);
