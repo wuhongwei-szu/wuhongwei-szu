@@ -191,6 +191,8 @@ def profile_readme(data):
     def link(pid, label, anchor=""):
         return f"[{label}]({SITE}p/{ident(projects[pid]['id'])}/{anchor})"
 
+    orby_skill = next(item["url"] for item in projects["orby"]["links"]
+                      if item["url"].startswith("https://www.agensi.io/skills/"))
     preview = safe_url("assets/placetube-071.gif")
     return f"""## 你好，我是{data['name']} · {data['name_en']} 👋
 
@@ -203,6 +205,7 @@ def profile_readme(data):
 - {link("t800", "T800 走正方形", "#routes")}　同一起点，按时间转弯和看位置纠偏，哪种走法能绕一圈回来？
 - {link("pointcloud", "真机点云", "#cloud")}　转动视角，看看透明管架在深度相机里缺了哪一块。
 - {link("lca", "LCA Agent", "#example")}　换个石膏板厚度，跟着答案找到碳排数据在原表里的那一格。
+- {link("orby", "Orby · 微信助手", "#memory")}　撤回的偏好为什么又出现了？我把记忆隔离和提醒重试做成了[两个免费技能 · Agensi]({orby_skill})。
 
 **[全部作品 ↗]({SITE})**　·　[代码与实验记录]({REPO}/tree/main/evidence)
 """

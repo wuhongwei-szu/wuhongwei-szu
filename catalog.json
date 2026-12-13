@@ -1312,6 +1312,10 @@
           "text": "同一收件人、同一分钟的多件事合并成一条消息。每项提醒单独保存状态，能确认没有发出的才补发。历史中只有生成内容、没有发送回执的回复，会带上送达未核实的标记。"
         },
         {
+          "heading": "把两个常见故障做成独立测试",
+          "text": "我把记忆隔离和提醒重试拆成两个 Agent 技能，打包成 Orby Chat Checks，在 Agensi 免费发布。开发者可以先重放两组故意出错的样例，再用自己的脱敏记录检查同一问题。两个脚本都只用 Python 标准库，无需接入微信。"
+        },
+        {
           "heading": "写入中断时，下一次启动能读到什么？",
           "text": "我让保存状态的各个模块先写独立的临时文件，写完并刷新到磁盘，再替换上次记录。测试中分别模拟序列化、刷盘和替换失败，旧记录都能完整读回。轮换备份前还会检查文件是否缺失、重复或多出。"
         },
@@ -1326,6 +1330,16 @@
         {
           "label": "试试记忆串号和提醒重发的两组对照",
           "url": "orby-checks/index.html?lang=zh",
+          "scope": "public"
+        },
+        {
+          "label": "在 Agensi 免费使用 Orby Chat Checks",
+          "url": "https://www.agensi.io/skills/orby-chat-memory-and-reminder-checks",
+          "scope": "public"
+        },
+        {
+          "label": "Agensi 创作者主页与全部作品累计使用次数",
+          "url": "https://www.agensi.io/creators/hongwei-wu",
           "scope": "public"
         },
         {

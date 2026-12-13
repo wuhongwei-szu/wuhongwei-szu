@@ -85,6 +85,9 @@ td.good{color:#9ce4bc}
 .install p{font-size:14px;max-width:465px;color:var(--muted)}
 details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;background:white}
 summary{cursor:pointer;font-weight:600;font-size:15px}
+#watch video{display:block;width:100%;aspect-ratio:16/9;background:#142e29;border-radius:9px;margin:14px 0 10px}
+#watch video::cue{font-size:80%;background:rgba(12,30,25,.93);color:white}
+#stats{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 code{display:block;background:#ecf2ea;padding:12px 14px;border-radius:8px;font:14px/1.6 var(--mono);overflow-wrap:anywhere;margin:12px 0}
 footer{font-size:13px;color:var(--muted);padding:12px 0 34px;flex-wrap:wrap}
 @media(max-width:790px){
@@ -101,7 +104,7 @@ footer{font-size:13px;color:var(--muted);padding:12px 0 34px;flex-wrap:wrap}
  .panel h2{margin-top:15px}.summary{font-size:14px}.summary strong{font-size:16px}
  #explain{font-size:15px}.install{padding:20px 0}
 }
-@media(max-width:530px){.choice,.switch{width:100%}.choice button,.switch button{flex:1;padding-left:6px;padding-right:6px}.chooser .note{display:none}.summary{width:100%;gap:7px}.track{margin-left:auto}.left{padding:12px}.brand .lighter{font-size:15px}nav{font-size:13px}.event{font-size:12px}th,td{font-size:13px;overflow-wrap:anywhere}#diagnosis{font-size:12px}.panel .row{gap:6px}.pill{font-size:11px}#lang{padding:4px 7px}}
+@media(max-width:530px){.actions{gap:12px 16px}.actions .primary{width:100%;text-align:center}.choice,.switch{width:100%}.choice button,.switch button{flex:1;padding-left:6px;padding-right:6px}.chooser .note{display:none}.summary{width:100%;gap:7px}.track{margin-left:auto}.left{padding:12px}.brand .lighter{font-size:15px}nav{font-size:13px}.event{font-size:12px}th,td{font-size:13px;overflow-wrap:anywhere}#diagnosis{font-size:12px}.panel .row{gap:6px}.pill{font-size:11px}#lang{padding:4px 7px}}
 @media(max-width:370px){.brand .lighter{display:none}.summary .track{display:none}.panel{padding:16px}.choice button{font-size:13px}.event .event-title{font-size:11px}#events.retry .event .num{display:none}}
 </style>
 </head>
@@ -139,14 +142,20 @@ Orby <span class="lighter">Chat Checks</span>
 </div>
 </section>
 <section class="install">
-<div class="actions"><a class="primary" id="download" href="https://github.com/wuhongwei-szu/orby/releases/download/chat-checks-v1.0.0/orby-chat-checks-1.0.0.zip">Download both checks ↓</a><a id="guide" href="https://github.com/wuhongwei-szu/orby/tree/main/skills">Read the guide ↗</a></div>
+<div class="actions"><a class="primary" id="agensi" href="https://www.agensi.io/skills/orby-chat-memory-and-reminder-checks">Use free on Agensi ↗</a><a id="download" href="https://github.com/wuhongwei-szu/orby/releases/download/chat-checks-v1.0.0/orby-chat-checks-1.0.0.zip">Download both checks ↓</a><a id="guide" href="https://github.com/wuhongwei-szu/orby/tree/main/skills">Read the guide ↗</a></div>
 <p id="context"></p>
 </section>
+<details id="watch"><summary id="filmTitle">Watch the walkthrough · 0:43</summary>
+<video controls playsinline preload="none" poster="preview.png" src="walkthrough.mp4" aria-labelledby="filmTitle">
+<track label="简体中文" kind="subtitles" srclang="zh" src="walkthrough.zh.vtt">
+</video>
+<p class="note" id="filmNote">A silent walkthrough of both examples and the output of the two Python scripts.</p>
+</details>
 <details><summary id="installTitle">Install in a project</summary>
 <code>npx skills add wuhongwei-szu/orby --skill chat-memory-check reminder-retry-check</code>
 <p class="note" id="how"></p></details>
 </main>
-<footer><span>Orby Chat Checks　/　v1.0.0　/　MIT</span><a href="../p/orby/index.html" id="back">The WeChat assistant behind the checks ↗</a></footer>
+<footer><span>Orby Chat Checks　/　v1.0.0　/　MIT</span><a href="https://www.agensi.io/creators/hongwei-wu" id="stats">Creator profile &amp; total uses ↗</a><a href="../p/orby/index.html" id="back">The WeChat assistant behind the checks ↗</a></footer>
 <script>
 "use strict";
 // The two pairs below are synthetic check inputs and actual CLI reports.
@@ -286,7 +295,11 @@ function show(){
   }));
   choose(selected[mode]);
   text("context",t("These are precomputed synthetic traces. Compare the two outcomes here, then run either check locally with Python 3.11+.","演示使用离线脚本跑出的合成记录。切换样例看差别，再用 Python 3.11 或更新版本在本地检查自己的数据。"));
+  text("agensi",t("Use free on Agensi ↗","在 Agensi 免费使用 ↗"));
   text("download",t("Download both checks ↓","下载两个技能 ↓"));text("guide",t("Read the guide ↗","查看使用说明 ↗"));
+  text("stats",t("Creator profile & total uses ↗","创作者主页与作品总使用次数 ↗"));
+  text("filmTitle",t("Watch the walkthrough · 0:43","看演示视频 · 43 秒 · 中文字幕"));
+  text("filmNote",t("A silent walkthrough of both synthetic examples and the output of the two Python scripts.","无声演示。先看两组故障与修正对照，再看两个 Python 脚本的实际输出。"));
   text("installTitle",t("Install in a project","在自己的项目中安装"));
   text("how",t("Choose the coding agent you use. You can also run the scripts directly with the Python standard library.","选择你常用的编程助手。也可以直接运行压缩包中的 Python 脚本，只需标准库。"));
   text("back",t("The WeChat assistant behind the checks ↗","了解 Orby 微信助手 ↗"));
@@ -298,8 +311,15 @@ function pick(key){
 }
 $("memory").onclick=()=>pick("memory");$("retry").onclick=()=>pick("retry");
 $("fix").onclick=()=>{fixed=true;show();};$("fault").onclick=()=>{fixed=false;show();};
-$("lang").onclick=()=>{zh=!zh;show();};
+const watch=$("watch"), film=watch.querySelector("video");
+function subtitles(){
+  if(film.textTracks[0])film.textTracks[0].mode=zh?"showing":"disabled";
+}
+watch.addEventListener("toggle",()=>{if(!watch.open)film.pause();});
+$("lang").onclick=()=>{zh=!zh;subtitles();show();};
 show();
+subtitles();
+if(location.hash==="#watch"){watch.open=true;watch.scrollIntoView({block:"start"});}
 </script>
 </body>
 </html>

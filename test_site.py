@@ -161,10 +161,27 @@ class PortfolioTests(unittest.TestCase):
                 self.assertIn(filename, pages, link)
                 if url.fragment:
                     self.assertIn(f'id="{url.fragment}"', pages[filename], link)
+            elif link == "https://www.agensi.io/skills/orby-chat-memory-and-reminder-checks":
+                self.assertIn(link, pages["p/orby/index.html"])
             elif link.startswith(REPO + "/tree/main/"):
                 self.assertTrue((ROOT / link.removeprefix(REPO + "/tree/main/")).is_dir())
             else:
                 self.assertTrue((ROOT / link).is_file(), link)
+
+    def test_orby_skill_discovery_and_replay(self):
+        data = json.loads((ROOT / "catalog.json").read_bytes())
+        pages = render_pages(data)
+        product = "https://www.agensi.io/skills/orby-chat-memory-and-reminder-checks"
+        author = "https://www.agensi.io/creators/hongwei-wu"
+        demo = ROOT / "orby-checks/index.html"
+        links = References(demo).targets
+        self.assertIn(product, pages["README.md"])
+        for link in (product, author):
+            self.assertIn(link, pages["p/orby/index.html"])
+            self.assertIn(link, links)
+        for filename in ("walkthrough.mp4", "walkthrough.zh.vtt"):
+            self.assertIn(filename, links)
+            self.assertTrue((demo.parent / filename).is_file())
 
     def test_tool_install_links_precede_the_implementation_notes(self):
         catalog = json.loads((ROOT / "catalog.json").read_bytes())
