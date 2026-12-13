@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orby Chat Checks · Memory and reminder replays</title>
+<meta name="description" content="Try two open-source checks for chatbot memory and reminder retries. Compare synthetic traces in your browser without connecting a bot or uploading data.">
+<meta name="theme-color" content="#f8f8f4">
+<meta property="og:title" content="Can your bot forget? · Orby Chat Checks">
+<meta property="og:description" content="Replay an old preference and a lost acknowledgement. Two offline Agent Skills for chat developers.">
+<meta property="og:image" content="https://wuhongwei-szu.github.io/wuhongwei-szu/orby-checks/preview.png">
+<style>
+:root{--bg:#f8f8f4;--ink:#172e2a;--muted:#52645f;--line:#dfe4db;--green:#10654f;--soft:#e5f5ea;--orange:#a03d18;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",Arial,sans-serif;margin:0}
+main,header,footer{width:min(1060px,92%);margin:auto}
+header,nav,.row,.brand,.chooser,.choice,.switch,.event,.controls,.summary,.install,footer{display:flex;align-items:center}
+header,footer,.row,.chooser,.controls,.install{justify-content:space-between;gap:16px}
+header{height:78px;border-bottom:1px solid var(--line)}
+a,button{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{border:0;background:none;padding:0}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #168676;outline-offset:3px}
+.brand{font-size:20px;font-weight:750;letter-spacing:-.6px;gap:10px}
+.brand .lighter{font-weight:400;color:#5a6965}
+#symbol{width:36px;height:36px;display:block}
+nav{gap:22px;font-size:14px;font-weight:600}
+#lang{border:1px solid #cbd4cd;border-radius:8px;font-size:13px;padding:5px 11px}
+#playground{padding:32px 0 0}
+.chooser{margin-bottom:22px;flex-wrap:wrap}
+.choice,.switch{gap:4px;padding:4px;border-radius:12px;background:#e9ede6}
+.choice button,.switch button{border-radius:9px;font-size:14px;font-weight:600;padding:8px 18px;line-height:1.5}
+.choice button[aria-pressed=true]{background:var(--ink);color:white}
+button[aria-pressed=false]:hover{background:#dce4da}
+.note{font-size:13px;color:var(--muted);font-weight:500}
+.dot,.pill:before{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:2px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,5.2vw,59px);letter-spacing:-.052em;line-height:1.09;font-weight:740}
+#lead{margin:11px 0 26px;color:var(--muted);font-size:18px}
+html:lang(zh) h1,html:lang(zh) h2{letter-spacing:0}
+.frame{border-radius:20px;border:1px solid #d9dfd6;background:white;overflow:hidden;box-shadow:0 4px 20px #102b2113}
+.controls{padding:16px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.switch{background:#f0f2ee;gap:3px}
+.switch button{padding:7px 16px;font-size:13px}
+.switch button[aria-pressed=true]{box-shadow:0 1px 3px #172e2a1c;background:#fff}
+.summary{font-size:15px;gap:10px}
+.summary strong{font:600 18px/1 var(--mono);letter-spacing:-.04em}
+.track{width:118px;display:flex;height:9px;gap:2px}
+.track i{background:#24856a;border-radius:2px;flex:1}
+.track i.miss{background:#e79765}
+.split{display:grid;grid-template-columns:.93fr 1.07fr;min-height:408px}
+.left{padding:19px 22px}
+.caption,.eyebrow{font:600 12px/1.5 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.caption{margin:0 4px 11px}
+#events{display:grid;gap:3px}
+.event{border-radius:9px;gap:12px;min-height:40px;padding:6px 11px;text-align:left;font-size:15px;width:100%;border:1px solid transparent}
+.event .num,.event .rev,.tag{font:13px var(--mono);color:var(--muted)}
+.event .num{font-size:12px}
+.event .rev{margin-left:auto}
+.event .flag{font:700 13px var(--mono);min-width:17px;text-align:center;color:var(--green)}
+.event.warn .flag{color:#b24a20;background:#fce2cd;border-radius:50%;line-height:17px}
+.event[aria-pressed=true]{background:var(--soft);border-color:#b9decb;color:#104d3d;font-weight:650}
+.event.warn[aria-pressed=true]{background:#fef1e4;border-color:#f3cca9;color:#7d2d0e}
+.avatar{display:inline-grid;place-items:center;border-radius:50%;width:24px;height:24px;background:#dcf2e9;color:#125443;font:600 13px var(--mono)}
+.avatar.b{background:#e7e7f9;color:#4e4d88}
+#events.retry .event{min-height:65px}
+.panel{background:#142e29;color:#f7fcf9;padding:30px 34px;display:flex;flex-direction:column}
+.panel .eyebrow,.panel .tag{color:#b6cfc4}
+.pill{font-weight:600;font-size:12px;border-radius:20px;color:#b4f3d0;background:#245044;padding:5px 12px}
+.pill:before{content:"";background:currentColor;vertical-align:1px}
+.pill.warn{background:#53392d;color:#ffc8a0}
+.panel h2{font-size:clamp(22px,2.45vw,31px);letter-spacing:-.025em;line-height:1.2;margin:20px 0 10px}
+#explain{color:#c9dbd4;line-height:1.55;max-width:48ch;font-size:16px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;table-layout:fixed}
+th,td{text-align:left;padding:10px 4px;border-bottom:1px solid #ffffff21;font-weight:500}
+thead th{font-weight:500;font-size:13px;color:#b6cfc4}
+th:first-child{width:22%}
+td.bad{font-weight:650;color:#ffc39c}
+td.good{color:#9ce4bc}
+#diagnosis{margin-top:auto;padding-top:10px;font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:#a6d8c3}
+.install{padding:26px 0;flex-wrap:wrap}
+.actions{display:flex;gap:18px;align-items:center;font-weight:600;font-size:15px;flex-wrap:wrap}
+.primary{background:#136650;color:white;padding:11px 18px;border-radius:10px}
+.primary:hover{background:#104c3e;text-decoration:none}
+.install p{font-size:14px;max-width:465px;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;background:white}
+summary{cursor:pointer;font-weight:600;font-size:15px}
+code{display:block;background:#ecf2ea;padding:12px 14px;border-radius:8px;font:14px/1.6 var(--mono);overflow-wrap:anywhere;margin:12px 0}
+footer{font-size:13px;color:var(--muted);padding:12px 0 34px;flex-wrap:wrap}
+@media(max-width:790px){
+ header{height:65px}.brand{font-size:18px;gap:7px}#symbol{width:30px;height:30px}nav{gap:12px}
+ .split{grid-template-columns:1fr}.left{padding:16px}.panel{padding:22px 20px;min-height:345px}
+ .chooser,.controls{gap:12px}#playground{padding-top:20px}.chooser{margin-bottom:14px}
+ #lead{margin:8px 0 18px;font-size:16px}
+ .controls{padding:14px 16px}.track{width:80px}
+ #events,#events.retry{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ #events.retry{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .event,#events.retry .event{justify-content:center;text-align:center;font-size:13px;gap:4px;padding:6px 2px;min-height:44px;flex-wrap:wrap}
+ .event .rev{display:none}.event .avatar{width:17px;height:17px;font-size:11px}.event .event-title{flex-basis:100%;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+ .event .num{font-size:12px}.event .flag{min-width:16px}.caption{font-size:11px;margin:0 0 7px}
+ .panel h2{margin-top:15px}.summary{font-size:14px}.summary strong{font-size:16px}
+ #explain{font-size:15px}.install{padding:20px 0}
+}
+@media(max-width:530px){.choice,.switch{width:100%}.choice button,.switch button{flex:1;padding-left:6px;padding-right:6px}.chooser .note{display:none}.summary{width:100%;gap:7px}.track{margin-left:auto}.left{padding:12px}.brand .lighter{font-size:15px}nav{font-size:13px}.event{font-size:12px}th,td{font-size:13px;overflow-wrap:anywhere}#diagnosis{font-size:12px}.panel .row{gap:6px}.pill{font-size:11px}#lang{padding:4px 7px}}
+@media(max-width:370px){.brand .lighter{display:none}.summary .track{display:none}.panel{padding:16px}.choice button{font-size:13px}.event .event-title{font-size:11px}#events.retry .event .num{display:none}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="../p/orby/index.html" aria-label="Orby">
+<svg id="symbol" viewBox="0 0 64 64" role="img" aria-label="Orby"><rect width="64" height="64" rx="16" fill="#14332b"/><path fill="#a7eac0" d="M12 27a16 16 0 0 1 16-16h8a16 16 0 0 1 16 16v6a16 16 0 0 1-16 16H26l-12 7 2-12a15 15 0 0 1-4-11Z"/><path d="m23 30 6 6 13-14" stroke="#14332b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+Orby <span class="lighter">Chat Checks</span>
+</a>
+<nav><button id="lang" type="button">中文</button><a href="https://github.com/wuhongwei-szu/orby/tree/main/skills">GitHub ↗</a></nav>
+</header>
+<main>
+<section id="playground" aria-labelledby="headline">
+<div class="chooser">
+<div class="choice" role="group" aria-label="Check"><button id="memory">01　Memory</button><button id="retry">02　Reminders</button></div>
+<span class="note"><i class="dot"></i><span id="privacy">Synthetic examples · No uploads</span></span>
+</div>
+<h1 id="headline">Can your bot forget?</h1>
+<p id="lead">A late update arrives after a user clears a preference. What should the bot remember?</p>
+<noscript>Enable JavaScript for the replay or open the standalone checks on GitHub.</noscript>
+<div class="frame">
+<div class="controls">
+<div class="switch" role="group" aria-label="Scenario"><button id="fault">Faulty trace</button><button id="fix">Corrected trace</button></div>
+<div class="summary"><strong id="score"></strong><span id="unit"></span><div class="track" aria-hidden="true" id="meter"></div></div>
+</div>
+<div class="split">
+<div class="left"><p class="caption" id="instructions"></p><div id="events"></div></div>
+<section class="panel" aria-live="polite" aria-atomic="true">
+<div class="row"><span class="eyebrow" id="which"></span><span class="pill" id="badge"></span></div>
+<h2 id="answer"></h2><p id="explain"></p>
+<table><thead id="cols"></thead><tbody id="rows"></tbody></table>
+<div id="diagnosis"></div>
+</section>
+</div>
+</div>
+</section>
+<section class="install">
+<div class="actions"><a class="primary" id="download" href="https://github.com/wuhongwei-szu/orby/releases/download/chat-checks-v1.0.0/orby-chat-checks-1.0.0.zip">Download both checks ↓</a><a id="guide" href="https://github.com/wuhongwei-szu/orby/tree/main/skills">Read the guide ↗</a></div>
+<p id="context"></p>
+</section>
+<details><summary id="installTitle">Install in a project</summary>
+<code>npx skills add wuhongwei-szu/orby --skill chat-memory-check reminder-retry-check</code>
+<p class="note" id="how"></p></details>
+</main>
+<footer><span>Orby Chat Checks　/　v1.0.0　/　MIT</span><a href="../p/orby/index.html" id="back">The WeChat assistant behind the checks ↗</a></footer>
+<script>
+"use strict";
+// The two pairs below are synthetic check inputs and actual CLI reports.
+const cases = {memory:[{"trace":[{"by":"A","rev":1,"value":"black","seen":{"A":"black","B":null}},{"by":"B","rev":1,"value":"lemon","seen":{"A":"lemon","B":"lemon"}},{"by":"A","rev":3,"value":"osmanthus","seen":{"A":"osmanthus","B":"lemon"}},{"by":"A","rev":2,"value":"green","seen":{"A":"green","B":"lemon"}},{"by":"A","rev":5,"value":null,"seen":{"A":null,"B":"lemon"}},{"by":"A","rev":4,"value":"mint","seen":{"A":"mint","B":"lemon"}},{"by":"B","rev":1,"value":"lemon","seen":{"A":null,"B":"lemon"}},{"by":"A","rev":6,"value":"jasmine","seen":{"A":"jasmine","B":"lemon"}}],"report":{"source":"input","status":"flag","steps":8,"total":16,"matched":13,"missing":0,"unobserved":[],"writes_covered":["clear","correction","duplicate","late_after_clear","late_write","new_value_after_clear","two_writers"],"findings":[{"step":2,"account":"A","kind":"other_account_value","expected_from":1},{"step":4,"account":"A","kind":"stale_value","expected_from":3},{"step":6,"account":"A","kind":"value_after_clear","expected_from":5}]}},{"trace":[{"by":"A","rev":1,"value":"black","seen":{"A":"black","B":null}},{"by":"B","rev":1,"value":"lemon","seen":{"A":"black","B":"lemon"}},{"by":"A","rev":3,"value":"osmanthus","seen":{"A":"osmanthus","B":"lemon"}},{"by":"A","rev":2,"value":"green","seen":{"A":"osmanthus","B":"lemon"}},{"by":"A","rev":5,"value":null,"seen":{"A":null,"B":"lemon"}},{"by":"A","rev":4,"value":"mint","seen":{"A":null,"B":"lemon"}},{"by":"B","rev":1,"value":"lemon","seen":{"A":null,"B":"lemon"}},{"by":"A","rev":6,"value":"jasmine","seen":{"A":"jasmine","B":"lemon"}}],"report":{"source":"input","status":"pass","steps":8,"total":16,"matched":16,"missing":0,"unobserved":[],"writes_covered":["clear","correction","duplicate","late_after_clear","late_write","new_value_after_clear","two_writers"],"findings":[]}}],retry:[{"trace":{"due":[["A","noon"],["B","noon"],["A","tea"],["B","tea"],["B","eve"]],"events":[["A","noon","t1","accepted","p1"],["A","noon","t1","accepted","p1"],["B","noon","t1","not_sent"],["B","noon","t2","accepted","p2"],["A","tea","t1","unknown"],["A","tea","t2","accepted","p3"],["A","tea","t1","accepted","p4"],["B","tea","t1","unknown"]]},"report":{"source":"input","status":"flag","due":5,"accepted":3,"unresolved":1,"not_sent":0,"missing":1,"attempts":6,"repeated_updates":1,"groups":[{"group":1,"outcome":"accepted","attempts":1,"open_attempts":0,"distinct_receipts":1},{"group":2,"outcome":"accepted","attempts":2,"open_attempts":0,"distinct_receipts":1},{"group":3,"outcome":"accepted","attempts":2,"open_attempts":0,"distinct_receipts":2},{"group":4,"outcome":"unresolved","attempts":1,"open_attempts":1,"distinct_receipts":0},{"group":5,"outcome":"missing","attempts":0,"open_attempts":0,"distinct_receipts":0}],"findings":[{"row":6,"group":3,"kind":"retry_while_unknown"},{"row":7,"group":3,"kind":"distinct_receipts"}]}},{"trace":{"due":[["A","noon"],["B","noon"],["A","tea"],["B","tea"],["B","eve"]],"events":[["A","noon","t1","accepted","p1"],["A","noon","t1","accepted","p1"],["B","noon","t1","not_sent"],["B","noon","t2","accepted","p2"],["A","tea","t1","unknown"],["A","tea","t1","accepted","p4"],["B","tea","t1","unknown"],["B","tea","t1","accepted","p5"],["B","eve","t1","accepted","p6"]]},"report":{"source":"input","status":"pass","due":5,"accepted":5,"unresolved":0,"not_sent":0,"missing":0,"attempts":6,"repeated_updates":1,"groups":[{"group":1,"outcome":"accepted","attempts":1,"open_attempts":0,"distinct_receipts":1},{"group":2,"outcome":"accepted","attempts":2,"open_attempts":0,"distinct_receipts":1},{"group":3,"outcome":"accepted","attempts":1,"open_attempts":0,"distinct_receipts":1},{"group":4,"outcome":"accepted","attempts":1,"open_attempts":0,"distinct_receipts":1},{"group":5,"outcome":"accepted","attempts":1,"open_attempts":0,"distinct_receipts":1}],"findings":[]}}]};
+const $ = id => document.getElementById(id);
+let zh = new URLSearchParams(location.search).get("lang") === "zh";
+let mode = location.hash === "#reminders" ? "retry" : "memory";
+let fixed = false;
+const selected = {memory:5,retry:2};
+const t = (en,cn) => zh ? cn : en;
+const text = (id,value) => { $(id).textContent=value; };
+const num = n => String(n).padStart(2,"0");
+function drink(v,short=false) {
+  const names = {
+    black:["Black tea","红茶"], lemon:["Lemon water","柠檬水"], osmanthus:["Osmanthus","桂花茶"],
+    green:["Green tea","绿茶"], mint:["Mint tea","薄荷茶"], jasmine:["Jasmine","茉莉茶"],
+    null:short?["Clear","清空"]:["Empty","空"]
+  };
+  return t(...names[v]);
+}
+function writeTable(labels,rows) {
+  const tr=document.createElement("tr");
+  labels.forEach(label=>{const th=document.createElement("th");th.scope="col";th.textContent=label;tr.append(th);});
+  $("cols").replaceChildren(tr);
+  $("rows").replaceChildren(...rows.map(row=>{
+    const tr=document.createElement("tr");
+    row.forEach((value,i)=>{
+      const cell=document.createElement(i===0?"th":"td");
+      if(i===0)cell.scope="row";
+      if(Array.isArray(value)){cell.textContent=value[0];cell.className=value[1];}
+      else cell.textContent=value;
+      tr.append(cell);
+    });
+    return tr;
+  }));
+}
+function memoryView(data,index) {
+  const {trace,report}=data;
+  const event=trace[index];
+  const correct=cases.memory[1].trace[index].seen;
+  const flag=report.findings.find(f=>f.step===index+1);
+  const casesText=[
+    [t("A picks black tea.","A 选了红茶。"),t("This is A’s first write. B’s preference should still be empty.","这是 A 的第一条偏好。此时 B 的偏好应为空。")],
+    flag?[t("B’s drink shows up for A.","A 读到了 B 的饮料。"),t("B chose lemon water. A’s own slot changed too. Check whether the cache is keyed by account.","B 选了柠檬水，A 的记录也跟着变了。先检查缓存有没有按账号分开。")]:
+    [t("Two accounts, two drinks.","两个账号各记各的。"),t("B’s new choice leaves A’s black tea untouched.","B 的新选择没有改动 A 的红茶。")],
+    [t("A changes their mind.","A 改了主意。"),t("Revision 3 replaces A’s black tea with osmanthus tea. Revision 2 has yet to arrive.","第 3 版把 A 的红茶改成桂花茶。第 2 版还在路上。")],
+    flag?[t("An old update wins.","旧消息覆盖了更正。"),t("Revision 2 arrived after revision 3. The bot remembers green tea even though A chose osmanthus later.","第 2 版比第 3 版晚到。A 后来明明选了桂花茶，机器人却记成了绿茶。")]:
+    [t("A’s correction holds.","最新更正仍然有效。"),t("The earlier green tea update arrives late. Revision 3 still wins.","绿茶那条消息说得早、来得迟。第 3 版的桂花茶仍然生效。")],
+    [t("A clears the preference.","A 清空了饮料偏好。"),t("The value is empty at revision 5. Keep that revision so an older update cannot restore a drink.","第 5 版的值为空。保留这个版本号，才能挡住之后到达的旧消息。")],
+    flag?[t("The bot forgot to forget.","清空后，旧偏好又出现了。"),t("A cleared the preference at revision 5. Revision 4 arrived late and put mint tea in an empty slot.","A 在第 5 版清空了偏好。第 4 版迟到后，原本空着的位置又被写入了薄荷茶。")]:
+    [t("The slot stays empty.","偏好保持为空。"),t("Remembering the clear at revision 5 keeps the delayed mint tea update from taking effect.","系统保留了清空时的第 5 版记录，迟到的第 4 版薄荷茶没能写回去。")],
+    [t("Same write, same value.","重复写入，结果不变。"),t("B’s original lemon water event arrived a second time. Both reads match the expected slots at this step.","B 的柠檬水消息重复到达。此步两个账号的读取结果均符合预期。")],
+    [t("A starts fresh.","A 重新设置了偏好。"),t("A’s revision 6 is newer than the clear. A can choose jasmine tea without changing B’s preference.","第 6 版比清空记录更新，A 可以重新选择茉莉茶，B 的偏好仍然不变。")]
+  ];
+  text("which",t("STEP ","步骤 ")+num(index+1)+"   /   "+event.by+" · r"+event.rev);
+  text("badge",flag?t("Mismatch","不一致"):t("Match","一致"));
+  $("badge").className="pill"+(flag?" warn":"");
+  text("answer",casesText[index][0]);text("explain",casesText[index][1]);
+  writeTable([t("User","账号"),t("Expected","应当读到"),t("Observed","实际读到")],
+    ["A","B"].map(who=>[who,drink(correct[who]),[drink(event.seen[who]),event.seen[who]===correct[who]?"good":"bad"]]));
+  text("diagnosis",flag?flag.kind+"  /  "+t("expected from step ","依据步骤 ")+flag.expected_from:t("2 of 2 reads match at this step","这一步的 2 次读取均符合预期"));
+}
+function reminderView(data,index){
+  const {trace,report}=data;
+  const g=report.groups[index], pair=trace.due[index];
+  const rows=trace.events.map((v,n)=>[...v.slice(0,4),v[4],n+1]).filter(v=>v[0]===pair[0] && v[1]===pair[1]);
+  const issues=report.findings.filter(f=>f.group===index+1);
+  const lines=[
+    [t("One call, two updates.","同一次调用，两次回调。"),t("Both rows refer to the same attempt and receipt. Counting every callback as a new send would inflate this batch.","两行指向同一次发送和同一个回执。把每次回调都算成一次发送，会把这个批次算重。")],
+    [t("The first call never left.","第一次确认没发出去。"),t("The first attempt was blocked before transport. The next one produced the only acceptance for this batch.","第一次在发送前被拦下，第二次才拿到这个批次唯一的受理回执。")],
+    fixed?[t("The late reply settles it.","迟来的回执确认了结果。"),t("In this alternate trace, the sender waited for the original call to settle. Only one provider receipt appears.","这组对照中，发送方等到了原调用的结果。服务商只返回了一个消息编号。")]:
+    [t("Two receipts. Two alerts?","两张回执，收到两次？"),t("Call 2 began while call 1 was unresolved. Then the first call also came back accepted. We can verify two provider receipts. Device delivery is unknown.","第一次调用结果未知时，第二次调用就开始了。随后第一次也被受理。能确认有两张回执，手机究竟弹了几次仍然未知。")],
+    fixed?[t("One attempt resolved.","同一次调用已有结果。"),t("A later update supplies the missing receipt for the original attempt.","稍后的更新为原调用补齐了回执。")]:
+    [t("A timeout leaves a question.","超时后，结果仍然未知。"),t("The request may have reached the provider. Reconcile the original attempt before deciding whether to retry.","请求可能已经到达服务商。先核对原请求的结果，再判断是否可以重试。")],
+    fixed?[t("The last batch is accounted for.","最后一批也有记录。"),t("This alternate trace includes the missing evening receipt. All five groups now have an acceptance.","对照记录里包含了晚间批次的回执。五个批次都有了受理凭据。")]:
+    [t("The schedule has a gap.","有计划，没有发送记录。"),t("This batch is due, but we have no attempt row. Check the scheduler and log coverage before concluding it was missed.","这个批次应该发送，但看不到尝试记录。先查调度和日志覆盖，再判断是否漏发。")]
+  ];
+  text("which",t("BATCH ","批次 ")+num(index+1)+"   /   "+pair[0]);
+  text("badge",issues.length?t("Retry risk","重试风险"):g.outcome==="accepted"?t("Accepted","已受理"):t("Missing evidence","证据不足"));
+  $("badge").className="pill"+(issues.length||g.outcome!=="accepted"?" warn":"");
+  text("answer",lines[index][0]);text("explain",lines[index][1]);
+  const statuses={unknown:t("Unknown","未知"),accepted:t("Accepted","已受理"),not_sent:t("Not sent","未发送")};
+  writeTable([t("Row","行号"),t("Attempt","调用"),t("Result","结果"),t("Receipt","回执")],
+    rows.length?rows.map(v=>[v[5],v[2],[statuses[v[3]],v[3]==="accepted"?"good":""],v[4]||"—"]):[["—","—",t("No rows","无记录"),"—"]]);
+  text("diagnosis",issues.length?issues.map(f=>f.kind).join("  /  "):
+    t("Attempts ","尝试 ")+g.attempts+t("   /   Distinct receipts ","   /   不同回执 ")+g.distinct_receipts);
+}
+function choose(i){
+  selected[mode]=i;
+  const buttons=[...$("events").children];
+  buttons.forEach((button,n)=>button.setAttribute("aria-pressed",String(n===i)));
+  (mode==="memory"?memoryView:reminderView)(cases[mode][+fixed],i);
+}
+function show(){
+  document.documentElement.lang=zh?"zh-Hans":"en";
+  const mem=mode==="memory", {trace,report}=cases[mode][+fixed];
+  text("lang",t("中文","English"));
+  text("memory",t("01　Memory","01　记忆隔离"));
+  text("retry",t("02　Reminders","02　提醒重试"));
+  text("privacy",t("Synthetic examples  ·  No uploads","合成样例 · 无需上传"));
+  text("headline",mem?t("Can your bot forget?","说了忘记，它还记得吗？"):t("Did the reminder go out twice?","一条提醒发了两次吗？"));
+  text("lead",mem?t("A user clears a preference. Then an older message arrives. What should the bot remember?","用户清空了饮料偏好。这时，一条更早的消息才送到。助手应该记住什么？"):
+    t("The first call timed out. Follow the receipts to see what a second attempt can change.","第一次调用超时了。顺着回执，看看再发一次会发生什么。"));
+  text("fault",t("Faulty trace","故障样例"));text("fix",t("Corrected trace","修正对照"));
+  ["fault","fix","memory","retry"].forEach(id=>$(id).setAttribute("aria-pressed",String(id===mode||id===(fixed?"fix":"fault"))));
+  const count=mem?report.matched:report.accepted, total=mem?report.total:report.due;
+  text("score",count+" / "+total);text("unit",mem?t("reads match","次读取符合预期"):t("batches accepted","批有受理记录"));
+  const items=mem?trace:trace.due;
+  $("meter").replaceChildren(...Array.from({length:total},(_,i)=>{
+    const bar=document.createElement("i");
+    bar.className=i<count?"":"miss";
+    return bar;
+  }));
+  text("instructions",mem?t("Pick a write  /  arrival order","按到达顺序 · 选择一次写入"):t("Pick a scheduled batch","选择一个计划批次"));
+  $("events").className=mode;
+  const hours={noon:t("Noon","午间"),tea:t("Afternoon","下午"),eve:t("Evening","晚间")};
+  $("events").replaceChildren(...items.map((v,i)=>{
+    const by=mem?v.by:v[0], title=mem?drink(v.value,true):hours[v[1]];
+    const warn=mem?report.findings.some(f=>f.step===i+1):
+      report.findings.some(f=>f.group===i+1)||report.groups[i].outcome!=="accepted";
+    const b=document.createElement("button");
+    b.className="event"+(warn?" warn":"");
+    const rev=mem?"r"+v.rev:report.groups[i].attempts+t(report.groups[i].attempts===1?" call":" calls"," 次尝试");
+    b.setAttribute("aria-label",[num(i+1),by,title,rev,warn?t("Inspect","需核对"):t("OK","正常")].join(" "));
+    for(const [cls,value] of [["num",num(i+1)],["avatar "+by.toLowerCase(),by],["event-title",title],["rev",rev],["flag",warn?"!":"✓"]]){
+      const span=document.createElement("span");span.className=cls;span.textContent=value;b.append(span);
+    }
+    b.addEventListener("click",()=>choose(i));
+    b.addEventListener("keydown",e=>{
+      const delta={ArrowDown:1,ArrowRight:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+      if(!delta)return;
+      e.preventDefault();
+      const next=(i+delta+items.length)%items.length;
+      choose(next);$("events").children[next].focus();
+    });
+    return b;
+  }));
+  choose(selected[mode]);
+  text("context",t("These are precomputed synthetic traces. Compare the two outcomes here, then run either check locally with Python 3.11+.","演示使用离线脚本跑出的合成记录。切换样例看差别，再用 Python 3.11 或更新版本在本地检查自己的数据。"));
+  text("download",t("Download both checks ↓","下载两个技能 ↓"));text("guide",t("Read the guide ↗","查看使用说明 ↗"));
+  text("installTitle",t("Install in a project","在自己的项目中安装"));
+  text("how",t("Choose the coding agent you use. You can also run the scripts directly with the Python standard library.","选择你常用的编程助手。也可以直接运行压缩包中的 Python 脚本，只需标准库。"));
+  text("back",t("The WeChat assistant behind the checks ↗","了解 Orby 微信助手 ↗"));
+}
+function pick(key){
+  mode=key;fixed=false;
+  if(location.protocol!=="file:") history.replaceState(null,"",location.pathname+location.search+(mode==="retry"?"#reminders":"#memory"));
+  show();
+}
+$("memory").onclick=()=>pick("memory");$("retry").onclick=()=>pick("retry");
+$("fix").onclick=()=>{fixed=true;show();};$("fault").onclick=()=>{fixed=false;show();};
+$("lang").onclick=()=>{zh=!zh;show();};
+show();
+</script>
+</body>
+</html>

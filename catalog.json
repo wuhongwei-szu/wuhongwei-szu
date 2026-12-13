@@ -1317,12 +1317,22 @@
         },
         {
           "heading": "公开代码能验证什么",
-          "text": "自动测试在 Windows 和 Python 3.11 下使用临时目录、模拟接口与合成消息，本地也在 Python 3.12 下复核。实际部署的原音接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。\n156 项离线测试通过，覆盖会话隔离、投递、提醒和并发写入。"
+          "text": "Windows 上用 Python 3.11 完成了 172 项离线测试，覆盖会话隔离、投递、提醒和并发写入。这次独立打包的两项检查工具还在 Python 3.12 下通过了 16 项测试。\n两个工具用临时目录和合成消息就能试。微信助手实际部署时，原音接收和部分共享记忆能力依赖配套的 cc-connect 桥接层改动，公开仓库记录了补丁范围。"
         }
       ],
       "metrics": [],
       "gallery": [],
       "links": [
+        {
+          "label": "试试记忆串号和提醒重发的两组对照",
+          "url": "orby-checks/index.html?lang=zh",
+          "scope": "public"
+        },
+        {
+          "label": "安装两个独立的 Agent 技能",
+          "url": "https://github.com/wuhongwei-szu/orby/tree/main/skills",
+          "scope": "public"
+        },
         {
           "label": "看代码和本地部署步骤",
           "url": "https://github.com/wuhongwei-szu/orby",
@@ -1335,7 +1345,7 @@
         },
         {
           "label": "Windows 自动测试记录",
-          "url": "https://github.com/wuhongwei-szu/orby/actions/runs/49030974146",
+          "url": "https://github.com/wuhongwei-szu/orby/actions/runs/49060754612",
           "scope": "public"
         },
         {
